@@ -230,14 +230,14 @@ export default async function ServiceCategoryPage({
               </Link>
             </div>
 
-            <div className="rounded-xl border border-navy-950 bg-navy-950 p-7 text-white shadow-[0_18px_44px_-14px_rgba(3,26,110,0.36)]">
+            <div className="rounded-xl border border-navy-950 bg-navy-950 p-7 text-white shadow-[0_18px_44px_-14px_rgba(19,36,94,0.36)]">
               <span className="inline-flex rounded-md border border-muted-blue-300/30 bg-muted-blue-500/20 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-muted-blue-200">
                 Managed Service Model
               </span>
               <h2 className="mt-3 text-lg font-bold text-white">
                 End-to-End Coordination
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#DCE4FF]">
+              <p className="mt-2 text-sm leading-relaxed text-[#E6ECFA]">
                 {category.managedExample}
               </p>
               <Link

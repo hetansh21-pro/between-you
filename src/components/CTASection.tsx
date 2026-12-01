@@ -16,12 +16,12 @@ export function CTASection({
   return (
     <section className="bg-navy-deep text-white">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-        <div className="flex flex-col items-start justify-between gap-8 rounded-2xl border border-white/15 bg-navy-950 p-8 shadow-[0_24px_60px_-20px_rgba(2,19,84,0.55)] sm:p-12 lg:flex-row lg:items-center">
+        <div className="flex flex-col items-start justify-between gap-8 rounded-2xl border border-white/15 bg-navy-950 p-8 shadow-[0_24px_60px_-20px_rgba(15,29,76,0.45)] sm:p-12 lg:flex-row lg:items-center">
           <div className="max-w-2xl space-y-3">
             <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
               {heading}
             </h2>
-            <p className="text-base leading-relaxed text-[#DCE4FF]">
+            <p className="text-base leading-relaxed text-[#E6ECFA]">
               {description}
             </p>
           </div>
@@ -37,7 +37,7 @@ export function CTASection({
             </a>
             <Link
               href="/contact#enquiry-form"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3.5 text-sm font-semibold text-navy-950 shadow-sm transition-colors hover:bg-[#F0F4FF]"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3.5 text-sm font-semibold text-navy-950 shadow-sm transition-colors hover:bg-[#F5F7FC]"
             >
               Send an Enquiry
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -9,7 +9,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/15 bg-navy-950 text-[#DCE4FF]">
+    <footer className="border-t border-white/15 bg-navy-950 text-[#E6ECFA]">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand & Description */}
@@ -17,7 +17,7 @@ export function Footer() {
             <Link href="/" className="inline-block">
               <BrandLogo variant="light" />
             </Link>
-            <p className="max-w-sm text-sm leading-relaxed text-[#DCE4FF]">
+            <p className="max-w-sm text-sm leading-relaxed text-[#E6ECFA]">
               {siteConfig.description}
             </p>
             <p className="text-xs font-semibold text-white">
@@ -38,7 +38,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-[#DCE4FF] transition-colors hover:text-white"
+                    className="text-[#E6ECFA] transition-colors hover:text-white"
                   >
                     {item.label}
                   </Link>
@@ -57,7 +57,7 @@ export function Footer() {
                 <li key={category.slug}>
                   <Link
                     href={`/services/${category.slug}`}
-                    className="text-[#DCE4FF] transition-colors hover:text-white"
+                    className="text-[#E6ECFA] transition-colors hover:text-white"
                   >
                     {category.title}
                   </Link>
@@ -86,13 +86,13 @@ export function Footer() {
               <li>
                 <a
                   href={buildMailtoUrl()}
-                  className="inline-flex items-center gap-2.5 break-all text-[#DCE4FF] transition-colors hover:text-white"
+                  className="inline-flex items-center gap-2.5 break-all text-[#E6ECFA] transition-colors hover:text-white"
                 >
                   <Mail className="h-4 w-4 shrink-0 text-muted-blue-300" aria-hidden="true" />
                   <span>{siteConfig.businessEmail}</span>
                 </a>
               </li>
-              <li className="inline-flex items-center gap-2.5 text-[#DCE4FF]">
+              <li className="inline-flex items-center gap-2.5 text-[#E6ECFA]">
                 <MapPin className="h-4 w-4 shrink-0 text-muted-blue-300" aria-hidden="true" />
                 <span>Operating Region: {siteConfig.location}</span>
               </li>
@@ -100,7 +100,7 @@ export function Footer() {
             <div className="pt-2">
               <Link
                 href="/contact#enquiry-form"
-                className="inline-flex items-center justify-center rounded-lg bg-white px-4 py-2 text-xs font-semibold text-navy-950 shadow-sm transition-colors hover:bg-[#F0F4FF]"
+                className="inline-flex items-center justify-center rounded-lg bg-white px-4 py-2 text-xs font-semibold text-navy-950 shadow-sm transition-colors hover:bg-[#F5F7FC]"
               >
                 Get a Free Consultation
               </Link>

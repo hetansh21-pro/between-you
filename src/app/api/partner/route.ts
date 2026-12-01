@@ -54,8 +54,8 @@ export async function POST(request: Request) {
   ].filter(Boolean);
 
   const html = `
-    <div style="font-family: Arial, sans-serif; color: #0A0C10; line-height: 1.6; max-width: 640px;">
-      <h2 style="color: #031A6E; margin-bottom: 16px;">New Partner Application</h2>
+    <div style="font-family: Arial, sans-serif; color: #111827; line-height: 1.6; max-width: 640px;">
+      <h2 style="color: #13245E; margin-bottom: 16px;">New Partner Application</h2>
       <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px;">
         <tr><td style="padding: 6px 0; font-weight: 600; width: 180px;">Name</td><td>${escapeHtml(payload.name)}</td></tr>
         <tr><td style="padding: 6px 0; font-weight: 600;">Company Name</td><td>${escapeHtml(payload.companyName)}</td></tr>
@@ -67,7 +67,7 @@ export async function POST(request: Request) {
         <tr><td style="padding: 6px 0; font-weight: 600;">Experience</td><td>${escapeHtml(payload.experience)}</td></tr>
         ${payload.websiteUrl ? `<tr><td style="padding: 6px 0; font-weight: 600;">Website / Portfolio</td><td>${escapeHtml(payload.websiteUrl)}</td></tr>` : ""}
       </table>
-      <div style="padding: 12px 16px; background: #F0F4FF; border-left: 3px solid #0033FC;">
+      <div style="padding: 12px 16px; background: #F5F7FC; border-left: 3px solid #2548B8;">
         <div style="font-weight: 600; margin-bottom: 4px;">Short Introduction</div>
         <div style="white-space: pre-wrap;">${escapeHtml(payload.introduction)}</div>
       </div>

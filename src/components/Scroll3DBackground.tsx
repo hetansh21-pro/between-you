@@ -258,7 +258,7 @@ export function Scroll3DBackground() {
         };
       });
 
-      // Soft ambient Brand Blue halo on pure white background
+      // Gentle whisper-soft Brand Blue halo on pure white background
       const halo = ctx.createRadialGradient(
         centerX,
         centerY,
@@ -267,8 +267,8 @@ export function Scroll3DBackground() {
         centerY,
         baseScale * 2.0
       );
-      halo.addColorStop(0, `rgba(0, 51, 252, ${(0.06 * (isMobile ? 0.65 : 1)).toFixed(3)})`);
-      halo.addColorStop(0.6, `rgba(220, 228, 255, ${(0.07 * (isMobile ? 0.65 : 1)).toFixed(3)})`);
+      halo.addColorStop(0, `rgba(37, 72, 184, ${(0.045 * (isMobile ? 0.65 : 1)).toFixed(3)})`);
+      halo.addColorStop(0.6, `rgba(230, 236, 250, ${(0.05 * (isMobile ? 0.65 : 1)).toFixed(3)})`);
       halo.addColorStop(1, "rgba(255, 255, 255, 0)");
       ctx.fillStyle = halo;
       ctx.beginPath();
@@ -292,11 +292,11 @@ export function Scroll3DBackground() {
         ctx.lineTo(p2.sx, p2.sy);
 
         if (edge.accent) {
-          ctx.strokeStyle = `rgba(0, 51, 252, ${((0.07 + depthFactor * 0.14) * mobileFade).toFixed(3)})`;
-          ctx.lineWidth = isMobile ? 1.4 : 0.95 + depthFactor * 0.9;
+          ctx.strokeStyle = `rgba(37, 72, 184, ${((0.05 + depthFactor * 0.10) * mobileFade).toFixed(3)})`;
+          ctx.lineWidth = isMobile ? 1.3 : 0.9 + depthFactor * 0.8;
         } else {
-          ctx.strokeStyle = `rgba(55, 95, 240, ${((0.06 + depthFactor * 0.12) * mobileFade).toFixed(3)})`;
-          ctx.lineWidth = isMobile ? 1.2 : 0.8 + depthFactor * 0.8;
+          ctx.strokeStyle = `rgba(120, 146, 219, ${((0.05 + depthFactor * 0.10) * mobileFade).toFixed(3)})`;
+          ctx.lineWidth = isMobile ? 1.1 : 0.8 + depthFactor * 0.7;
         }
         ctx.stroke();
       }
@@ -304,20 +304,20 @@ export function Scroll3DBackground() {
       const sortedVerts = [...projected].sort((m, n) => m.depth - n.depth);
       for (const pt of sortedVerts) {
         const depthFactor = Math.min(Math.max((pt.depth + 1.8) / 3.6, 0.15), 1);
-        const radius = (pt.hub ? 3.2 : 2.3) * pt.scale;
+        const radius = (pt.hub ? 3.0 : 2.2) * pt.scale;
 
         ctx.beginPath();
         ctx.arc(pt.sx, pt.sy, radius, 0, Math.PI * 2);
-        // Logo-matched: Brand Green (#15A82B) highlights primary hub connectors; Brand Blue (#0033FC) marks secondary nodes
+        // Subtle soft logo tones: calm green hubs & soft royal blue nodes
         ctx.fillStyle = pt.hub
-          ? `rgba(21, 168, 43, ${((0.18 + depthFactor * 0.30) * mobileFade).toFixed(3)})`
-          : `rgba(0, 51, 252, ${((0.12 + depthFactor * 0.22) * mobileFade).toFixed(3)})`;
+          ? `rgba(30, 142, 51, ${((0.12 + depthFactor * 0.18) * mobileFade).toFixed(3)})`
+          : `rgba(79, 108, 199, ${((0.10 + depthFactor * 0.16) * mobileFade).toFixed(3)})`;
         ctx.fill();
 
         if (!isMobile && pt.hub && depthFactor > 0.55) {
           ctx.beginPath();
           ctx.arc(pt.sx, pt.sy, radius + 2.8, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(21, 168, 43, ${(depthFactor * 0.28).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(30, 142, 51, ${(depthFactor * 0.18).toFixed(3)})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }

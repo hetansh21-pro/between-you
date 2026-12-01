@@ -36,7 +36,7 @@ export function Hero() {
           {/* Left Column */}
           <div className="lg:col-span-6 space-y-5 sm:space-y-6">
             {/* Regional Status Pill */}
-            <p className="inline-flex items-center gap-2 rounded-full border border-muted-blue-200 bg-muted-blue-50 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-navy-900 shadow-[0_4px_14px_-6px_rgba(0,51,252,0.14)]">
+            <p className="inline-flex items-center gap-2 rounded-full border border-muted-blue-200 bg-muted-blue-50 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-navy-900 shadow-[0_4px_14px_-6px_rgba(37,72,184,0.10)]">
               <span className="relative flex h-2 w-2" aria-hidden="true">
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-whatsapp-600" />
               </span>
@@ -52,7 +52,7 @@ export function Hero() {
             </h1>
 
             {/* Highlighted Tagline Callout */}
-            <div className="inline-block rounded-r-xl border-l-4 border-whatsapp-600 bg-muted-blue-50 px-4 py-2.5 shadow-[0_4px_16px_-8px_rgba(0,51,252,0.12)]">
+            <div className="inline-block rounded-r-xl border-l-4 border-whatsapp-600 bg-muted-blue-50 px-4 py-2.5 shadow-[0_4px_16px_-8px_rgba(37,72,184,0.09)]">
               <p className="text-xs font-semibold tracking-wide text-ink-900 sm:text-sm">
                 Your Requirements. Our Connections. Better Solutions.
               </p>
@@ -68,7 +68,7 @@ export function Hero() {
             <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap sm:items-center">
               <Link
                 href="/services"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-5 py-3.5 text-sm font-semibold text-white shadow-[0_12px_26px_-8px_rgba(0,51,252,0.34)] hover:bg-navy-800 sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-navy-900 px-5 py-3.5 text-sm font-semibold text-white shadow-[0_12px_26px_-8px_rgba(37,72,184,0.26)] hover:bg-navy-800 sm:w-auto"
               >
                 Explore Our Services
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -90,7 +90,7 @@ export function Hero() {
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp-600 px-4 py-3.5 text-sm font-semibold text-white shadow-[0_10px_22px_-8px_rgba(21,168,43,0.38)] ring-1 ring-whatsapp-500/40 hover:bg-whatsapp-700 sm:px-5"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-whatsapp-600 px-4 py-3.5 text-sm font-semibold text-white shadow-[0_10px_22px_-8px_rgba(30,142,51,0.30)] ring-1 ring-whatsapp-500/40 hover:bg-whatsapp-700 sm:px-5"
                 >
                   <MessageCircle
                     className="h-4 w-4 shrink-0"

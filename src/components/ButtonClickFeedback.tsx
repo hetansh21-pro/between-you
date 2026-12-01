@@ -50,11 +50,11 @@ export function ButtonClickFeedback() {
         bg === "rgba(0, 0, 0, 0)" ||
         bg === "transparent" ||
         bg.includes("255, 255, 255") ||
-        bg.includes("240, 244, 255") ||
-        bg.includes("237, 251, 240");
+        bg.includes("245, 247, 252") ||
+        bg.includes("240, 250, 242");
       ripple.style.backgroundColor = isWhiteOrLight
-        ? "rgba(0, 51, 252, 0.16)"
-        : "rgba(255, 255, 255, 0.34)";
+        ? "rgba(37, 72, 184, 0.14)"
+        : "rgba(255, 255, 255, 0.30)";
 
       btn.appendChild(ripple);
 

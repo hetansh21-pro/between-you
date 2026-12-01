@@ -154,7 +154,7 @@ export default function HowItWorksPage() {
               </div>
             </div>
 
-            <div className="flex flex-col justify-between rounded-2xl border border-navy-950 bg-navy-950 p-8 text-white shadow-[0_18px_44px_-14px_rgba(3,26,110,0.36)]">
+            <div className="flex flex-col justify-between rounded-2xl border border-navy-950 bg-navy-950 p-8 text-white shadow-[0_18px_44px_-14px_rgba(19,36,94,0.36)]">
               <div className="space-y-4">
                 <span className="inline-flex rounded-md border border-muted-blue-300/30 bg-muted-blue-500/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-muted-blue-200">
                   2. Managed Service Model
@@ -162,13 +162,13 @@ export default function HowItWorksPage() {
                 <h3 className="text-2xl font-bold text-white">
                   Let Us Manage Your Project
                 </h3>
-                <p className="text-sm leading-relaxed text-[#DCE4FF]">
+                <p className="text-sm leading-relaxed text-[#E6ECFA]">
                   Want someone to handle everything? We accept your requirement,
                   select the execution partners, manage schedules, monitor
                   quality, and deliver the final solution through transparent
                   project margins and management fees.
                 </p>
-                <ul className="space-y-2.5 pt-2 text-sm text-[#DCE4FF]">
+                <ul className="space-y-2.5 pt-2 text-sm text-[#E6ECFA]">
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-whatsapp-400" aria-hidden="true" />
                     <span>Single-window project coordination</span>
