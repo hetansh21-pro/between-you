@@ -44,17 +44,17 @@ export function ButtonClickFeedback() {
       ripple.style.left = `${x}px`;
       ripple.style.top = `${y}px`;
 
-      // Use soft blue ripple on light buttons, crisp white ripple on dark/colored buttons
+      // Use soft navy ripple on light buttons, crisp white ripple on navy/green buttons
       const bg = window.getComputedStyle(btn).backgroundColor;
       const isWhiteOrLight =
         bg === "rgba(0, 0, 0, 0)" ||
         bg === "transparent" ||
         bg.includes("255, 255, 255") ||
-        bg.includes("241, 245, 250") ||
+        bg.includes("242, 246, 250") ||
         bg.includes("236, 253, 243");
       ripple.style.backgroundColor = isWhiteOrLight
-        ? "rgba(43, 82, 130, 0.22)"
-        : "rgba(255, 255, 255, 0.36)";
+        ? "rgba(38, 72, 115, 0.18)"
+        : "rgba(255, 255, 255, 0.34)";
 
       btn.appendChild(ripple);
 

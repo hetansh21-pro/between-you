@@ -321,7 +321,7 @@ export default function HomePage() {
             </div>
 
             {/* CARD B — LET US MANAGE YOUR PROJECT (Managed Service Model) */}
-            <div className="flex flex-col justify-between rounded-2xl border border-navy-900 bg-navy-900 p-8 text-white shadow-[0_18px_44px_-14px_rgba(19,37,64,0.32)] shadow-[0_18px_44px_-14px_rgba(19,37,64,0.32)] sm:p-10">
+            <div className="flex flex-col justify-between rounded-2xl border border-navy-900 bg-navy-900 p-8 text-white shadow-[0_18px_44px_-14px_rgba(19,37,64,0.32)] sm:p-10">
               <div className="space-y-4">
                 <span className="inline-flex rounded-md border border-muted-blue-500/30 bg-muted-blue-500/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-muted-blue-300">
                   Managed Service Model
@@ -367,10 +367,10 @@ export default function HomePage() {
                 </ul>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-white/10">
+              <div className="mt-8 pt-6 border-t border-white/15">
                 <Link
                   href="/contact?model=Managed%20Service%20(Full%20Coordination)#enquiry-form"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-muted-blue-700 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-muted-blue-600"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white bg-navy-900 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-navy-800"
                 >
                   Manage My Project
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

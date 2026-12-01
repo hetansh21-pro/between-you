@@ -9,7 +9,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-muted-blue-100 bg-navy-950 text-muted-blue-100">
+    <footer className="border-t border-white/15 bg-navy-950 text-[#D5E2F1]">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand & Description */}
@@ -17,20 +17,20 @@ export function Footer() {
             <Link href="/" className="inline-block">
               <BrandLogo variant="light" />
             </Link>
-            <p className="text-sm leading-relaxed text-muted-blue-200/90 max-w-sm">
+            <p className="max-w-sm text-sm leading-relaxed text-[#D5E2F1]">
               {siteConfig.description}
             </p>
-            <p className="text-xs font-medium text-muted-blue-300">
+            <p className="text-xs font-semibold text-white">
               Your Requirements. Our Connections. Better Solutions.
             </p>
-            <p className="text-xs text-muted-blue-200/80">
+            <p className="text-xs text-muted-blue-300">
               Currently operating across Gujarat — expanding across India.
             </p>
           </div>
 
           {/* Quick Navigation */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-white mb-4">
+            <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-white">
               Company
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -38,7 +38,7 @@ export function Footer() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-muted-blue-200/85 transition-colors hover:text-white"
+                    className="text-[#D5E2F1] transition-colors hover:text-white"
                   >
                     {item.label}
                   </Link>
@@ -49,7 +49,7 @@ export function Footer() {
 
           {/* Service Categories */}
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-[0.12em] text-white mb-4">
+            <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.12em] text-white">
               Service Categories
             </h3>
             <ul className="space-y-2.5 text-sm">
@@ -57,7 +57,7 @@ export function Footer() {
                 <li key={category.slug}>
                   <Link
                     href={`/services/${category.slug}`}
-                    className="text-muted-blue-200/85 transition-colors hover:text-white"
+                    className="text-[#D5E2F1] transition-colors hover:text-white"
                   >
                     {category.title}
                   </Link>
@@ -77,30 +77,30 @@ export function Footer() {
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 text-slate-300 transition-colors hover:text-whatsapp-500"
+                  className="inline-flex items-center gap-2.5 text-white transition-colors hover:text-whatsapp-400"
                 >
-                  <MessageCircle className="h-4 w-4 text-whatsapp-500 shrink-0" aria-hidden="true" />
+                  <MessageCircle className="h-4 w-4 shrink-0 text-whatsapp-400" aria-hidden="true" />
                   <span>WhatsApp Consultation</span>
                 </a>
               </li>
               <li>
                 <a
                   href={buildMailtoUrl()}
-                  className="inline-flex items-center gap-2.5 text-slate-300 transition-colors hover:text-muted-blue-300 break-all"
+                  className="inline-flex items-center gap-2.5 break-all text-[#D5E2F1] transition-colors hover:text-white"
                 >
-                  <Mail className="h-4 w-4 text-muted-blue-300 shrink-0" aria-hidden="true" />
+                  <Mail className="h-4 w-4 shrink-0 text-muted-blue-300" aria-hidden="true" />
                   <span>{siteConfig.businessEmail}</span>
                 </a>
               </li>
-              <li className="inline-flex items-center gap-2.5 text-slate-400">
-                <MapPin className="h-4 w-4 text-slate-400 shrink-0" aria-hidden="true" />
+              <li className="inline-flex items-center gap-2.5 text-[#D5E2F1]">
+                <MapPin className="h-4 w-4 shrink-0 text-muted-blue-300" aria-hidden="true" />
                 <span>Operating Region: {siteConfig.location}</span>
               </li>
             </ul>
             <div className="pt-2">
               <Link
                 href="/contact#enquiry-form"
-                className="inline-flex items-center justify-center rounded-lg border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-muted-blue-700 hover:border-muted-blue-700"
+                className="inline-flex items-center justify-center rounded-lg bg-white px-4 py-2 text-xs font-semibold text-navy-950 shadow-sm transition-colors hover:bg-[#EAF1F8]"
               >
                 Get a Free Consultation
               </Link>
@@ -108,7 +108,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-muted-blue-400/20 pt-8 text-xs text-muted-blue-200/80 sm:flex-row sm:items-center">
+        <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-8 text-xs text-muted-blue-300 sm:flex-row sm:items-center">
           <p>
             &copy; {currentYear} {siteConfig.companyName}. All rights reserved.
           </p>

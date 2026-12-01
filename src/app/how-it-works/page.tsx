@@ -183,10 +183,10 @@ export default function HowItWorksPage() {
                   </li>
                 </ul>
               </div>
-              <div className="mt-8 pt-6 border-t border-white/10">
+              <div className="mt-8 pt-6 border-t border-white/15">
                 <Link
                   href="/contact?model=Managed%20Service%20(Full%20Coordination)#enquiry-form"
-                  className="inline-flex items-center gap-2 rounded-lg bg-muted-blue-700 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-muted-blue-600"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-navy-800"
                 >
                   Manage My Project
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -258,7 +258,7 @@ export function Scroll3DBackground() {
         };
       });
 
-      // Soft diffuse ambient glow (gives soft atmosphere on mobile without heavy CSS filter blur)
+      // Soft ambient Navy Blue glow on pure white background
       const halo = ctx.createRadialGradient(
         centerX,
         centerY,
@@ -267,8 +267,8 @@ export function Scroll3DBackground() {
         centerY,
         baseScale * 2.0
       );
-      halo.addColorStop(0, `rgba(85, 128, 181, ${(0.085 * (isMobile ? 0.7 : 1)).toFixed(3)})`);
-      halo.addColorStop(0.6, `rgba(226, 234, 244, ${(0.06 * (isMobile ? 0.7 : 1)).toFixed(3)})`);
+      halo.addColorStop(0, `rgba(85, 128, 181, ${(0.08 * (isMobile ? 0.65 : 1)).toFixed(3)})`);
+      halo.addColorStop(0.6, `rgba(226, 234, 244, ${(0.06 * (isMobile ? 0.65 : 1)).toFixed(3)})`);
       halo.addColorStop(1, "rgba(255, 255, 255, 0)");
       ctx.fillStyle = halo;
       ctx.beginPath();
@@ -292,11 +292,11 @@ export function Scroll3DBackground() {
         ctx.lineTo(p2.sx, p2.sy);
 
         if (edge.accent) {
-          ctx.strokeStyle = `rgba(43, 82, 130, ${((0.085 + depthFactor * 0.17) * mobileFade).toFixed(3)})`;
-          ctx.lineWidth = isMobile ? 1.5 : 0.95 + depthFactor * 0.95;
+          ctx.strokeStyle = `rgba(38, 72, 115, ${((0.08 + depthFactor * 0.16) * mobileFade).toFixed(3)})`;
+          ctx.lineWidth = isMobile ? 1.4 : 0.95 + depthFactor * 0.9;
         } else {
-          ctx.strokeStyle = `rgba(85, 128, 181, ${((0.085 + depthFactor * 0.15) * mobileFade).toFixed(3)})`;
-          ctx.lineWidth = isMobile ? 1.3 : 0.8 + depthFactor * 0.85;
+          ctx.strokeStyle = `rgba(85, 128, 181, ${((0.08 + depthFactor * 0.14) * mobileFade).toFixed(3)})`;
+          ctx.lineWidth = isMobile ? 1.2 : 0.8 + depthFactor * 0.8;
         }
         ctx.stroke();
       }
@@ -309,8 +309,8 @@ export function Scroll3DBackground() {
         ctx.beginPath();
         ctx.arc(pt.sx, pt.sy, radius, 0, Math.PI * 2);
         ctx.fillStyle = pt.hub
-          ? `rgba(43, 82, 130, ${((0.18 + depthFactor * 0.34) * mobileFade).toFixed(3)})`
-          : `rgba(85, 128, 181, ${((0.15 + depthFactor * 0.26) * mobileFade).toFixed(3)})`;
+          ? `rgba(38, 72, 115, ${((0.18 + depthFactor * 0.32) * mobileFade).toFixed(3)})`
+          : `rgba(85, 128, 181, ${((0.14 + depthFactor * 0.25) * mobileFade).toFixed(3)})`;
         ctx.fill();
 
         if (!isMobile && pt.hub && depthFactor > 0.55) {
@@ -347,7 +347,7 @@ export function Scroll3DBackground() {
       >
         <div
           ref={progressBarRef}
-          className="h-full w-full origin-left bg-gradient-to-r from-navy-900 via-muted-blue-700 to-muted-blue-400 will-change-transform"
+          className="h-full w-full origin-left bg-gradient-to-r from-navy-950 via-navy-900 to-muted-blue-400 will-change-transform"
           style={{ transform: "scaleX(0)" }}
         />
       </div>

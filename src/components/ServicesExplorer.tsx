@@ -35,8 +35,12 @@ export function ServicesExplorer({ categories }: ServicesExplorerProps) {
   return (
     <div className="space-y-8">
       {/* Filter & Search Bar */}
-      <div className="flex flex-col gap-4 rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(30,58,95,0.12)] p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter service categories">
+      <div className="flex flex-col gap-4 rounded-2xl border border-muted-blue-100 bg-white p-4 shadow-[0_12px_34px_-14px_rgba(30,58,95,0.12)] sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+        <div
+          className="flex flex-wrap gap-2"
+          role="tablist"
+          aria-label="Filter service categories"
+        >
           <button
             type="button"
             role="tab"
@@ -44,8 +48,8 @@ export function ServicesExplorer({ categories }: ServicesExplorerProps) {
             onClick={() => setSelectedSlug("all")}
             className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
               selectedSlug === "all"
-                ? "bg-muted-blue-700 text-white"
-                : "border border-muted-blue-100 bg-white text-ink-900/85 hover:bg-muted-blue-50"
+                ? "bg-navy-900 text-white shadow-xs"
+                : "border border-muted-blue-100 bg-white text-ink-700 hover:bg-muted-blue-50 hover:text-navy-900"
             }`}
           >
             All Categories
@@ -59,8 +63,8 @@ export function ServicesExplorer({ categories }: ServicesExplorerProps) {
               onClick={() => setSelectedSlug(cat.slug)}
               className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
                 selectedSlug === cat.slug
-                  ? "bg-muted-blue-700 text-white"
-                  : "border border-muted-blue-100 bg-white text-ink-900/85 hover:bg-muted-blue-50"
+                  ? "bg-navy-900 text-white shadow-xs"
+                  : "border border-muted-blue-100 bg-white text-ink-700 hover:bg-muted-blue-50 hover:text-navy-900"
               }`}
             >
               {cat.shortTitle}
@@ -79,14 +83,14 @@ export function ServicesExplorer({ categories }: ServicesExplorerProps) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search a service (e.g. SEO, Packaging)..."
             aria-label="Search services"
-            className="w-full rounded-lg border border-muted-blue-100 bg-white py-2 pl-9 pr-8 text-sm text-ink-900 placeholder:text-slate-400 focus:border-muted-blue-700 focus:outline-none"
+            className="w-full rounded-xl border border-muted-blue-200 bg-white py-2 pl-9 pr-8 text-sm text-ink-900 placeholder:text-slate-400 focus:border-navy-900 focus:outline-none"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-ink-900/85"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-navy-900"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -97,7 +101,7 @@ export function ServicesExplorer({ categories }: ServicesExplorerProps) {
       {filteredCategories.length > 0 ? (
         <ServiceGrid categories={filteredCategories} />
       ) : (
-        <div className="rounded-xl border border-muted-blue-100 bg-muted-blue-50 p-10 text-center">
+        <div className="rounded-2xl border border-muted-blue-100 bg-white p-10 text-center shadow-[0_12px_34px_-14px_rgba(30,58,95,0.12)]">
           <p className="text-base font-semibold text-ink-900">
             No matching service categories found.
           </p>
@@ -110,7 +114,7 @@ export function ServicesExplorer({ categories }: ServicesExplorerProps) {
               setSelectedSlug("all");
               setQuery("");
             }}
-            className="mt-4 inline-flex items-center justify-center rounded-lg bg-muted-blue-700 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-muted-blue-600"
+            className="mt-4 inline-flex items-center justify-center rounded-xl bg-navy-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-navy-800"
           >
             Reset Filters
           </button>
