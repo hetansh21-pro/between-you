@@ -9,7 +9,26 @@ export function BrandLogo({ variant = "dark" }: BrandLogoProps) {
   const isLight = variant === "light";
 
   return (
-    <span className="inline-flex items-center select-none">
+    <span className="inline-flex items-center gap-2.5 select-none">
+      <span
+        className={`inline-flex shrink-0 items-center justify-center ${
+          isLight ? "rounded-md bg-white p-1 shadow-xs" : ""
+        }`}
+      >
+        <Image
+          src="/images/header-icon.png"
+          alt=""
+          width={488}
+          height={376}
+          priority
+          aria-hidden="true"
+          className={
+            isLight
+              ? "h-[20px] w-auto sm:h-[22px]"
+              : "h-[24px] w-auto sm:h-[27px]"
+          }
+        />
+      </span>
       <Image
         src={
           isLight
@@ -20,7 +39,7 @@ export function BrandLogo({ variant = "dark" }: BrandLogoProps) {
         width={803}
         height={81}
         priority
-        className="h-[20px] w-auto translate-y-[2px] sm:h-[22px] xl:h-[24px]"
+        className="h-[18px] w-auto translate-y-[1px] sm:h-[20px] xl:h-[22px]"
       />
     </span>
   );
