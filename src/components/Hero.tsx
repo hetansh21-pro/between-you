@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -8,6 +7,7 @@ import {
   MessageCircle,
   ShieldCheck,
 } from "lucide-react";
+import { HeroBrandVisual } from "@/components/HeroBrandVisual";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const heroPillars = [
@@ -127,19 +127,10 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right Column Visual */}
+          {/* Right Column Visual (Pure Code Vector Graphic) */}
           <div className="lg:col-span-6">
             <div className="relative overflow-hidden rounded-2xl border border-muted-blue-100 bg-white shadow-[0_22px_54px_-16px_rgba(30,58,95,0.18)]">
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted-blue-50 sm:aspect-[4/3]">
-                <Image
-                  src="/images/hero-corporate.jpg"
-                  alt="Business advisors collaborating in a modern daylight meeting room"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
+              <HeroBrandVisual />
               <div className="border-t border-muted-blue-100 bg-white px-4 py-3.5 sm:px-6 sm:py-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="inline-flex items-center gap-1.5 font-semibold text-ink-900">
