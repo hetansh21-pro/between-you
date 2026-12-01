@@ -9,10 +9,10 @@ export function BrandLogo({ variant = "dark" }: BrandLogoProps) {
   const isLight = variant === "light";
 
   return (
-    <span className="inline-flex items-center gap-2.5 select-none">
+    <span className="inline-flex items-center gap-3 select-none">
       <span
         className={`inline-flex shrink-0 items-center justify-center ${
-          isLight ? "rounded-md bg-white p-1 shadow-xs" : ""
+          isLight ? "rounded-md bg-white p-1.5 shadow-xs" : ""
         }`}
       >
         <Image
@@ -20,6 +20,7 @@ export function BrandLogo({ variant = "dark" }: BrandLogoProps) {
           alt=""
           width={488}
           height={376}
+          unoptimized
           priority
           aria-hidden="true"
           className={
