@@ -1,0 +1,204 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, CheckCircle2, Compass, Eye, Layers, Target } from "lucide-react";
+import { CTASection } from "@/components/CTASection";
+import { siteConfig } from "@/config/site";
+
+export const metadata: Metadata = {
+  title: "About Us — Business Solutions Across Gujarat",
+  description: `Learn how ${siteConfig.companyName} simplifies business sourcing, partner discovery, and managed project delivery across Gujarat—with plans to expand across India.`,
+  openGraph: {
+    title: `About Us | ${siteConfig.companyName}`,
+    description:
+      "Your Requirements. Our Connections. Better Solutions. Currently operating across Gujarat and expanding across India.",
+  },
+};
+
+export default function AboutPage() {
+  return (
+    <>
+      {/* Header */}
+      <section className="border-b border-slate-200/70 bg-transparent py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-6 space-y-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-blue-700">
+                About {siteConfig.companyName}
+              </p>
+              <h1 className="text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl lg:text-5xl">
+                Making Business Connections Simple.
+              </h1>
+              <p className="text-base leading-relaxed text-ink-700 sm:text-lg">
+                We believe getting things done should be simple. Businesses and
+                individuals often spend unnecessary time searching for
+                suppliers, professionals and service providers. Our goal is to
+                simplify that process by connecting requirements with the right
+                execution partners.
+              </p>
+              <p className="text-base leading-relaxed text-ink-700">
+                Your Requirements. Our Connections. Better Solutions. Through
+                our sourcing and managed service models, we currently serve
+                individuals and businesses across Gujarat—laying a strong local
+                foundation before expanding across India.
+              </p>
+            </div>
+
+            <div className="lg:col-span-6">
+              <div className="group overflow-hidden rounded-2xl border border-muted-blue-100 bg-white shadow-xs">
+                <div className="relative aspect-[16/10] w-full bg-muted-blue-50">
+                  <Image
+                    src="/images/about-coordination.jpg"
+                    alt="Minimal workspace showing structured project coordination and material swatches"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover transition-opacity duration-500 group-hover:opacity-90"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Mission, Vision, Approach */}
+      <section className="border-b border-slate-200/70 bg-transparent py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            <div className="rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(30,58,95,0.12)] p-7">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white border border-slate-200 text-muted-blue-700">
+                <Target className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h2 className="mt-5 text-xl font-bold text-ink-900">
+                Our Mission
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink-700">
+                To give individuals and businesses—starting in Gujarat and
+                expanding across India—one dependable partner they can approach
+                for multiple operational, technical, creative, sourcing, and
+                staffing requirements without starting from scratch every time.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(30,58,95,0.12)] p-7">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white border border-slate-200 text-muted-blue-700">
+                <Eye className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h2 className="mt-5 text-xl font-bold text-ink-900">
+                Our Vision
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink-700">
+                To grow from a trusted Gujarat-first business solutions network
+                into a nationwide partner where clients across India experience
+                clarity, accountability, and reliable execution for every
+                requirement.
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(30,58,95,0.12)] p-7">
+              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white border border-slate-200 text-muted-blue-700">
+                <Compass className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h2 className="mt-5 text-xl font-bold text-ink-900">
+                Our Approach
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink-700">
+                We start by listening carefully to your requirement, budget, and
+                timeline. Rather than forcing a one-size-fits-all vendor, we
+                match your scope with suitable execution partners and align on
+                deliverables before work begins.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Business Model */}
+      <section className="border-b border-slate-200/70 bg-transparent py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl space-y-3">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-blue-700">
+              <Layers className="h-4 w-4" aria-hidden="true" />
+              Transparency First
+            </div>
+            <h2 className="text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">
+              Our Business Model
+            </h2>
+            <p className="text-base leading-relaxed text-ink-700">
+              We are not a traditional single-specialty agency, nor an open
+              classifieds board. We operate a structured network of service
+              providers, suppliers, manufacturers, agencies, and professionals,
+              offering two transparent ways to engage.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
+            <div className="rounded-2xl border border-muted-blue-100 bg-white p-8 shadow-[0_14px_38px_-14px_rgba(30,58,95,0.12)]">
+              <h3 className="text-xl font-bold text-ink-900">
+                1. Brokerage Model
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink-700">
+                We connect you directly with suitable service providers,
+                suppliers, manufacturers, or independent professionals aligned
+                with your requirement. Our compensation comes from agreed
+                commissions or referral fees—keeping partner discovery efficient
+                and structured.
+              </p>
+              <ul className="mt-5 space-y-2 text-sm text-ink-900/85">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700" aria-hidden="true" />
+                  <span>Best when you already have clarity on your scope</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700" aria-hidden="true" />
+                  <span>Direct commercial engagement with the chosen partner</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="rounded-2xl border border-muted-blue-100 bg-white p-8 shadow-[0_14px_38px_-14px_rgba(30,58,95,0.12)]">
+              <h3 className="text-xl font-bold text-ink-900">
+                2. Managed Service Model
+              </h3>
+              <p className="mt-3 text-sm leading-relaxed text-ink-700">
+                We accept your requirement as a single point of contact, select
+                the execution partners, coordinate schedules, monitor quality
+                against agreed expectations, and deliver the final solution. Our
+                compensation is structured through transparent project margins
+                or management fees.
+              </p>
+              <ul className="mt-5 space-y-2 text-sm text-ink-900/85">
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700" aria-hidden="true" />
+                  <span>Best for multi-disciplinary or complex requirements</span>
+                </li>
+                <li className="flex items-start gap-2">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700" aria-hidden="true" />
+                  <span>Single-point coordination from requirement to delivery</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-wrap gap-4">
+            <Link
+              href="/services"
+              className="inline-flex items-center gap-2 rounded-lg bg-muted-blue-700 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-muted-blue-600"
+            >
+              Explore Our Services
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link
+              href="/how-it-works"
+              className="inline-flex items-center gap-2 rounded-lg border border-muted-blue-200 bg-white px-6 py-3 text-sm font-semibold text-ink-900 transition-colors hover:bg-muted-blue-50"
+            >
+              How It Works
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <CTASection />
+    </>
+  );
+}
