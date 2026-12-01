@@ -35,7 +35,7 @@ export function ServicesExplorer({ categories }: ServicesExplorerProps) {
   return (
     <div className="space-y-8">
       {/* Filter & Search Bar */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-muted-blue-100 bg-white p-4 shadow-[0_12px_34px_-14px_rgba(30,58,95,0.12)] sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-4 rounded-2xl border border-muted-blue-100 bg-white p-4 shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] sm:p-5 lg:flex-row lg:items-center lg:justify-between">
         <div
           className="flex flex-wrap gap-2"
           role="tablist"
@@ -101,7 +101,7 @@ export function ServicesExplorer({ categories }: ServicesExplorerProps) {
       {filteredCategories.length > 0 ? (
         <ServiceGrid categories={filteredCategories} />
       ) : (
-        <div className="rounded-2xl border border-muted-blue-100 bg-white p-10 text-center shadow-[0_12px_34px_-14px_rgba(30,58,95,0.12)]">
+        <div className="rounded-2xl border border-muted-blue-100 bg-white p-10 text-center shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)]">
           <p className="text-base font-semibold text-ink-900">
             No matching service categories found.
           </p>

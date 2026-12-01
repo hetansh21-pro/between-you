@@ -65,7 +65,7 @@ export default function AboutPage() {
       <section className="border-b border-slate-200/70 bg-transparent py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            <div className="rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(30,58,95,0.12)] p-7">
+            <div className="rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] p-7">
               <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white border border-slate-200 text-muted-blue-700">
                 <Target className="h-5 w-5" aria-hidden="true" />
               </div>
@@ -80,7 +80,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(30,58,95,0.12)] p-7">
+            <div className="rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] p-7">
               <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white border border-slate-200 text-muted-blue-700">
                 <Eye className="h-5 w-5" aria-hidden="true" />
               </div>
@@ -95,7 +95,7 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(30,58,95,0.12)] p-7">
+            <div className="rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] p-7">
               <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white border border-slate-200 text-muted-blue-700">
                 <Compass className="h-5 w-5" aria-hidden="true" />
               </div>
@@ -133,7 +133,7 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <div className="rounded-2xl border border-muted-blue-100 bg-white p-8 shadow-[0_14px_38px_-14px_rgba(30,58,95,0.12)]">
+            <div className="rounded-2xl border border-muted-blue-100 bg-white p-8 shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)]">
               <h3 className="text-xl font-bold text-ink-900">
                 1. Brokerage Model
               </h3>
@@ -156,7 +156,7 @@ export default function AboutPage() {
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-muted-blue-100 bg-white p-8 shadow-[0_14px_38px_-14px_rgba(30,58,95,0.12)]">
+            <div className="rounded-2xl border border-muted-blue-100 bg-white p-8 shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)]">
               <h3 className="text-xl font-bold text-ink-900">
                 2. Managed Service Model
               </h3>

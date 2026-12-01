@@ -258,7 +258,7 @@ export function Scroll3DBackground() {
         };
       });
 
-      // Soft ambient Navy Blue glow on pure white background
+      // Soft ambient Brand Blue halo on pure white background
       const halo = ctx.createRadialGradient(
         centerX,
         centerY,
@@ -267,8 +267,8 @@ export function Scroll3DBackground() {
         centerY,
         baseScale * 2.0
       );
-      halo.addColorStop(0, `rgba(85, 128, 181, ${(0.08 * (isMobile ? 0.65 : 1)).toFixed(3)})`);
-      halo.addColorStop(0.6, `rgba(226, 234, 244, ${(0.06 * (isMobile ? 0.65 : 1)).toFixed(3)})`);
+      halo.addColorStop(0, `rgba(0, 51, 252, ${(0.06 * (isMobile ? 0.65 : 1)).toFixed(3)})`);
+      halo.addColorStop(0.6, `rgba(220, 228, 255, ${(0.07 * (isMobile ? 0.65 : 1)).toFixed(3)})`);
       halo.addColorStop(1, "rgba(255, 255, 255, 0)");
       ctx.fillStyle = halo;
       ctx.beginPath();
@@ -292,10 +292,10 @@ export function Scroll3DBackground() {
         ctx.lineTo(p2.sx, p2.sy);
 
         if (edge.accent) {
-          ctx.strokeStyle = `rgba(38, 72, 115, ${((0.08 + depthFactor * 0.16) * mobileFade).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(0, 51, 252, ${((0.07 + depthFactor * 0.14) * mobileFade).toFixed(3)})`;
           ctx.lineWidth = isMobile ? 1.4 : 0.95 + depthFactor * 0.9;
         } else {
-          ctx.strokeStyle = `rgba(85, 128, 181, ${((0.08 + depthFactor * 0.14) * mobileFade).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(55, 95, 240, ${((0.06 + depthFactor * 0.12) * mobileFade).toFixed(3)})`;
           ctx.lineWidth = isMobile ? 1.2 : 0.8 + depthFactor * 0.8;
         }
         ctx.stroke();
@@ -308,15 +308,16 @@ export function Scroll3DBackground() {
 
         ctx.beginPath();
         ctx.arc(pt.sx, pt.sy, radius, 0, Math.PI * 2);
+        // Logo-matched: Brand Green (#15A82B) highlights primary hub connectors; Brand Blue (#0033FC) marks secondary nodes
         ctx.fillStyle = pt.hub
-          ? `rgba(38, 72, 115, ${((0.18 + depthFactor * 0.32) * mobileFade).toFixed(3)})`
-          : `rgba(85, 128, 181, ${((0.14 + depthFactor * 0.25) * mobileFade).toFixed(3)})`;
+          ? `rgba(21, 168, 43, ${((0.18 + depthFactor * 0.30) * mobileFade).toFixed(3)})`
+          : `rgba(0, 51, 252, ${((0.12 + depthFactor * 0.22) * mobileFade).toFixed(3)})`;
         ctx.fill();
 
         if (!isMobile && pt.hub && depthFactor > 0.55) {
           ctx.beginPath();
           ctx.arc(pt.sx, pt.sy, radius + 2.8, 0, Math.PI * 2);
-          ctx.strokeStyle = `rgba(169, 196, 228, ${(depthFactor * 0.35).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(21, 168, 43, ${(depthFactor * 0.28).toFixed(3)})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }

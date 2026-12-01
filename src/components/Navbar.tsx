@@ -17,7 +17,7 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-muted-blue-100 bg-white shadow-[0_4px_20px_-10px_rgba(30,58,95,0.1)]">
+    <header className="sticky top-0 z-40 border-b border-muted-blue-100 bg-white shadow-[0_4px_20px_-10px_rgba(0,35,165,0.1)]">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="/"

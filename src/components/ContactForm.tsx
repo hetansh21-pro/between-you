@@ -29,7 +29,7 @@ interface SubmissionResult {
 }
 
 const inputBaseClass =
-  "mt-1.5 w-full rounded-xl border border-muted-blue-200/90 bg-white px-4 py-3 text-sm text-ink-900 placeholder:text-slate-400 shadow-[0_2px_10px_-3px_rgba(30,58,95,0.06)] transition-all focus:border-muted-blue-600 focus:ring-4 focus:ring-muted-blue-100/70 focus:outline-none";
+  "mt-1.5 w-full rounded-xl border border-muted-blue-200/90 bg-white px-4 py-3 text-sm text-ink-900 placeholder:text-slate-400 shadow-[0_2px_10px_-3px_rgba(0,35,165,0.06)] transition-all focus:border-muted-blue-600 focus:ring-4 focus:ring-muted-blue-100/70 focus:outline-none";
 
 export function ContactForm({
   initialCategory = "",
@@ -169,7 +169,7 @@ export function ContactForm({
   return (
     <div
       id="enquiry-form"
-      className="rounded-2xl border border-muted-blue-100 bg-white p-6 shadow-[0_20px_50px_-16px_rgba(30,58,95,0.12)] sm:p-9"
+      className="rounded-2xl border border-muted-blue-100 bg-white p-6 shadow-[0_20px_50px_-16px_rgba(0,35,165,0.12)] sm:p-9"
     >
       <div className="mb-7 border-b border-muted-blue-100/80 pb-5">
         <span className="inline-flex rounded-full bg-muted-blue-50 px-3 py-1 text-xs font-semibold text-muted-blue-700">
@@ -321,7 +321,7 @@ export function ContactForm({
                     key={type}
                     type="button"
                     onClick={() => updateField("customerType", type)}
-                    className={`rounded-xl border px-3 py-3 text-sm font-medium shadow-[0_2px_8px_-3px_rgba(30,58,95,0.06)] transition-all ${
+                    className={`rounded-xl border px-3 py-3 text-sm font-medium shadow-[0_2px_8px_-3px_rgba(0,35,165,0.06)] transition-all ${
                       form.customerType === type
                         ? "border-muted-blue-700 bg-muted-blue-700 text-white"
                         : "border-muted-blue-200/90 bg-white text-ink-900 hover:bg-muted-blue-50"
@@ -423,7 +423,7 @@ export function ContactForm({
                   key={method}
                   type="button"
                   onClick={() => updateField("preferredContactMethod", method)}
-                  className={`rounded-xl border px-3 py-2.5 text-xs sm:text-sm font-medium shadow-[0_2px_8px_-3px_rgba(30,58,95,0.06)] transition-all ${
+                  className={`rounded-xl border px-3 py-2.5 text-xs sm:text-sm font-medium shadow-[0_2px_8px_-3px_rgba(0,35,165,0.06)] transition-all ${
                     form.preferredContactMethod === method
                       ? "border-muted-blue-700 bg-muted-blue-700 text-white"
                       : "border-muted-blue-200/90 bg-white text-ink-900 hover:bg-muted-blue-50"
@@ -565,7 +565,7 @@ export function ContactForm({
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-muted-blue-700 px-6 py-4 text-sm font-semibold text-white shadow-[0_10px_24px_-6px_rgba(30,58,95,0.35)] transition-all hover:bg-muted-blue-600 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-muted-blue-700 px-6 py-4 text-sm font-semibold text-white shadow-[0_10px_24px_-6px_rgba(0,35,165,0.35)] transition-all hover:bg-muted-blue-600 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? (
             <>

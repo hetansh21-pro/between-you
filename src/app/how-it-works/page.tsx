@@ -78,7 +78,7 @@ export default function HowItWorksPage() {
             {workflowSteps.map((step) => (
               <div
                 key={step.number}
-                className="flex flex-col rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(30,58,95,0.12)] p-6"
+                className="flex flex-col rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] p-6"
               >
                 <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-muted-blue-700 text-sm font-bold text-white shadow-xs">
                   {step.number}
@@ -114,7 +114,7 @@ export default function HowItWorksPage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <div className="flex flex-col justify-between rounded-2xl border border-muted-blue-100 bg-white p-8 shadow-[0_14px_38px_-14px_rgba(30,58,95,0.12)]">
+            <div className="flex flex-col justify-between rounded-2xl border border-muted-blue-100 bg-white p-8 shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)]">
               <div className="space-y-4">
                 <span className="inline-flex rounded-md bg-slate-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-ink-900/85">
                   1. Brokerage Model
@@ -154,31 +154,31 @@ export default function HowItWorksPage() {
               </div>
             </div>
 
-            <div className="flex flex-col justify-between rounded-2xl border border-navy-900 bg-navy-900 p-8 text-white shadow-[0_18px_44px_-14px_rgba(19,37,64,0.32)]">
+            <div className="flex flex-col justify-between rounded-2xl border border-navy-950 bg-navy-950 p-8 text-white shadow-[0_18px_44px_-14px_rgba(3,26,110,0.36)]">
               <div className="space-y-4">
-                <span className="inline-flex rounded-md bg-muted-blue-500/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-muted-blue-300">
+                <span className="inline-flex rounded-md border border-muted-blue-300/30 bg-muted-blue-500/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-muted-blue-200">
                   2. Managed Service Model
                 </span>
                 <h3 className="text-2xl font-bold text-white">
                   Let Us Manage Your Project
                 </h3>
-                <p className="text-sm leading-relaxed text-slate-300">
+                <p className="text-sm leading-relaxed text-[#DCE4FF]">
                   Want someone to handle everything? We accept your requirement,
                   select the execution partners, manage schedules, monitor
                   quality, and deliver the final solution through transparent
                   project margins and management fees.
                 </p>
-                <ul className="space-y-2.5 pt-2 text-sm text-slate-200">
+                <ul className="space-y-2.5 pt-2 text-sm text-[#DCE4FF]">
                   <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-300" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-whatsapp-400" aria-hidden="true" />
                     <span>Single-window project coordination</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-300" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-whatsapp-400" aria-hidden="true" />
                     <span>Multi-vendor orchestration across disciplines</span>
                   </li>
                   <li className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-300" aria-hidden="true" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-whatsapp-400" aria-hidden="true" />
                     <span>Milestone tracking and quality alignment</span>
                   </li>
                 </ul>

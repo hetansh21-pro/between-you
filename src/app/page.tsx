@@ -134,7 +134,7 @@ export default function HomePage() {
                 return (
                   <div
                     key={card.title}
-                    className="rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(30,58,95,0.12)] p-7 transition-all duration-300  hover:border-muted-blue-300"
+                    className="rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] p-7 transition-all duration-300  hover:border-muted-blue-300"
                   >
                     <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-muted-blue-100 bg-white text-muted-blue-700">
                       <Icon className="h-5 w-5" aria-hidden="true" />
@@ -209,7 +209,7 @@ export default function HomePage() {
               {steps.map((step, index) => (
                 <div
                   key={step.number}
-                  className="relative flex flex-col rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(30,58,95,0.12)] p-6 transition-all duration-300  hover:border-muted-blue-300"
+                  className="relative flex flex-col rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] p-6 transition-all duration-300  hover:border-muted-blue-300"
                 >
                   <div className="flex items-center justify-between">
                     <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-muted-blue-700 text-sm font-bold text-white shadow-xs">
@@ -263,7 +263,7 @@ export default function HomePage() {
 
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
             {/* CARD A — FIND A SERVICE PROVIDER (Brokerage Model) */}
-            <div className="flex flex-col justify-between rounded-2xl border border-muted-blue-100 bg-white p-8 shadow-[0_14px_38px_-14px_rgba(30,58,95,0.12)] sm:p-10">
+            <div className="flex flex-col justify-between rounded-2xl border border-muted-blue-100 bg-white p-8 shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)] sm:p-10">
               <div className="space-y-4">
                 <span className="inline-flex rounded-md border border-muted-blue-100 bg-muted-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-ink-900/85">
                   Brokerage Model
@@ -321,22 +321,22 @@ export default function HomePage() {
             </div>
 
             {/* CARD B — LET US MANAGE YOUR PROJECT (Managed Service Model) */}
-            <div className="flex flex-col justify-between rounded-2xl border border-navy-900 bg-navy-900 p-8 text-white shadow-[0_18px_44px_-14px_rgba(19,37,64,0.32)] sm:p-10">
+            <div className="flex flex-col justify-between rounded-2xl border border-navy-950 bg-navy-950 p-8 text-white shadow-[0_18px_44px_-14px_rgba(3,26,110,0.36)] sm:p-10">
               <div className="space-y-4">
-                <span className="inline-flex rounded-md border border-muted-blue-500/30 bg-muted-blue-500/15 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-muted-blue-300">
+                <span className="inline-flex rounded-md border border-muted-blue-300/30 bg-muted-blue-500/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-muted-blue-200">
                   Managed Service Model
                 </span>
                 <h3 className="text-2xl font-bold tracking-tight text-white">
                   Let Us Manage Your Project
                 </h3>
-                <p className="text-base leading-relaxed text-slate-300">
+                <p className="text-base leading-relaxed text-[#DCE4FF]">
                   Want someone to handle everything? Share your requirement and
                   let our team coordinate the complete project.
                 </p>
-                <ul className="space-y-2.5 pt-2 text-sm text-slate-200">
+                <ul className="space-y-2.5 pt-2 text-sm text-[#DCE4FF]">
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-300"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-whatsapp-400"
                       aria-hidden="true"
                     />
                     <span>
@@ -346,7 +346,7 @@ export default function HomePage() {
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-300"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-whatsapp-400"
                       aria-hidden="true"
                     />
                     <span>
@@ -356,7 +356,7 @@ export default function HomePage() {
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-300"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-whatsapp-400"
                       aria-hidden="true"
                     />
                     <span>
@@ -400,7 +400,7 @@ export default function HomePage() {
                 return (
                   <div
                     key={benefit.title}
-                    className="rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(30,58,95,0.12)] p-6 transition-all duration-300  hover:border-muted-blue-300"
+                    className="rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] p-6 transition-all duration-300  hover:border-muted-blue-300"
                   >
                     <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-muted-blue-50 text-muted-blue-700">
                       <Icon className="h-5 w-5" aria-hidden="true" />
@@ -422,7 +422,7 @@ export default function HomePage() {
       {/* SECTION 7 — BECOME A PARTNER */}
       <section className="border-b border-slate-200/70 bg-transparent py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-8 rounded-2xl border border-muted-blue-100 bg-white p-8 shadow-[0_14px_38px_-14px_rgba(30,58,95,0.12)] sm:p-12 lg:flex-row lg:items-center">
+          <div className="flex flex-col items-start justify-between gap-8 rounded-2xl border border-muted-blue-100 bg-white p-8 shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)] sm:p-12 lg:flex-row lg:items-center">
             <div className="max-w-2xl space-y-3">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-blue-700">
                 <Handshake className="h-4 w-4" aria-hidden="true" />

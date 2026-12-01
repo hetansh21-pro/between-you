@@ -46,14 +46,14 @@ export default function BecomeAPartnerPage() {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             {/* Left Side Information */}
             <div className="lg:col-span-5 space-y-6">
-              <div className="rounded-2xl border border-navy-900 bg-navy-900 p-7 text-white shadow-[0_18px_44px_-14px_rgba(19,37,64,0.32)]">
+              <div className="rounded-2xl border border-navy-950 bg-navy-950 p-7 text-white shadow-[0_18px_44px_-14px_rgba(3,26,110,0.36)]">
                 <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-whatsapp-600 text-white ring-1 ring-whatsapp-500/50">
                   <MessageCircle className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h2 className="mt-4 text-xl font-bold">
                   Quick Partner Desk on WhatsApp
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-300">
+                <p className="mt-2 text-sm leading-relaxed text-[#DCE4FF]">
                   Prefer a direct introduction? Message our partner coordination
                   team on WhatsApp along with your company profile.
                 </p>
@@ -68,7 +68,7 @@ export default function BecomeAPartnerPage() {
                 </a>
               </div>
 
-              <div className="rounded-2xl border border-muted-blue-100 bg-white p-7 shadow-[0_12px_34px_-14px_rgba(30,58,95,0.12)]">
+              <div className="rounded-2xl border border-muted-blue-100 bg-white p-7 shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)]">
                 <h2 className="text-lg font-bold text-ink-900">
                   Who Can Apply
                 </h2>
@@ -89,7 +89,7 @@ export default function BecomeAPartnerPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-muted-blue-100 bg-white p-7 shadow-[0_12px_34px_-14px_rgba(30,58,95,0.12)] space-y-4">
+              <div className="rounded-2xl border border-muted-blue-100 bg-white p-7 shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] space-y-4">
                 <h2 className="text-lg font-bold text-ink-900">
                   How Partnership Works
                 </h2>

@@ -11,7 +11,7 @@ interface ServiceCardProps {
 
 export function ServiceCard({ category }: ServiceCardProps) {
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-muted-blue-100 bg-white shadow-[0_14px_38px_-14px_rgba(30,58,95,0.12)] transition-colors duration-200 hover:border-muted-blue-200 hover:shadow-[0_20px_46px_-16px_rgba(30,58,95,0.18)]">
+    <article className="group flex flex-col overflow-hidden rounded-2xl border border-muted-blue-100 bg-white shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)] transition-colors duration-200 hover:border-muted-blue-200 hover:shadow-[0_20px_46px_-16px_rgba(0,35,165,0.18)]">
       {/* MOBILE-ONLY CARD DESIGN (< md): Clean white, equal 2-col pills */}
       <div className="flex flex-col gap-4 p-4 md:hidden">
         <div className="flex items-start gap-3.5">
