@@ -1,4 +1,4 @@
-const rawWhatsApp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919876543210";
+const rawWhatsApp = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919662451104";
 
 export const siteConfig = {
   companyName: process.env.NEXT_PUBLIC_COMPANY_NAME || "Between You",
