@@ -128,7 +128,11 @@ async function sendViaResend(
   toEmail: string,
   options: EmailSendOptions
 ): Promise<EmailDeliveryResult> {
-  const baseFrom = process.env.EMAIL_FROM?.trim() || "onboarding@resend.dev";
+  const rawFrom = process.env.EMAIL_FROM?.trim();
+  const baseFrom =
+    rawFrom && !rawFrom.endsWith("@yourcompany.in")
+      ? rawFrom
+      : "onboarding@resend.dev";
   const fromEmail = formatFromAddress(baseFrom, options.senderName);
   const publicBaseUrl = resolvePublicBaseUrl();
   const html = renderHtml(options.html, {
