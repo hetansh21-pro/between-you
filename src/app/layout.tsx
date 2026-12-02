@@ -4,9 +4,11 @@ import "@fontsource/plus-jakarta-sans/500.css";
 import "@fontsource/plus-jakarta-sans/600.css";
 import "@fontsource/plus-jakarta-sans/700.css";
 import "./globals.css";
+import { BrandIntroLoader } from "@/components/BrandIntroLoader";
 import { ButtonClickFeedback } from "@/components/ButtonClickFeedback";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import { PageTransitionShell } from "@/components/PageTransitionShell";
 import { Scroll3DBackground } from "@/components/Scroll3DBackground";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { siteConfig } from "@/config/site";
@@ -66,10 +68,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="relative min-h-screen flex flex-col bg-white text-ink-900">
+        <BrandIntroLoader />
         <ButtonClickFeedback />
         <Scroll3DBackground />
         <Navbar />
-        <main className="relative z-10 flex-1">{children}</main>
+        <main className="relative z-10 flex-1">
+          <PageTransitionShell>{children}</PageTransitionShell>
+        </main>
         <div className="relative z-10">
           <Footer />
         </div>

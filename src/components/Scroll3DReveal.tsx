@@ -48,8 +48,10 @@ export function Scroll3DReveal({
     <div
       ref={ref}
       style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-opacity duration-700 ease-out ${
-        visible ? "opacity-100" : "opacity-0"
+      className={`transition-[opacity,transform] duration-600 ease-out motion-reduce:transition-none ${
+        visible
+          ? "translate-y-0 opacity-100"
+          : "translate-y-4 opacity-0 motion-reduce:translate-y-0"
       } ${className}`}
     >
       {children}

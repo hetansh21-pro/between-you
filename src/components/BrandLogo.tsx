@@ -9,9 +9,9 @@ export function BrandLogo({ variant = "dark" }: BrandLogoProps) {
   const isLight = variant === "light";
 
   return (
-    <span className="inline-flex items-center gap-3 select-none">
+    <span className="group inline-flex items-center gap-3 select-none">
       <span
-        className={`inline-flex shrink-0 items-center justify-center ${
+        className={`inline-flex shrink-0 items-center justify-center transition-transform duration-300 ease-out group-hover:scale-105 group-hover:-rotate-2 ${
           isLight ? "rounded-md bg-white p-1.5 shadow-xs" : ""
         }`}
       >

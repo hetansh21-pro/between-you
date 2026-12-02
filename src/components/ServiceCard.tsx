@@ -95,7 +95,11 @@ export function ServiceCard({ category }: ServiceCardProps) {
   const isComingSoon = Boolean(category.comingSoon);
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-muted-blue-100 bg-white shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)] transition-colors duration-200 hover:border-muted-blue-200 hover:shadow-[0_20px_46px_-16px_rgba(0,35,165,0.18)]">
+    <article
+      className={`group flex flex-col overflow-hidden rounded-2xl border border-muted-blue-100 bg-white shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)] transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-muted-blue-200 hover:shadow-[0_20px_46px_-16px_rgba(0,35,165,0.18)] ${
+        isComingSoon ? "" : "hover:-translate-y-1"
+      }`}
+    >
       {/* MOBILE-ONLY CARD DESIGN (< md) */}
       <div className="flex flex-col gap-4 p-4 md:hidden">
         <div className="flex items-start gap-3.5">
@@ -175,7 +179,9 @@ export function ServiceCard({ category }: ServiceCardProps) {
             alt={category.imageAlt}
             fill
             sizes="(max-width: 1280px) 50vw, 33vw"
-            className={`object-cover ${isComingSoon ? "blur-[2px] opacity-85" : ""}`}
+            className={`object-cover transition-transform duration-500 ease-out ${
+              isComingSoon ? "blur-[2px] opacity-85" : "group-hover:scale-[1.03]"
+            }`}
           />
           <div className="absolute left-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-muted-blue-100 bg-white text-navy-900 shadow-sm">
             <ServiceIcon iconKey={category.icon} className="h-5 w-5" />

@@ -38,6 +38,7 @@ export function Hero() {
             {/* Regional Status Pill */}
             <p className="inline-flex items-center gap-2 rounded-full border border-muted-blue-200 bg-muted-blue-50 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-navy-900 shadow-[0_4px_14px_-6px_rgba(37,72,184,0.10)]">
               <span className="relative flex h-2 w-2" aria-hidden="true">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-whatsapp-600/65 motion-reduce:hidden" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-whatsapp-600" />
               </span>
               Currently Serving Gujarat • Expanding Across India
@@ -108,7 +109,7 @@ export function Hero() {
                 return (
                   <div
                     key={item.title}
-                    className="flex items-start gap-3 rounded-xl border border-muted-blue-100 bg-white p-3.5 shadow-[0_8px_22px_-10px_rgba(0,35,165,0.12)] sm:flex-col sm:gap-2"
+                    className="flex items-start gap-3 rounded-xl border border-muted-blue-100 bg-white p-3.5 shadow-[0_8px_22px_-10px_rgba(0,35,165,0.12)] transition-all duration-250 hover:-translate-y-0.5 hover:border-muted-blue-200 hover:shadow-[0_14px_28px_-12px_rgba(0,35,165,0.18)] sm:flex-col sm:gap-2"
                   >
                     <div className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-muted-blue-50 text-navy-900">
                       <Icon className="h-4 w-4" aria-hidden="true" />

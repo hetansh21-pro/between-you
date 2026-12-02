@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CheckCircle2, Handshake, MessageCircle } from "lucide-react";
 import { PartnerForm } from "@/components/PartnerForm";
+import { Scroll3DReveal } from "@/components/Scroll3DReveal";
 import { siteConfig } from "@/config/site";
 import { partnerCategories } from "@/data/services";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -45,7 +46,7 @@ export default function BecomeAPartnerPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             {/* Left Side Information */}
-            <div className="lg:col-span-5 space-y-6">
+            <Scroll3DReveal className="lg:col-span-5 space-y-6">
               <div className="rounded-2xl border border-navy-950 bg-navy-950 p-7 text-white shadow-[0_18px_44px_-14px_rgba(19,36,94,0.36)]">
                 <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-whatsapp-600 text-white ring-1 ring-whatsapp-500/50">
                   <MessageCircle className="h-5 w-5" aria-hidden="true" />
@@ -128,12 +129,12 @@ export default function BecomeAPartnerPage() {
                   </li>
                 </ul>
               </div>
-            </div>
+            </Scroll3DReveal>
 
             {/* Right Side Form */}
-            <div className="lg:col-span-7">
+            <Scroll3DReveal delayMs={90} className="lg:col-span-7">
               <PartnerForm />
-            </div>
+            </Scroll3DReveal>
           </div>
         </div>
       </section>
