@@ -193,45 +193,62 @@ export default async function ServiceCategoryPage({
       {/* Services List with Direct WhatsApp & Request Actions */}
       <section className="border-b border-slate-200/70 bg-transparent py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl space-y-2">
-            <h2 className="text-2xl font-bold tracking-tight text-ink-900 sm:text-3xl">
-              Services Available Under {category.title}
-            </h2>
-            <p className="text-sm text-ink-700 sm:text-base">
-              Select any specific service below to start a pre-filled WhatsApp
-              discussion or submit a structured requirement.
-            </p>
-          </div>
+          {category.comingSoon ? (
+            <div className="rounded-2xl border border-muted-blue-200 bg-white p-8 text-center shadow-[0_14px_38px_-14px_rgba(19,36,94,0.12)] sm:p-12">
+              <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-xl border border-muted-blue-100 bg-muted-blue-50 text-navy-900">
+                <Lock className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div className="mt-4">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-muted-blue-200 bg-muted-blue-50 px-3 py-1 text-xs font-bold text-navy-900">
+                  Opening in Future Soon
+                </span>
+              </div>
+              <h2 className="mt-4 text-2xl font-bold tracking-tight text-ink-900 sm:text-3xl">
+                Services Under {category.title} Are Locked for Now
+              </h2>
+              <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-ink-700 sm:text-base">
+                We are not accepting requirements for this division yet. Specific
+                services under {category.title} will be revealed and opened soon.
+              </p>
+              <div className="mt-6">
+                <Link
+                  href="/services"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-navy-900 px-5 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-navy-800"
+                >
+                  Explore Active Services
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          ) : (
+            <>
+              <div className="max-w-2xl space-y-2">
+                <h2 className="text-2xl font-bold tracking-tight text-ink-900 sm:text-3xl">
+                  Services Available Under {category.title}
+                </h2>
+                <p className="text-sm text-ink-700 sm:text-base">
+                  Select any specific service below to start a pre-filled WhatsApp
+                  discussion or submit a structured requirement.
+                </p>
+              </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {category.services.map((service) => (
-              <div
-                key={service}
-                className="flex flex-col justify-between rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] p-5 transition-colors hover:border-muted-blue-300"
-              >
-                <div>
-                  <h3 className="text-base font-bold text-ink-900">
-                    {service}
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-ink-700">
-                    Arranged through vetted execution partners under Brokerage
-                    or Managed Service models.
-                  </p>
-                </div>
+              <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {category.services.map((service) => (
+                  <div
+                    key={service}
+                    className="flex flex-col justify-between rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] p-5 transition-colors hover:border-muted-blue-300"
+                  >
+                    <div>
+                      <h3 className="text-base font-bold text-ink-900">
+                        {service}
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-ink-700">
+                        Arranged through vetted execution partners under Brokerage
+                        or Managed Service models.
+                      </p>
+                    </div>
 
-                <div className="mt-5 flex flex-col gap-2 pt-4 border-t border-slate-200/70">
-                  {category.comingSoon ? (
-                    <button
-                      type="button"
-                      disabled
-                      aria-disabled="true"
-                      className="inline-flex w-full cursor-not-allowed items-center justify-center gap-1.5 rounded-lg border border-muted-blue-100 bg-slate-100 px-3 py-2 text-xs font-semibold text-slate-400"
-                    >
-                      <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                      Locked — Opening Soon
-                    </button>
-                  ) : (
-                    <>
+                    <div className="mt-5 flex flex-col gap-2 pt-4 border-t border-slate-200/70">
                       <a
                         href={buildServiceWhatsAppUrl(service, category.title)}
                         target="_blank"
@@ -247,12 +264,12 @@ export default async function ServiceCategoryPage({
                       >
                         Request Quote
                       </Link>
-                    </>
-                  )}
-                </div>
+                    </div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </>
+          )}
         </div>
       </section>
 
