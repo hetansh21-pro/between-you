@@ -198,12 +198,49 @@ a[class*="px-"]:active {
   animation: routeContentAlign 440ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Smooth left-to-right light sheen across showcase and service images */
+@keyframes imageShineSweep {
+  0% {
+    transform: translateX(-150%) skewX(-22deg);
+  }
+  42%,
+  100% {
+    transform: translateX(280%) skewX(-22deg);
+  }
+}
+
+.image-shine-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.image-shine-sweep::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 48%;
+  pointer-events: none;
+  z-index: 5;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.08) 28%,
+    rgba(255, 255, 255, 0.42) 50%,
+    rgba(255, 255, 255, 0.08) 72%,
+    transparent 100%
+  );
+  animation: imageShineSweep 3.8s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   button:not(:disabled):active,
   a[class*="px-"]:active {
     transform: none;
   }
-  .btn-click-ripple {
+  .btn-click-ripple,
+  .image-shine-sweep::after {
     display: none;
   }
   .intro-bar-left,

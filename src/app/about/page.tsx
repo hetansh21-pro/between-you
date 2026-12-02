@@ -46,7 +46,7 @@ export default function AboutPage() {
 
             <div className="lg:col-span-6">
               <div className="group overflow-hidden rounded-2xl border border-muted-blue-100 bg-white shadow-xs">
-                <div className="relative aspect-[16/9] w-full bg-muted-blue-50">
+                <div className="image-shine-sweep relative aspect-[16/9] w-full bg-muted-blue-50">
                   <Image
                     src="/images/about-coordination.jpg"
                     alt="Between You branded workspace featuring white, royal blue, deep navy, and emerald coordination visuals"

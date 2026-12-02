@@ -166,7 +166,7 @@ export default async function ServiceCategoryPage({
 
             <div className="lg:col-span-6">
               <div className="group overflow-hidden rounded-2xl border border-muted-blue-100 bg-white shadow-xs">
-                <div className="relative aspect-[16/9] w-full bg-muted-blue-50">
+                <div className="image-shine-sweep relative aspect-[16/9] w-full bg-muted-blue-50">
                   <Image
                     src={category.image}
                     alt={category.imageAlt}
@@ -178,7 +178,7 @@ export default async function ServiceCategoryPage({
                     }`}
                   />
                   {category.comingSoon && (
-                    <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-muted-blue-200 bg-white/95 px-3.5 py-1.5 text-xs font-bold text-navy-900 shadow-sm">
+                    <span className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-muted-blue-200 bg-white/95 px-3.5 py-1.5 text-xs font-bold text-navy-900 shadow-sm">
                       <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                       Opening in Future Soon
                     </span>

@@ -103,7 +103,7 @@ export function ServiceCard({ category }: ServiceCardProps) {
       {/* MOBILE-ONLY CARD DESIGN (< md) */}
       <div className="flex flex-col gap-4 p-4 md:hidden">
         <div className="flex items-start gap-3.5">
-          <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-muted-blue-100 bg-muted-blue-50">
+          <div className="image-shine-sweep relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-muted-blue-100 bg-muted-blue-50">
             <Image
               src={category.image}
               alt={category.imageAlt}
@@ -173,7 +173,7 @@ export function ServiceCard({ category }: ServiceCardProps) {
 
       {/* DESKTOP / TABLET CARD DESIGN (>= md) */}
       <div className="hidden md:flex md:flex-1 md:flex-col">
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted-blue-50">
+        <div className="image-shine-sweep relative aspect-[16/9] w-full overflow-hidden bg-muted-blue-50">
           <Image
             src={category.image}
             alt={category.imageAlt}
@@ -183,11 +183,11 @@ export function ServiceCard({ category }: ServiceCardProps) {
               isComingSoon ? "blur-[2px] opacity-85" : "group-hover:scale-[1.03]"
             }`}
           />
-          <div className="absolute left-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-muted-blue-100 bg-white text-navy-900 shadow-sm">
+          <div className="absolute left-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-muted-blue-100 bg-white text-navy-900 shadow-sm">
             <ServiceIcon iconKey={category.icon} className="h-5 w-5" />
           </div>
           {isComingSoon && (
-            <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-muted-blue-200 bg-white/95 px-3 py-1 text-[11px] font-bold text-navy-900 shadow-xs">
+            <span className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-muted-blue-200 bg-white/95 px-3 py-1 text-[11px] font-bold text-navy-900 shadow-xs">
               <Lock className="h-3 w-3" aria-hidden="true" />
               Opening Soon
             </span>
