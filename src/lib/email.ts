@@ -62,21 +62,15 @@ function resolvePublicBaseUrl(): string | undefined {
 }
 
 function getInlineLogoAttachments() {
-  const iconPath = path.join(process.cwd(), "public", "images", "header-icon.png");
-  const wordmarkPath = path.join(process.cwd(), "public", "images", "logo-wordmark.png");
-  if (!fs.existsSync(iconPath) || !fs.existsSync(wordmarkPath)) {
+  const logoPath = path.join(process.cwd(), "public", "images", "email-logo.png");
+  if (!fs.existsSync(logoPath)) {
     return null;
   }
   return [
     {
-      filename: "betweenyou-icon.png",
-      path: iconPath,
-      cid: "betweenyou-icon",
-    },
-    {
-      filename: "betweenyou-wordmark.png",
-      path: wordmarkPath,
-      cid: "betweenyou-wordmark",
+      filename: "betweenyou-logo.png",
+      path: logoPath,
+      cid: "betweenyou-email-logo",
     },
   ];
 }

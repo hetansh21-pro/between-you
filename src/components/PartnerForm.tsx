@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   AlertCircle,
   CheckCircle2,
@@ -50,6 +50,17 @@ export function PartnerForm() {
   const [result, setResult] = useState<PartnerSubmissionResult | null>(null);
   const [submittedSnapshot, setSubmittedSnapshot] =
     useState<PartnerPayload | null>(null);
+  const statusBannerRef = useRef<HTMLDivElement | null>(null);
+  const formCardRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (result) {
+      statusBannerRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }
+  }, [result]);
 
   const updateField = <K extends keyof PartnerPayload>(
     key: K,
@@ -90,6 +101,10 @@ export function PartnerForm() {
     const validation = validatePartnerPayload(form);
     if (!validation.valid) {
       setErrors(validation.errors);
+      formCardRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
       return;
     }
 
@@ -112,14 +127,29 @@ export function PartnerForm() {
       }
 
       setSubmittedSnapshot(form);
+      const isSuccess = Boolean(data.transmitted);
       setResult({
-        transmitted: Boolean(data.transmitted),
+        transmitted: isSuccess,
         message:
           data.message ||
-          (data.transmitted
+          (isSuccess
             ? "Thank you for your interest. Our team will review your information and contact you."
             : "Automated delivery is currently unavailable. Please send your partner profile via WhatsApp or Email below."),
       });
+      if (isSuccess) {
+        setForm({
+          name: "",
+          companyName: "",
+          email: "",
+          phone: "",
+          city: "",
+          partnerCategory: "",
+          servicesOffered: "",
+          experience: "",
+          websiteUrl: "",
+          introduction: "",
+        });
+      }
     } catch {
       setSubmittedSnapshot(form);
       setResult({
@@ -140,7 +170,10 @@ export function PartnerForm() {
   );
 
   return (
-    <div className="rounded-2xl border border-muted-blue-100 bg-white p-6 shadow-[0_20px_50px_-16px_rgba(0,35,165,0.12)] sm:p-9">
+    <div
+      ref={formCardRef}
+      className="scroll-mt-24 rounded-2xl border border-muted-blue-100 bg-white p-6 shadow-[0_20px_50px_-16px_rgba(0,35,165,0.12)] sm:p-9"
+    >
       <div className="mb-7 border-b border-muted-blue-100/80 pb-5">
         <span className="inline-flex rounded-full bg-muted-blue-50 px-3 py-1 text-xs font-semibold text-muted-blue-700">
           Partner Network Application
@@ -156,18 +189,19 @@ export function PartnerForm() {
 
       {result && (
         <div
+          ref={statusBannerRef}
           role="status"
           aria-live="polite"
-          className={`mb-7 rounded-2xl border p-5 shadow-sm ${
+          className={`scroll-mt-24 mb-7 rounded-2xl border p-5 shadow-sm ${
             result.transmitted
-              ? "border-muted-blue-200 bg-muted-blue-50/70 text-ink-900"
+              ? "border-whatsapp-200 bg-whatsapp-50 text-ink-900"
               : "border-amber-200 bg-amber-50/80 text-ink-900"
           }`}
         >
           <div className="flex items-start gap-3">
             {result.transmitted ? (
               <CheckCircle2
-                className="mt-0.5 h-5 w-5 shrink-0 text-muted-blue-700"
+                className="mt-0.5 h-5 w-5 shrink-0 text-whatsapp-600"
                 aria-hidden="true"
               />
             ) : (
