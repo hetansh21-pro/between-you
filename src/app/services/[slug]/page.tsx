@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   ArrowRight,
   CheckCircle2,
+  Clock,
   MessageCircle,
 } from "lucide-react";
 import { CTASection } from "@/components/CTASection";
@@ -89,8 +90,25 @@ export default async function ServiceCategoryPage({
             <div className="lg:col-span-6 space-y-5">
               <div className="inline-flex items-center gap-2.5 rounded-lg border border-muted-blue-100 bg-white px-3 py-1.5 text-xs font-semibold text-muted-blue-700">
                 <ServiceIcon iconKey={category.icon} className="h-4 w-4" />
-                <span>Partner-Executed Solutions</span>
+                <span>
+                  {category.comingSoon
+                    ? "Opening in the Future Soon"
+                    : "Partner-Executed Solutions"}
+                </span>
               </div>
+
+              {category.comingSoon && (
+                <div className="flex items-start gap-2.5 rounded-xl border border-muted-blue-200 bg-muted-blue-50 px-4 py-3 text-xs leading-relaxed text-ink-900 sm:text-sm">
+                  <Clock
+                    className="mt-0.5 h-4 w-4 shrink-0 text-navy-900"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    We are not offering this category right now—we will open this
+                    service division in the future soon.
+                  </span>
+                </div>
+              )}
 
               <h1 className="text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl lg:text-5xl">
                 {category.title}

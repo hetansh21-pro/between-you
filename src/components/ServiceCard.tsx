@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowRight, Clock, MessageCircle } from "lucide-react";
 import { ServiceIcon } from "@/components/ServiceIcon";
 import type { ServiceCategory } from "@/data/services";
 import { buildServiceWhatsAppUrl } from "@/lib/whatsapp";
@@ -10,10 +10,18 @@ interface ServiceCardProps {
 }
 
 export function ServiceCard({ category }: ServiceCardProps) {
+  const isComingSoon = Boolean(category.comingSoon);
+  const blurLayerClass = isComingSoon
+    ? "pointer-events-none select-none blur-[4.5px] opacity-60"
+    : "";
+
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-muted-blue-100 bg-white shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)] transition-colors duration-200 hover:border-muted-blue-200 hover:shadow-[0_20px_46px_-16px_rgba(0,35,165,0.18)]">
+    <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-muted-blue-100 bg-white shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)] transition-colors duration-200 hover:border-muted-blue-200 hover:shadow-[0_20px_46px_-16px_rgba(0,35,165,0.18)]">
       {/* MOBILE-ONLY CARD DESIGN (< md): Clean white, equal 2-col pills */}
-      <div className="flex flex-col gap-4 p-4 md:hidden">
+      <div
+        aria-hidden={isComingSoon || undefined}
+        className={`flex flex-col gap-4 p-4 md:hidden ${blurLayerClass}`}
+      >
         <div className="flex items-start gap-3.5">
           <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-muted-blue-100 bg-muted-blue-50">
             <Image
@@ -93,7 +101,10 @@ export function ServiceCard({ category }: ServiceCardProps) {
       </div>
 
       {/* DESKTOP / TABLET CARD DESIGN (>= md): Clean white, 100% readable list */}
-      <div className="hidden md:flex md:flex-1 md:flex-col">
+      <div
+        aria-hidden={isComingSoon || undefined}
+        className={`hidden md:flex md:flex-1 md:flex-col ${blurLayerClass}`}
+      >
         <div className="relative aspect-[16/9] w-full overflow-hidden bg-muted-blue-50">
           <Image
             src={category.image}
@@ -177,6 +188,30 @@ export function ServiceCard({ category }: ServiceCardProps) {
           </div>
         </div>
       </div>
+
+      {/* Coming Soon Overlay for future service categories */}
+      {isComingSoon && (
+        <div className="absolute inset-0 z-10 flex items-center justify-center bg-white/45 p-5 backdrop-blur-[2px]">
+          <div className="w-full max-w-[300px] rounded-2xl border border-muted-blue-200 bg-white/95 p-6 text-center shadow-[0_18px_40px_-14px_rgba(19,36,94,0.22)]">
+            <div className="mx-auto inline-flex h-11 w-11 items-center justify-center rounded-xl border border-muted-blue-100 bg-muted-blue-50 text-navy-900">
+              <ServiceIcon iconKey={category.icon} className="h-5 w-5" />
+            </div>
+            <div className="mt-3">
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-muted-blue-200 bg-muted-blue-50 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-navy-900">
+                <Clock className="h-3 w-3 text-whatsapp-600" aria-hidden="true" />
+                Opening Soon
+              </span>
+            </div>
+            <h3 className="mt-3 text-base font-bold tracking-tight text-ink-900 sm:text-lg">
+              {category.title}
+            </h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-ink-700 sm:text-sm">
+              We are not currently offering this service—we will open this
+              division in the future soon.
+            </p>
+          </div>
+        </div>
+      )}
     </article>
   );
 }

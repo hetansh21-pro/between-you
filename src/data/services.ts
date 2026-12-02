@@ -10,6 +10,7 @@ export interface ServiceCategory {
   slug: string;
   title: string;
   shortTitle: string;
+  comingSoon?: boolean;
   description: string;
   extendedDescription: string;
   icon: ServiceIconKey;
@@ -109,6 +110,7 @@ export const serviceCategories: ServiceCategory[] = [
     slug: "business-professional-solutions",
     title: "Business & Professional Solutions",
     shortTitle: "Business Support",
+    comingSoon: true,
     description:
       "Practical business support that makes everyday operations easier.",
     extendedDescription:
@@ -149,6 +151,7 @@ export const serviceCategories: ServiceCategory[] = [
     slug: "supply-procurement",
     title: "Supply & Procurement",
     shortTitle: "Supply & Procurement",
+    comingSoon: true,
     description:
       "Helping customers and businesses find suitable suppliers and sourcing partners.",
     extendedDescription:
@@ -189,6 +192,7 @@ export const serviceCategories: ServiceCategory[] = [
     slug: "workforce-recruitment",
     title: "Workforce & Recruitment",
     shortTitle: "Workforce",
+    comingSoon: true,
     description:
       "Connecting businesses with suitable talent and professional resources.",
     extendedDescription:
@@ -227,6 +231,7 @@ export const serviceCategories: ServiceCategory[] = [
     slug: "infrastructure-maintenance",
     title: "Infrastructure & Maintenance",
     shortTitle: "Infrastructure",
+    comingSoon: true,
     description:
       "Connecting customers with suitable contractors and service professionals.",
     extendedDescription:

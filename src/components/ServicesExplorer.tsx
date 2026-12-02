@@ -68,6 +68,17 @@ export function ServicesExplorer({ categories }: ServicesExplorerProps) {
               }`}
             >
               {cat.shortTitle}
+              {cat.comingSoon && (
+                <span
+                  className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                    selectedSlug === cat.slug
+                      ? "bg-white/20 text-white"
+                      : "bg-muted-blue-100 text-navy-900"
+                  }`}
+                >
+                  Soon
+                </span>
+              )}
             </button>
           ))}
         </div>
