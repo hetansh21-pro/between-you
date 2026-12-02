@@ -57,9 +57,14 @@ export function Footer() {
                 <li key={category.slug}>
                   <Link
                     href={`/services/${category.slug}`}
-                    className="text-[#E6ECFA] transition-colors hover:text-white"
+                    className="inline-flex items-center gap-2 text-[#E6ECFA] transition-colors hover:text-white"
                   >
-                    {category.title}
+                    <span>{category.title}</span>
+                    {category.comingSoon && (
+                      <span className="rounded-full bg-white/10 px-1.5 py-0.5 text-[10px] font-semibold text-muted-blue-200">
+                        Soon
+                      </span>
+                    )}
                   </Link>
                 </li>
               ))}
