@@ -1,3 +1,5 @@
+import { isCategoryLocked } from "@/data/services";
+
 export interface EnquiryPayload {
   fullName: string;
   email: string;
@@ -55,6 +57,9 @@ export function validateEnquiryPayload(data: Partial<EnquiryPayload>): {
   }
   if (!data.serviceCategory?.trim()) {
     errors.serviceCategory = "Please select a service category.";
+  } else if (isCategoryLocked(data.serviceCategory)) {
+    errors.serviceCategory =
+      "This service category is opening in the future soon. Please select an active category.";
   }
   if (!data.requirementDescription?.trim() || data.requirementDescription.trim().length < 10) {
     errors.requirementDescription = "Please describe your requirement (at least 10 characters).";

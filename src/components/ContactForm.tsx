@@ -11,7 +11,11 @@ import {
   Send,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { budgetRanges, serviceCategories } from "@/data/services";
+import {
+  budgetRanges,
+  isCategoryLocked,
+  serviceCategories,
+} from "@/data/services";
 import { type EnquiryPayload, validateEnquiryPayload } from "@/lib/validation";
 import { buildMailtoUrl, buildWhatsAppUrl } from "@/lib/whatsapp";
 
@@ -36,13 +40,20 @@ export function ContactForm({
   initialService = "",
   initialModel = "",
 }: ContactFormProps) {
+  const safeInitialCategory = isCategoryLocked(initialCategory)
+    ? ""
+    : initialCategory;
+  const safeInitialService = isCategoryLocked(initialCategory)
+    ? ""
+    : initialService;
+
   const [form, setForm] = useState<EnquiryPayload>({
     fullName: "",
     email: "",
     phone: "",
     customerType: "Business",
-    serviceCategory: initialCategory,
-    specificService: initialService,
+    serviceCategory: safeInitialCategory,
+    specificService: safeInitialService,
     serviceModel: initialModel,
     requirementDescription: "",
     approximateBudget: "",
@@ -50,7 +61,7 @@ export function ContactForm({
   });
 
   const [showMoreOptions, setShowMoreOptions] = useState(
-    Boolean(initialService || initialModel)
+    Boolean(safeInitialService || initialModel)
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -70,18 +81,18 @@ export function ContactForm({
   }, [result]);
 
   useEffect(() => {
-    if (initialCategory || initialService || initialModel) {
+    if (safeInitialCategory || safeInitialService || initialModel) {
       setForm((prev) => ({
         ...prev,
-        serviceCategory: initialCategory || prev.serviceCategory,
-        specificService: initialService || prev.specificService,
+        serviceCategory: safeInitialCategory || prev.serviceCategory,
+        specificService: safeInitialService || prev.specificService,
         serviceModel: initialModel || prev.serviceModel,
       }));
-      if (initialService || initialModel) {
+      if (safeInitialService || initialModel) {
         setShowMoreOptions(true);
       }
     }
-  }, [initialCategory, initialService, initialModel]);
+  }, [safeInitialCategory, safeInitialService, initialModel]);
 
   const activeCategoryObj = serviceCategories.find(
     (c) => c.title === form.serviceCategory
@@ -169,8 +180,8 @@ export function ContactForm({
           email: "",
           phone: "",
           customerType: "Business",
-          serviceCategory: initialCategory,
-          specificService: initialService,
+          serviceCategory: safeInitialCategory,
+          specificService: safeInitialService,
           serviceModel: initialModel,
           requirementDescription: "",
           approximateBudget: "",
@@ -398,8 +409,13 @@ export function ContactForm({
               >
                 <option value="">Select a category</option>
                 {serviceCategories.map((cat) => (
-                  <option key={cat.slug} value={cat.title}>
+                  <option
+                    key={cat.slug}
+                    value={cat.title}
+                    disabled={Boolean(cat.comingSoon)}
+                  >
                     {cat.title}
+                    {cat.comingSoon ? " (Opening Soon — Locked)" : ""}
                   </option>
                 ))}
                 <option value="Multiple / Custom Requirement">

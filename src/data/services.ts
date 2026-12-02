@@ -273,6 +273,14 @@ export function getServiceCategoryBySlug(slug: string): ServiceCategory | undefi
   return serviceCategories.find((category) => category.slug === slug);
 }
 
+export function isCategoryLocked(title?: string): boolean {
+  if (!title) return false;
+  const trimmed = title.trim();
+  return serviceCategories.some(
+    (category) => Boolean(category.comingSoon) && category.title === trimmed
+  );
+}
+
 export const partnerCategories = [
   "Freelancer",
   "Agency",
