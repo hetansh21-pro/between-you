@@ -91,65 +91,61 @@ a[class*="px-"]:active {
   animation: btnRipple 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Brand Opening Intro: misaligned royal-blue bars glide into alignment, bridged by emerald green */
-@keyframes introBarLeft {
+/* Brand Opening Intro: exact 6 logo bars oscillating smoothly into alignment */
+@keyframes introBarSlideLeft {
   0% {
-    opacity: 0;
-    transform: translateX(-28px) scaleX(0.84);
+    opacity: 0.4;
+    transform: translateX(-48px);
   }
-  55% {
+  50% {
     opacity: 1;
-    transform: translateX(-8px) scaleX(1);
+    transform: translateX(0);
+  }
+  78% {
+    opacity: 1;
+    transform: translateX(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes introBarSlideRight {
+  0% {
+    opacity: 0.4;
+    transform: translateX(48px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  78% {
+    opacity: 1;
+    transform: translateX(-18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes introGreenSlide {
+  0% {
+    opacity: 0.35;
+    transform: translateX(64px) scaleX(0.72);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(0) scaleX(1);
+  }
+  78% {
+    opacity: 1;
+    transform: translateX(-14px) scaleX(1.03);
   }
   100% {
     opacity: 1;
     transform: translateX(0) scaleX(1);
-  }
-}
-
-@keyframes introBarRight {
-  0% {
-    opacity: 0;
-    transform: translateX(28px) scaleX(0.84);
-  }
-  55% {
-    opacity: 1;
-    transform: translateX(8px) scaleX(1);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0) scaleX(1);
-  }
-}
-
-@keyframes introGreenBridge {
-  0% {
-    opacity: 0;
-    transform: scaleX(0);
-    box-shadow: 0 0 0 0 rgba(21, 168, 43, 0);
-  }
-  55% {
-    opacity: 1;
-    transform: scaleX(1.06);
-    box-shadow: 0 0 24px 2px rgba(21, 168, 43, 0.35);
-  }
-  100% {
-    opacity: 1;
-    transform: scaleX(1);
-    box-shadow: 0 6px 18px -4px rgba(21, 168, 43, 0.28);
-  }
-}
-
-@keyframes introWordmarkUp {
-  0% {
-    opacity: 0;
-    transform: translateY(12px);
-    letter-spacing: 0.26em;
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-    letter-spacing: 0.14em;
   }
 }
 
@@ -181,20 +177,17 @@ a[class*="px-"]:active {
 }
 
 .intro-bar-left {
-  animation: introBarLeft 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: introBarSlideLeft 980ms cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
 }
 
 .intro-bar-right {
-  animation: introBarRight 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: introBarSlideRight 980ms cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
 }
 
 .intro-green-bridge {
+  transform-box: fill-box;
   transform-origin: center;
-  animation: introGreenBridge 620ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
-}
-
-.intro-wordmark-up {
-  animation: introWordmarkUp 540ms cubic-bezier(0.22, 1, 0.36, 1) 360ms both;
+  animation: introGreenSlide 980ms cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
 }
 
 .route-bridge-sweep {
@@ -216,7 +209,6 @@ a[class*="px-"]:active {
   .intro-bar-left,
   .intro-bar-right,
   .intro-green-bridge,
-  .intro-wordmark-up,
   .route-bridge-sweep,
   .route-content-align {
     animation: none !important;

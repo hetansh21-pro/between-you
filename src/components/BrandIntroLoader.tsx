@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 
-const EXIT_START_MS = 1050;
-const UNMOUNT_MS = 1480;
+const EXIT_START_MS = 1150;
+const UNMOUNT_MS = 1520;
 
 /**
- * Full-screen brand opening splash rendered above SSR markup on initial site load.
- * Animates the Between You 6-bar mark: staggered royal-blue bars aligning around
- * the central emerald-green connection bridge, before dissolving smoothly away.
+ * Compact, text-free brand opening loader using the exact 6 rectangular bars
+ * from Between You's icon mark (header-icon proportions: 5 #0033FC bars +
+ * central #15A82B green bar), animated smoothly before revealing the page.
  */
 export function BrandIntroLoader() {
   const [phase, setPhase] = useState<"active" | "exiting" | "done">("active");
@@ -41,63 +41,73 @@ export function BrandIntroLoader() {
       role="status"
       aria-label="Loading Between You"
       onClick={() => setPhase("exiting")}
-      className={`fixed inset-0 z-50 flex cursor-pointer items-center justify-center bg-white/98 backdrop-blur-xs transition-all duration-400 ease-out ${
+      className={`fixed inset-0 z-50 flex cursor-pointer items-center justify-center bg-white transition-all duration-350 ease-out ${
         isExiting
-          ? "pointer-events-none scale-[1.015] opacity-0"
+          ? "pointer-events-none scale-[1.01] opacity-0"
           : "opacity-100"
       }`}
     >
-      {/* Subtle architectural background glow matching brand navy & emerald */}
-      <div
+      {/* Exact 6-Bar Between You Icon Mark (no text, compact & sharp rectangular bars) */}
+      <svg
+        viewBox="0 0 488 376"
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 overflow-hidden"
+        className="h-auto w-14 overflow-visible sm:w-16"
       >
-        <div className="absolute top-1/2 left-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2548B8]/6 blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 h-48 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#15A82B]/8 blur-2xl" />
-      </div>
-
-      <div className="relative flex flex-col items-center px-6 text-center">
-        {/* Animated 6-Bar Connection Logo Mark */}
-        <div
-          aria-hidden="true"
-          className="flex flex-col items-center gap-[6px] py-2"
-        >
-          {/* Upper unaligned bars (slide into harmony) */}
-          <span
-            className="intro-bar-left h-[7px] w-16 rounded-full bg-[#0033FC]"
-            style={{ animationDelay: "40ms" }}
-          />
-          <span
-            className="intro-bar-right h-[7px] w-20 rounded-full bg-[#2548B8]"
-            style={{ animationDelay: "120ms" }}
-          />
-          {/* Core emerald-green connection bar */}
-          <span className="intro-green-bridge my-0.5 h-[8px] w-24 rounded-full bg-[#15A82B]" />
-          {/* Lower bars aligning into formation */}
-          <span
-            className="intro-bar-left h-[7px] w-20 rounded-full bg-[#2548B8]"
-            style={{ animationDelay: "160ms" }}
-          />
-          <span
-            className="intro-bar-right h-[7px] w-16 rounded-full bg-[#0033FC]"
-            style={{ animationDelay: "220ms" }}
-          />
-          <span
-            className="intro-bar-left h-[6px] w-11 rounded-full bg-[#13245E]/80"
-            style={{ animationDelay: "280ms" }}
-          />
-        </div>
-
-        {/* Brand Wordmark & Theme Meaning */}
-        <div className="intro-wordmark-up mt-6">
-          <p className="text-xl font-extrabold tracking-[0.14em] text-[#0A0C10] sm:text-2xl">
-            BETWEEN YOU
-          </p>
-          <p className="mt-2 text-xs font-medium tracking-wide text-[#4B5563]">
-            Aligning every moving part into one seamless connection
-          </p>
-        </div>
-      </div>
+        <rect
+          x="4"
+          y="4"
+          width="322"
+          height="43"
+          fill="#0033FC"
+          className="intro-bar-left"
+          style={{ animationDelay: "0ms" }}
+        />
+        <rect
+          x="143"
+          y="69"
+          width="342"
+          height="43"
+          fill="#0033FC"
+          className="intro-bar-right"
+          style={{ animationDelay: "70ms" }}
+        />
+        <rect
+          x="4"
+          y="134"
+          width="322"
+          height="43"
+          fill="#0033FC"
+          className="intro-bar-left"
+          style={{ animationDelay: "140ms" }}
+        />
+        <rect
+          x="104"
+          y="199"
+          width="381"
+          height="43"
+          fill="#15A82B"
+          className="intro-green-bridge"
+          style={{ animationDelay: "190ms" }}
+        />
+        <rect
+          x="104"
+          y="264"
+          width="381"
+          height="43"
+          fill="#0033FC"
+          className="intro-bar-right"
+          style={{ animationDelay: "240ms" }}
+        />
+        <rect
+          x="104"
+          y="329"
+          width="381"
+          height="44"
+          fill="#0033FC"
+          className="intro-bar-left"
+          style={{ animationDelay: "300ms" }}
+        />
+      </svg>
     </div>
   );
 }
