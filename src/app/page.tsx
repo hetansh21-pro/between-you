@@ -370,7 +370,7 @@ export default function HomePage() {
               <div className="mt-8 pt-6 border-t border-white/15">
                 <Link
                   href="/contact?model=Managed%20Service%20(Full%20Coordination)#enquiry-form"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white bg-navy-900 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-navy-800"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white bg-navy-950 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-white/10"
                 >
                   Manage My Project
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
