@@ -58,7 +58,7 @@ src/
   data/
     services.ts             # 6 categories and 45+ services with SEO metadata
   lib/
-    email.ts                # Server-side Resend REST API integration
+    email.ts                # Dual server-side email delivery (Nodemailer Gmail/SMTP + Resend)
     supabase.ts             # Server-only Supabase client (uses service role key)
     validation.ts           # Shared client & server form validation
     whatsapp.ts             # WhatsApp & mailto URL builders
@@ -100,8 +100,20 @@ supabase/
    - `SUPABASE_ANON_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY` (keep strictly server-side; never expose with `NEXT_PUBLIC_`)
 
-## Email Delivery Setup (Resend)
+## Email Delivery Setup (Gmail SMTP or Resend)
 
+The API routes support both **Gmail/custom SMTP (`nodemailer`)** and **Resend** out of the box—switching later only requires changing environment variables (zero code changes).
+
+### Option A: Gmail SMTP (Free, works immediately without a custom domain)
+1. Enable **2-Step Verification** on your Google account and generate a 16-character **App Password** under Google Account Security.
+2. Add these server-side environment variables to `.env.local` (and Vercel):
+   - `SMTP_HOST=smtp.gmail.com`
+   - `SMTP_PORT=465`
+   - `SMTP_USER=yourgmail@gmail.com`
+   - `SMTP_PASS=your-16-char-app-password`
+   - `EMAIL_TO=yourgmail@gmail.com` (inbox receiving enquiries & partner applications)
+
+### Option B: Resend API (Recommended once you connect a custom domain)
 1. Create an API key on [Resend](https://resend.com/) and verify your sending domain.
 2. Add these server-side environment variables:
    - `EMAIL_API_KEY`
