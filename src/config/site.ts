@@ -7,7 +7,7 @@ export const siteConfig = {
   description:
     "We simplify the way people and businesses get things done. Starting across Gujarat with plans to expand nationwide, we connect you with the right professionals and manage the process from requirement to delivery.",
   whatsappNumber: rawWhatsApp.replace(/\D/g, ""),
-  businessEmail: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "contact@yourcompany.in",
+  businessEmail: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "patelhetansh21@gmail.com",
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://yourcompany.in").replace(/\/$/, ""),
   location: "Gujarat, India (Expanding Across India)",
   defaultWhatsAppMessage:
