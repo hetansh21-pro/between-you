@@ -39,9 +39,9 @@ export const metadata: Metadata = {
     description: siteConfig.description,
     images: [
       {
-        url: "/images/hero-corporate.jpg",
-        width: 1200,
-        height: 900,
+        url: "/images/hero-brand.png",
+        width: 1920,
+        height: 1080,
         alt: `${siteConfig.companyName} — Multi-Service Business Solutions Across India`,
       },
     ],
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.companyName} | ${siteConfig.tagline}`,
     description: siteConfig.description,
-    images: ["/images/hero-corporate.jpg"],
+    images: ["/images/hero-brand.png"],
   },
   robots: {
     index: true,

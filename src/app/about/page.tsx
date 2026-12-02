@@ -49,7 +49,7 @@ export default function AboutPage() {
                 <div className="relative aspect-[16/10] w-full bg-muted-blue-50">
                   <Image
                     src="/images/about-coordination.jpg"
-                    alt="Minimal workspace showing structured project coordination and material swatches"
+                    alt="Between You branded workspace featuring white, royal blue, deep navy, and emerald coordination visuals"
                     fill
                     sizes="(max-width: 1024px) 100vw, 50vw"
                     className="object-cover transition-opacity duration-500 group-hover:opacity-90"
