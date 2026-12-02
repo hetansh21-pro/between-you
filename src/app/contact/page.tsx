@@ -55,10 +55,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
             {/* Left Column — Direct Channels */}
             <Scroll3DReveal className="lg:col-span-5 space-y-6">
               <div className="rounded-2xl border border-navy-950 bg-navy-950 p-7 text-white shadow-[0_18px_44px_-14px_rgba(19,36,94,0.36)]">
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-whatsapp-600 text-white ring-1 ring-whatsapp-500/50">
-                  <MessageCircle className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <h2 className="mt-4 text-xl font-bold">
+                <h2 className="text-xl font-bold">
                   Fastest Response via WhatsApp
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-[#E6ECFA]">
