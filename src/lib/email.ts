@@ -1,10 +1,18 @@
+import fs from "node:fs";
+import path from "node:path";
 import nodemailer from "nodemailer";
+
+export interface EmailLogoRenderContext {
+  logoMode: "cid" | "url" | "html";
+  publicBaseUrl?: string;
+}
 
 interface EmailSendOptions {
   subject: string;
+  senderName?: string;
   replyTo?: string;
   to?: string;
-  html: string;
+  html: string | ((ctx: EmailLogoRenderContext) => string);
   text: string;
 }
 
@@ -22,6 +30,62 @@ export function escapeHtml(value: string): string {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+function sanitizeDisplayName(value: string): string {
+  return value.replace(/[\r\n"<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 80);
+}
+
+function formatFromAddress(rawAddress: string, senderName?: string): string {
+  // Extract bare email even if configured as `"Name" <email@domain.com>`
+  const bracketMatch = rawAddress.match(/<([^>]+)>/);
+  const emailOnly = (bracketMatch ? bracketMatch[1] : rawAddress).trim();
+  const cleanSender = senderName ? sanitizeDisplayName(senderName) : "";
+  const label = cleanSender ? `${cleanSender} (Between You)` : "Between You";
+  return `"${label}" <${emailOnly}>`;
+}
+
+function resolvePublicBaseUrl(): string | undefined {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (configured && configured !== "https://yourcompany.in") {
+    return configured.replace(/\/$/, "");
+  }
+  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  if (vercelProd) {
+    return `https://${vercelProd.replace(/\/$/, "")}`;
+  }
+  const vercelUrl = process.env.VERCEL_URL?.trim();
+  if (vercelUrl) {
+    return `https://${vercelUrl.replace(/\/$/, "")}`;
+  }
+  return undefined;
+}
+
+function getInlineLogoAttachments() {
+  const iconPath = path.join(process.cwd(), "public", "images", "header-icon.png");
+  const wordmarkPath = path.join(process.cwd(), "public", "images", "logo-wordmark.png");
+  if (!fs.existsSync(iconPath) || !fs.existsSync(wordmarkPath)) {
+    return null;
+  }
+  return [
+    {
+      filename: "betweenyou-icon.png",
+      path: iconPath,
+      cid: "betweenyou-icon",
+    },
+    {
+      filename: "betweenyou-wordmark.png",
+      path: wordmarkPath,
+      cid: "betweenyou-wordmark",
+    },
+  ];
+}
+
+function renderHtml(
+  htmlOption: EmailSendOptions["html"],
+  ctx: EmailLogoRenderContext
+): string {
+  return typeof htmlOption === "function" ? htmlOption(ctx) : htmlOption;
 }
 
 interface SmtpConfig {
@@ -54,9 +118,7 @@ function getSmtpConfig(): SmtpConfig | null {
 
   const customFrom = process.env.SMTP_FROM?.trim() || process.env.EMAIL_FROM?.trim();
   const from =
-    customFrom && customFrom !== "onboarding@resend.dev"
-      ? customFrom
-      : `"Between You" <${user}>`;
+    customFrom && customFrom !== "onboarding@resend.dev" ? customFrom : user;
 
   return { host, port, secure, user, pass, from };
 }
@@ -66,7 +128,13 @@ async function sendViaResend(
   toEmail: string,
   options: EmailSendOptions
 ): Promise<EmailDeliveryResult> {
-  const fromEmail = process.env.EMAIL_FROM?.trim() || "onboarding@resend.dev";
+  const baseFrom = process.env.EMAIL_FROM?.trim() || "onboarding@resend.dev";
+  const fromEmail = formatFromAddress(baseFrom, options.senderName);
+  const publicBaseUrl = resolvePublicBaseUrl();
+  const html = renderHtml(options.html, {
+    logoMode: publicBaseUrl ? "url" : "html",
+    publicBaseUrl,
+  });
 
   try {
     const response = await fetch("https://api.resend.com/emails", {
@@ -80,7 +148,7 @@ async function sendViaResend(
         to: [toEmail],
         reply_to: options.replyTo,
         subject: options.subject,
-        html: options.html,
+        html,
         text: options.text,
       }),
     });
@@ -115,6 +183,16 @@ async function sendViaSmtp(
   toEmail: string,
   options: EmailSendOptions
 ): Promise<EmailDeliveryResult> {
+  const fromAddress = formatFromAddress(smtp.from, options.senderName);
+  const inlineLogos = getInlineLogoAttachments();
+  const publicBaseUrl = resolvePublicBaseUrl();
+  const html = renderHtml(
+    options.html,
+    inlineLogos
+      ? { logoMode: "cid" }
+      : { logoMode: publicBaseUrl ? "url" : "html", publicBaseUrl }
+  );
+
   try {
     const transporter = nodemailer.createTransport({
       host: smtp.host,
@@ -127,12 +205,13 @@ async function sendViaSmtp(
     });
 
     await transporter.sendMail({
-      from: smtp.from,
+      from: fromAddress,
       to: toEmail,
       replyTo: options.replyTo,
       subject: options.subject,
-      html: options.html,
+      html,
       text: options.text,
+      ...(inlineLogos ? { attachments: inlineLogos } : {}),
     });
 
     return {

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { siteConfig } from "@/config/site";
-import { escapeHtml, sendTransactionalEmail } from "@/lib/email";
+import { sendTransactionalEmail } from "@/lib/email";
+import { buildBrandedNotificationHtml } from "@/lib/email-template";
 import { getServerSupabaseClient } from "@/lib/supabase";
 import { type EnquiryPayload, validateEnquiryPayload } from "@/lib/validation";
 
@@ -53,31 +54,39 @@ export async function POST(request: Request) {
     payload.requirementDescription,
   ].filter(Boolean);
 
-  const html = `
-    <div style="font-family: Arial, sans-serif; color: #111827; line-height: 1.6; max-width: 640px;">
-      <h2 style="color: #13245E; margin-bottom: 16px;">New Customer Requirement</h2>
-      <table style="width: 100%; border-collapse: collapse; margin-bottom: 16px;">
-        <tr><td style="padding: 6px 0; font-weight: 600; width: 180px;">Full Name</td><td>${escapeHtml(payload.fullName)}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: 600;">Email</td><td>${escapeHtml(payload.email)}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: 600;">Phone</td><td>${escapeHtml(payload.phone)}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: 600;">Customer Type</td><td>${escapeHtml(payload.customerType)}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: 600;">Service Category</td><td>${escapeHtml(payload.serviceCategory)}</td></tr>
-        ${payload.specificService ? `<tr><td style="padding: 6px 0; font-weight: 600;">Specific Service</td><td>${escapeHtml(payload.specificService)}</td></tr>` : ""}
-        ${payload.serviceModel ? `<tr><td style="padding: 6px 0; font-weight: 600;">Service Model</td><td>${escapeHtml(payload.serviceModel)}</td></tr>` : ""}
-        <tr><td style="padding: 6px 0; font-weight: 600;">Approximate Budget</td><td>${escapeHtml(payload.approximateBudget)}</td></tr>
-        <tr><td style="padding: 6px 0; font-weight: 600;">Preferred Contact</td><td>${escapeHtml(payload.preferredContactMethod)}</td></tr>
-      </table>
-      <div style="padding: 12px 16px; background: #F5F7FC; border-left: 3px solid #2548B8;">
-        <div style="font-weight: 600; margin-bottom: 4px;">Requirement Description</div>
-        <div style="white-space: pre-wrap;">${escapeHtml(payload.requirementDescription)}</div>
-      </div>
-    </div>
-  `;
+  const rows = [
+    { label: "Full Name", value: payload.fullName },
+    { label: "Email", value: payload.email, href: `mailto:${payload.email}` },
+    { label: "Phone", value: payload.phone, href: `tel:${payload.phone.replace(/\s+/g, "")}` },
+    { label: "Customer Type", value: payload.customerType },
+    { label: "Service Category", value: payload.serviceCategory },
+    ...(payload.specificService
+      ? [{ label: "Specific Service", value: payload.specificService }]
+      : []),
+    ...(payload.serviceModel
+      ? [{ label: "Preferred Model", value: payload.serviceModel }]
+      : []),
+    { label: "Approximate Budget", value: payload.approximateBudget },
+    { label: "Preferred Contact", value: payload.preferredContactMethod },
+  ];
 
   const emailResult = await sendTransactionalEmail({
-    subject: `${siteConfig.emailSubject} — ${payload.serviceCategory} (${payload.fullName})`,
+    subject: `${payload.fullName} — ${payload.serviceCategory} (${siteConfig.companyName})`,
+    senderName: payload.fullName,
     replyTo: payload.email,
-    html,
+    html: ({ logoMode, publicBaseUrl }) =>
+      buildBrandedNotificationHtml({
+        badge: "New Customer Enquiry",
+        title: "Customer Requirement Submitted By",
+        senderName: payload.fullName,
+        senderEmail: payload.email,
+        senderPhone: payload.phone,
+        rows,
+        messageTitle: "Requirement Description",
+        messageBody: payload.requirementDescription,
+        logoMode,
+        publicBaseUrl,
+      }),
     text: textLines.join("\n"),
   });
 
