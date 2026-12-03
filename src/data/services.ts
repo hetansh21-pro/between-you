@@ -20,6 +20,7 @@ export interface ServiceCategory {
   seoDescription: string;
   keywords: string[];
   services: string[];
+  serviceDescriptions: Record<string, string>;
   whoItIsFor: string[];
   brokerageExample: string;
   managedExample: string;
@@ -56,6 +57,24 @@ export const serviceCategories: ServiceCategory[] = [
       "IT Consulting",
       "Technical Support",
     ],
+    serviceDescriptions: {
+      "Website Development":
+        "Responsive business websites built for speed, SEO visibility, and clean conversion.",
+      "E-commerce Development":
+        "Online stores with catalog structure, checkout flows, and payment gateway integration.",
+      "Mobile Application Development":
+        "Android and iOS apps tailored for customer engagement and business operations.",
+      "Custom Software Development":
+        "Bespoke web applications, portals, and internal tools built around your workflow.",
+      "AI Automation":
+        "Practical AI chatbots, lead qualification, and smart document automation setups.",
+      "Business Automation":
+        "CRM pipelines, billing alerts, and automated multi-tool team workflows.",
+      "IT Consulting":
+        "Technical architecture guidance, software stack selection, and vendor scoping.",
+      "Technical Support":
+        "Reliable ongoing maintenance, bug resolution, backups, and system monitoring.",
+    },
     whoItIsFor: [
       "Businesses launching a new corporate website or e-commerce storefront",
       "Companies automating repetitive workflows or integrating software tools",
@@ -96,6 +115,23 @@ export const serviceCategories: ServiceCategory[] = [
       "Video Editing",
       "Website Design",
     ],
+    serviceDescriptions: {
+      "Graphic Design":
+        "Clean print collaterals, brochures, packaging artwork, and social creatives.",
+      "Logo & Branding":
+        "Distinctive logos, brand palettes, typography rules, and identity kits.",
+      "Social Media Management":
+        "Consistent content calendars, reels, and audience growth across key platforms.",
+      SEO: "On-page optimization, local search ranking improvements, and organic traffic growth.",
+      "Digital Advertising":
+        "Targeted Google, Meta, and LinkedIn campaigns focused on qualified leads.",
+      "Content Creation":
+        "Clear website copy, product descriptions, articles, and brand messaging.",
+      "Video Editing":
+        "Short-form reels, promo edits, captions, and polished explainer videos.",
+      "Website Design":
+        "Modern UI layouts and intuitive user journeys before frontend development begins.",
+    },
     whoItIsFor: [
       "New brands needing a cohesive visual identity and launch assets",
       "Growing businesses seeking consistent SEO, content, and paid campaign execution",
@@ -137,6 +173,24 @@ export const serviceCategories: ServiceCategory[] = [
       "Research Services",
       "Business Operations Support",
     ],
+    serviceDescriptions: {
+      "Business Consulting":
+        "Practical guidance on structuring operations, sales processes, and scaling.",
+      "Business Process Outsourcing":
+        "Dedicated external teams handling repeatable back-office tasks reliably.",
+      "Documentation Assistance":
+        "Organized SOPs, pitch decks, proposals, and formal business paperwork.",
+      "Data Entry":
+        "Accurate spreadsheet cleanup, CRM updates, and structured catalog entry.",
+      "Virtual Assistance":
+        "Day-to-day inbox, scheduling, follow-ups, and remote executive coordination.",
+      "Administrative Support":
+        "Streamlined office paperwork, vendor coordination, and recurring admin routines.",
+      "Research Services":
+        "Structured competitor benchmarking, vendor comparisons, and market insights.",
+      "Business Operations Support":
+        "Coordinated back-office support keeping daily workflows running on schedule.",
+    },
     whoItIsFor: [
       "SMEs outsourcing routine data entry, documentation, or administrative tasks",
       "Founders and executives needing structured market research or virtual assistance",
@@ -178,6 +232,24 @@ export const serviceCategories: ServiceCategory[] = [
       "Office Equipment",
       "Custom Product Manufacturing",
     ],
+    serviceDescriptions: {
+      "Product Sourcing":
+        "Finding verified-fit products matched to your quality, quantity, and price target.",
+      "Manufacturer Discovery":
+        "Direct introductions to capable regional and national factory partners.",
+      "Wholesale Procurement":
+        "Bulk trade purchasing with clear quotes, terms, and supply continuity.",
+      "Raw Material Sourcing":
+        "Dependable sourcing for industrial inputs, components, and production stock.",
+      "Product Packaging":
+        "Custom boxes, pouches, labels, and protective transit packaging partners.",
+      "Printing Services":
+        "Commercial offset and digital printing for catalogs, flyers, and stationery.",
+      "Office Equipment":
+        "Sourcing workstations, electronics, furniture, and commercial setup essentials.",
+      "Custom Product Manufacturing":
+        "Coordinating samples, tooling specs, and white-label production batches.",
+    },
     whoItIsFor: [
       "Retailers and D2C brands looking for reliable manufacturers or packaging suppliers",
       "Businesses procuring wholesale goods, raw materials, or office equipment",
@@ -217,6 +289,20 @@ export const serviceCategories: ServiceCategory[] = [
       "Business Hiring Support",
       "Project-Based Teams",
     ],
+    serviceDescriptions: {
+      "Recruitment Assistance":
+        "Sourcing and shortlisting vetted candidates aligned with role requirements.",
+      "Freelance Professionals":
+        "Independent specialists ready for scoped design, tech, or marketing tasks.",
+      "Skilled Workforce Sourcing":
+        "Connecting technical trades, supervisors, and operational staff efficiently.",
+      "Temporary Staffing":
+        "Flexible short-term personnel to handle seasonal spikes or special events.",
+      "Business Hiring Support":
+        "End-to-end hiring coordination with partner recruiters from JD to interviews.",
+      "Project-Based Teams":
+        "Assembling multi-skill execution squads tailored to fixed-scope initiatives.",
+    },
     whoItIsFor: [
       "Growing companies expanding sales, operations, or technical teams",
       "Businesses requiring short-term staffing or specialized project-based teams",
@@ -257,6 +343,22 @@ export const serviceCategories: ServiceCategory[] = [
       "Office Setup",
       "Repair & Maintenance",
     ],
+    serviceDescriptions: {
+      "Construction Contractors":
+        "Civil contractors and execution crews for commercial and residential builds.",
+      "Interior Work":
+        "Office, retail, and workspace fit-outs handled with clear milestone tracking.",
+      "Electrical Services":
+        "Commercial wiring, panel upgrades, lighting setups, and safety inspections.",
+      Plumbing:
+        "Installation, pipeline repairs, and sanitary fitting for sites and offices.",
+      "Property Maintenance":
+        "Routine upkeep, preventive servicing, and prompt facility repair support.",
+      "Office Setup":
+        "Coordinating partitions, cabling, furnishings, and move-in readiness.",
+      "Repair & Maintenance":
+        "On-call skilled technicians for urgent fixes across commercial spaces.",
+    },
     whoItIsFor: [
       "Businesses setting up or renovating new office spaces and commercial premises",
       "Property owners needing reliable electrical, plumbing, or ongoing maintenance",
