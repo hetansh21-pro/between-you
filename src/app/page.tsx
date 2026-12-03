@@ -13,6 +13,7 @@ import {
   Users,
 } from "lucide-react";
 import { CTASection } from "@/components/CTASection";
+import { BrokerageCardBg, ManagedCardBg } from "@/components/EngagementCardBg";
 import { Hero } from "@/components/Hero";
 import { Scroll3DReveal } from "@/components/Scroll3DReveal";
 import { ServiceGrid } from "@/components/ServiceGrid";
@@ -241,9 +242,10 @@ export default function HomePage() {
 
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
             {/* CARD A — FIND A SERVICE PROVIDER (Brokerage Model) */}
-            <div className="flex flex-col justify-between rounded-2xl border border-muted-blue-100 bg-white p-8 shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)] sm:p-10">
-              <div className="space-y-4">
-                <span className="inline-flex rounded-md border border-muted-blue-100 bg-muted-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-ink-900/85">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-muted-blue-200/80 bg-gradient-to-br from-white via-[#F9FBFF] to-[#EDF2FF] p-8 shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)] transition-[border-color,box-shadow] duration-300 hover:border-[#2548B8]/40 hover:shadow-[0_18px_44px_-16px_rgba(0,35,165,0.17)] sm:p-10">
+              <BrokerageCardBg />
+              <div className="relative z-10 space-y-4">
+                <span className="inline-flex rounded-md border border-muted-blue-200/80 bg-white/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-ink-900/85 shadow-2xs">
                   Brokerage Model
                 </span>
                 <h3 className="text-2xl font-bold tracking-tight text-ink-900">
@@ -287,10 +289,10 @@ export default function HomePage() {
                 </ul>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-slate-100">
+              <div className="relative z-10 mt-8 border-t border-muted-blue-200/60 pt-6">
                 <Link
                   href="/contact?model=Brokerage%20(Find%20a%20Partner)#enquiry-form"
-                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-muted-blue-300 bg-white px-6 py-3 text-sm font-semibold text-muted-blue-700 transition-colors hover:bg-muted-blue-50 hover:border-muted-blue-400 hover:text-muted-blue-700"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-muted-blue-300 bg-white/95 px-6 py-3 text-sm font-semibold text-muted-blue-700 transition-colors hover:border-muted-blue-400 hover:bg-muted-blue-50 hover:text-muted-blue-700"
                 >
                   Find a Partner
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -299,8 +301,9 @@ export default function HomePage() {
             </div>
 
             {/* CARD B — LET US MANAGE YOUR PROJECT (Managed Service Model) */}
-            <div className="flex flex-col justify-between rounded-2xl border border-navy-950 bg-navy-950 p-8 text-white shadow-[0_18px_44px_-14px_rgba(19,36,94,0.36)] sm:p-10">
-              <div className="space-y-4">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-navy-950 bg-gradient-to-br from-[#162B70] via-[#13245E] to-[#0B173D] p-8 text-white shadow-[0_18px_44px_-14px_rgba(19,36,94,0.36)] transition-[border-color,box-shadow] duration-300 hover:shadow-[0_22px_50px_-14px_rgba(19,36,94,0.44)] sm:p-10">
+              <ManagedCardBg />
+              <div className="relative z-10 space-y-4">
                 <span className="inline-flex rounded-md border border-muted-blue-300/30 bg-muted-blue-500/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-muted-blue-200">
                   Managed Service Model
                 </span>
@@ -345,10 +348,10 @@ export default function HomePage() {
                 </ul>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-white/15">
+              <div className="relative z-10 mt-8 border-t border-white/15 pt-6">
                 <Link
                   href="/contact?model=Managed%20Service%20(Full%20Coordination)#enquiry-form"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white bg-navy-950 px-6 py-3 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-white/10"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-white bg-navy-950/70 px-6 py-3 text-sm font-semibold text-white shadow-sm backdrop-blur-xs transition-colors hover:bg-white/12"
                 >
                   Manage My Project
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -400,8 +403,67 @@ export default function HomePage() {
       {/* SECTION 7 — BECOME A PARTNER */}
       <section className="border-b border-slate-200/70 bg-transparent py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-start justify-between gap-8 rounded-2xl border border-muted-blue-100 bg-white p-8 shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)] sm:p-12 lg:flex-row lg:items-center">
-            <div className="max-w-2xl space-y-3">
+          <div className="group relative flex flex-col items-start justify-between gap-8 overflow-hidden rounded-2xl border border-muted-blue-200/80 bg-gradient-to-br from-white via-[#F9FBFF] to-[#EDF2FF] p-8 shadow-[0_14px_38px_-14px_rgba(0,35,165,0.11)] transition-[border-color,box-shadow] duration-300 hover:border-[#2548B8]/40 hover:shadow-[0_20px_46px_-16px_rgba(0,35,165,0.16)] sm:p-12 lg:flex-row lg:items-center">
+            {/* Top Brand Palette Strip */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#2548B8]/75 via-[#0033FC]/80 to-[#15A82B]/75"
+            />
+
+            {/* Soft Brand-Palette Corner Glows */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-12 -top-12 h-40 w-40 rounded-full bg-[#0033FC]/[0.06] blur-2xl transition-transform duration-500 group-hover:scale-110"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute right-10 -bottom-12 h-36 w-36 rounded-full bg-[#15A82B]/[0.07] blur-2xl transition-transform duration-500 group-hover:scale-110"
+            />
+
+            {/* Partner Network & Business Growth Geometric Background Graphic */}
+            <svg
+              viewBox="0 0 420 200"
+              aria-hidden="true"
+              className="pointer-events-none absolute right-2 bottom-0 h-44 w-auto opacity-[0.11] transition-all duration-500 group-hover:opacity-[0.17] group-hover:scale-[1.02] sm:right-6 sm:h-52"
+            >
+              {/* Network connection lines bridging partners */}
+              <line x1="56" y1="142" x2="152" y2="96" stroke="#2548B8" strokeWidth="2.5" strokeDasharray="5 5" />
+              <line x1="78" y1="54" x2="152" y2="96" stroke="#2548B8" strokeWidth="2.5" />
+              <line x1="152" y1="96" x2="246" y2="74" stroke="#15A82B" strokeWidth="3" />
+              <line x1="152" y1="96" x2="226" y2="148" stroke="#2548B8" strokeWidth="2.5" />
+
+              {/* Ascending business growth bars */}
+              <rect x="268" y="132" width="24" height="58" rx="4" fill="#2548B8" />
+              <rect x="304" y="104" width="24" height="86" rx="4" fill="#0033FC" />
+              <rect x="340" y="72" width="24" height="118" rx="4" fill="#15A82B" />
+              <rect x="376" y="42" width="24" height="148" rx="4" fill="#0033FC" />
+
+              {/* Growth trend arc */}
+              <path
+                d="M262 114 L316 84 L352 54 L388 22"
+                fill="none"
+                stroke="#15A82B"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+              />
+              <path
+                d="M374 22 H388 V36"
+                fill="none"
+                stroke="#15A82B"
+                strokeWidth="3.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+
+              {/* Partner network nodes */}
+              <circle cx="78" cy="54" r="9" fill="#0033FC" />
+              <circle cx="56" cy="142" r="8" fill="#2548B8" />
+              <circle cx="152" cy="96" r="13" fill="#15A82B" />
+              <circle cx="246" cy="74" r="9" fill="#0033FC" />
+              <circle cx="226" cy="148" r="8" fill="#2548B8" />
+            </svg>
+
+            <div className="relative z-10 max-w-2xl space-y-3">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-blue-700">
                 <Handshake className="h-4 w-4" aria-hidden="true" />
                 Partner Network
@@ -417,7 +479,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/become-a-partner"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-muted-blue-700 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-muted-blue-600"
+              className="relative z-10 inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-muted-blue-700 px-6 py-3.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-muted-blue-600"
             >
               Become a Partner
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

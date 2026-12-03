@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { CTASection } from "@/components/CTASection";
 import { DetailedWorkflowTimeline } from "@/components/DetailedWorkflowTimeline";
+import { BrokerageCardBg, ManagedCardBg } from "@/components/EngagementCardBg";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -95,9 +96,10 @@ export default function HowItWorksPage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <div className="flex flex-col justify-between rounded-2xl border border-muted-blue-100 bg-white p-8 shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)]">
-              <div className="space-y-4">
-                <span className="inline-flex rounded-md bg-slate-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-ink-900/85">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-muted-blue-200/80 bg-gradient-to-br from-white via-[#F9FBFF] to-[#EDF2FF] p-8 shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)] transition-[border-color,box-shadow] duration-300 hover:border-[#2548B8]/40 hover:shadow-[0_18px_44px_-16px_rgba(0,35,165,0.17)]">
+              <BrokerageCardBg />
+              <div className="relative z-10 space-y-4">
+                <span className="inline-flex rounded-md border border-muted-blue-200/80 bg-white/90 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-ink-900/85 shadow-2xs">
                   1. Brokerage Model
                 </span>
                 <h3 className="text-2xl font-bold text-ink-900">
@@ -124,10 +126,10 @@ export default function HowItWorksPage() {
                   </li>
                 </ul>
               </div>
-              <div className="mt-8 pt-6 border-t border-slate-100">
+              <div className="relative z-10 mt-8 border-t border-muted-blue-200/60 pt-6">
                 <Link
                   href="/contact?model=Brokerage%20(Find%20a%20Partner)#enquiry-form"
-                  className="inline-flex items-center gap-2 rounded-lg border border-muted-blue-300 px-5 py-2.5 text-sm font-semibold text-muted-blue-700 transition-colors hover:bg-muted-blue-50 hover:border-muted-blue-400 hover:text-muted-blue-700"
+                  className="inline-flex items-center gap-2 rounded-lg border border-muted-blue-300 bg-white/95 px-5 py-2.5 text-sm font-semibold text-muted-blue-700 transition-colors hover:border-muted-blue-400 hover:bg-muted-blue-50 hover:text-muted-blue-700"
                 >
                   Find a Partner
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -135,8 +137,9 @@ export default function HowItWorksPage() {
               </div>
             </div>
 
-            <div className="flex flex-col justify-between rounded-2xl border border-navy-950 bg-navy-950 p-8 text-white shadow-[0_18px_44px_-14px_rgba(19,36,94,0.36)]">
-              <div className="space-y-4">
+            <div className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-navy-950 bg-gradient-to-br from-[#162B70] via-[#13245E] to-[#0B173D] p-8 text-white shadow-[0_18px_44px_-14px_rgba(19,36,94,0.36)] transition-[border-color,box-shadow] duration-300 hover:shadow-[0_22px_50px_-14px_rgba(19,36,94,0.44)]">
+              <ManagedCardBg />
+              <div className="relative z-10 space-y-4">
                 <span className="inline-flex rounded-md border border-muted-blue-300/30 bg-muted-blue-500/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-muted-blue-200">
                   2. Managed Service Model
                 </span>
@@ -164,10 +167,10 @@ export default function HowItWorksPage() {
                   </li>
                 </ul>
               </div>
-              <div className="mt-8 pt-6 border-t border-white/15">
+              <div className="relative z-10 mt-8 border-t border-white/15 pt-6">
                 <Link
                   href="/contact?model=Managed%20Service%20(Full%20Coordination)#enquiry-form"
-                  className="inline-flex items-center gap-2 rounded-xl border border-white bg-navy-950 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-white/10"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white bg-navy-950/70 px-5 py-2.5 text-sm font-semibold text-white shadow-sm backdrop-blur-xs transition-colors hover:bg-white/12"
                 >
                   Manage My Project
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
