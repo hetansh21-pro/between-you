@@ -234,6 +234,58 @@ a[class*="px-"]:active {
   animation: imageShineSweep 3.8s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
 }
 
+/* Interactive 4-step workflow animations */
+@keyframes workflowStepBar {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes workflowSignalGlide {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(350%);
+    opacity: 0.2;
+  }
+}
+
+@keyframes workflowFloatPulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+.workflow-step-fill {
+  transform-origin: left;
+  animation: workflowStepBar 2.8s linear forwards;
+}
+
+.workflow-step-fill-slow {
+  transform-origin: left;
+  animation: workflowStepBar 4.2s linear forwards;
+}
+
+.workflow-signal-glide {
+  animation: workflowSignalGlide 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.workflow-float-pulse {
+  animation: workflowFloatPulse 1.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   button:not(:disabled):active,
   a[class*="px-"]:active {
@@ -247,7 +299,11 @@ a[class*="px-"]:active {
   .intro-bar-right,
   .intro-green-bridge,
   .route-bridge-sweep,
-  .route-content-align {
+  .route-content-align,
+  .workflow-step-fill,
+  .workflow-step-fill-slow,
+  .workflow-signal-glide,
+  .workflow-float-pulse {
     animation: none !important;
   }
 }

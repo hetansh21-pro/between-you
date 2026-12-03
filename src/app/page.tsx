@@ -16,6 +16,7 @@ import { CTASection } from "@/components/CTASection";
 import { Hero } from "@/components/Hero";
 import { Scroll3DReveal } from "@/components/Scroll3DReveal";
 import { ServiceGrid } from "@/components/ServiceGrid";
+import { WorkflowAnimation } from "@/components/WorkflowAnimation";
 import { serviceCategories } from "@/data/services";
 
 const valueCards = [
@@ -205,31 +206,8 @@ export default function HomePage() {
           </div>
 
           <Scroll3DReveal>
-            <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-              {steps.map((step, index) => (
-                <div
-                  key={step.number}
-                  className="relative flex flex-col rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] p-6 transition-all duration-300  hover:border-muted-blue-300"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-muted-blue-700 text-sm font-bold text-white shadow-xs">
-                      {step.number}
-                    </span>
-                    {index < steps.length - 1 && (
-                      <ArrowRight
-                        className="hidden h-4 w-4 text-slate-300 lg:block"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </div>
-                  <h3 className="mt-5 text-base font-bold text-ink-900">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-700">
-                    {step.description}
-                  </p>
-                </div>
-              ))}
+            <div className="mt-12">
+              <WorkflowAnimation steps={steps} headingLevel="h3" />
             </div>
           </Scroll3DReveal>
 

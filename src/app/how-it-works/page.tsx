@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { CTASection } from "@/components/CTASection";
+import { DetailedWorkflowTimeline } from "@/components/DetailedWorkflowTimeline";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -74,27 +75,7 @@ export default function HowItWorksPage() {
       {/* 4-Step Process */}
       <section className="border-b border-slate-200/70 bg-transparent py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {workflowSteps.map((step) => (
-              <div
-                key={step.number}
-                className="flex flex-col rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] p-6"
-              >
-                <span className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-muted-blue-700 text-sm font-bold text-white shadow-xs">
-                  {step.number}
-                </span>
-                <h2 className="mt-5 text-lg font-bold text-ink-900">
-                  {step.title}
-                </h2>
-                <p className="mt-2 text-sm font-medium text-ink-900/85">
-                  {step.description}
-                </p>
-                <p className="mt-3 text-xs leading-relaxed text-ink-700">
-                  {step.detail}
-                </p>
-              </div>
-            ))}
-          </div>
+          <DetailedWorkflowTimeline steps={workflowSteps} />
         </div>
       </section>
 
