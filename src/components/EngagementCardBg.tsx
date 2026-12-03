@@ -191,3 +191,108 @@ export function AboutPillarBg({
     </>
   );
 }
+
+/**
+ * Architectural dot-mesh surface, watermark step numeral (01-03), and
+ * pillar-specific visual graphic for the 3 flagship homepage cards.
+ */
+export function HomePillarCardBg({ index }: { index: number }) {
+  const numLabel = String(index + 1).padStart(2, "0");
+
+  return (
+    <>
+      {/* Subtle architectural dot matrix masked into top-right corner */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 opacity-70 transition-opacity duration-500 group-hover:opacity-100"
+        style={{
+          backgroundImage:
+            "radial-gradient(circle, rgba(37, 72, 184, 0.14) 1px, transparent 1px)",
+          backgroundSize: "16px 16px",
+          maskImage:
+            "radial-gradient(circle at 92% 18%, black 0%, rgba(0,0,0,0.45) 38%, transparent 72%)",
+          WebkitMaskImage:
+            "radial-gradient(circle at 92% 18%, black 0%, rgba(0,0,0,0.45) 38%, transparent 72%)",
+        }}
+      />
+
+      {/* Gentle bottom-right brand glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-10 -bottom-10 h-32 w-32 rounded-full bg-[#15A82B]/[0.07] blur-2xl transition-transform duration-500 group-hover:scale-125"
+      />
+
+      {/* Oversized Subtle Architectural Pillar Numeral */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute right-5 top-3 select-none text-5xl font-extrabold tracking-tight text-[#2548B8]/[0.065] transition-colors duration-500 group-hover:text-[#15A82B]/[0.14]"
+      >
+        {numLabel}
+      </span>
+
+      {/* Distinct Minimal Visual Motif per Pillar */}
+      {index === 0 && (
+        <svg
+          viewBox="0 0 180 90"
+          aria-hidden="true"
+          className="pointer-events-none absolute right-4 bottom-2 h-16 w-auto opacity-[0.13] transition-all duration-500 group-hover:opacity-[0.22] group-hover:translate-x-[-2px]"
+        >
+          <path d="M18 22 Q68 22 96 45" fill="none" stroke="#2548B8" strokeWidth="2" strokeLinecap="round" />
+          <path d="M12 45 H96" fill="none" stroke="#0033FC" strokeWidth="2" strokeLinecap="round" />
+          <path d="M18 68 Q68 68 96 45" fill="none" stroke="#2548B8" strokeWidth="2" strokeLinecap="round" />
+          <line x1="96" y1="45" x2="152" y2="45" stroke="#15A82B" strokeWidth="2.5" strokeLinecap="round" />
+          <circle cx="96" cy="45" r="7" fill="#15A82B" />
+          <circle cx="152" cy="45" r="9" fill="none" stroke="#15A82B" strokeWidth="2" />
+        </svg>
+      )}
+
+      {index === 1 && (
+        <svg
+          viewBox="0 0 180 90"
+          aria-hidden="true"
+          className="pointer-events-none absolute right-4 bottom-2 h-16 w-auto opacity-[0.13] transition-all duration-500 group-hover:opacity-[0.22] group-hover:scale-[1.04]"
+        >
+          <circle cx="92" cy="46" r="24" fill="none" stroke="#0033FC" strokeWidth="2" />
+          <circle cx="122" cy="46" r="24" fill="none" stroke="#15A82B" strokeWidth="2" />
+          <circle cx="107" cy="46" r="9" fill="#15A82B" fillOpacity="0.25" />
+          <path
+            d="M102 46 L105.5 49.5 L112 43"
+            fill="none"
+            stroke="#15A82B"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )}
+
+      {index === 2 && (
+        <svg
+          viewBox="0 0 180 90"
+          aria-hidden="true"
+          className="pointer-events-none absolute right-4 bottom-2 h-16 w-auto opacity-[0.13] transition-all duration-500 group-hover:opacity-[0.22] group-hover:translate-y-[-2px]"
+        >
+          <path
+            d="M28 66 H64 V46 H102 V26 H142"
+            fill="none"
+            stroke="#2548B8"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx="64" cy="46" r="4" fill="#0033FC" />
+          <circle cx="102" cy="26" r="4" fill="#0033FC" />
+          <circle cx="144" cy="26" r="8" fill="#15A82B" fillOpacity="0.25" stroke="#15A82B" strokeWidth="2" />
+          <path
+            d="M140 26 L143 29 L148 23.5"
+            fill="none"
+            stroke="#15A82B"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      )}
+    </>
+  );
+}

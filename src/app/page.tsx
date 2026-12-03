@@ -13,7 +13,11 @@ import {
   Users,
 } from "lucide-react";
 import { CTASection } from "@/components/CTASection";
-import { BrokerageCardBg, ManagedCardBg } from "@/components/EngagementCardBg";
+import {
+  BrokerageCardBg,
+  HomePillarCardBg,
+  ManagedCardBg,
+} from "@/components/EngagementCardBg";
 import { Hero } from "@/components/Hero";
 import { Scroll3DReveal } from "@/components/Scroll3DReveal";
 import { ServiceGrid } from "@/components/ServiceGrid";
@@ -131,22 +135,25 @@ export default function HomePage() {
 
           <Scroll3DReveal>
             <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-              {valueCards.map((card) => {
+              {valueCards.map((card, index) => {
                 const Icon = card.icon;
                 return (
                   <div
                     key={card.title}
-                    className="rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] p-7 transition-all duration-300  hover:border-muted-blue-300"
+                    className="group relative overflow-hidden rounded-2xl border border-muted-blue-200/80 bg-gradient-to-br from-white via-[#FAFBFD] to-[#EEF3FF] p-7 shadow-[0_12px_34px_-14px_rgba(0,35,165,0.10)] transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-[#2548B8]/40 hover:shadow-[0_18px_42px_-16px_rgba(0,35,165,0.17)]"
                   >
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-muted-blue-100 bg-white text-muted-blue-700">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    <HomePillarCardBg index={index} />
+                    <div className="relative z-10">
+                      <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-muted-blue-200/80 bg-white text-muted-blue-700 shadow-2xs transition-colors duration-300 group-hover:border-navy-900 group-hover:bg-navy-900 group-hover:text-white">
+                        <Icon className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                      <h3 className="mt-5 text-lg font-bold text-ink-900">
+                        {card.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-ink-700">
+                        {card.description}
+                      </p>
                     </div>
-                    <h3 className="mt-5 text-lg font-bold text-ink-900">
-                      {card.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-ink-700">
-                      {card.description}
-                    </p>
                   </div>
                 );
               })}
