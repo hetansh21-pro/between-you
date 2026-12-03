@@ -357,10 +357,10 @@ export function DetailedWorkflowTimeline({
 
       {/* Desktop Left Column: Connected Vertical Step Timeline Selector (lg+) */}
       <div className="relative hidden lg:block lg:col-span-5">
-        {/* Vertical Connection Track */}
+        {/* Vertical Connection Track aligned dead-center to 1px border + 20px padding + 22px half icon (43px) */}
         <div
           aria-hidden="true"
-          className="absolute left-[31px] top-8 bottom-8 hidden w-[3px] overflow-hidden rounded-full bg-muted-blue-100 sm:block"
+          className="absolute left-[43px] top-11 bottom-14 hidden w-[3px] -translate-x-1/2 overflow-hidden rounded-full bg-muted-blue-100 lg:block"
         >
           <div
             className="w-full rounded-full bg-gradient-to-b from-[#0033FC] via-[#2548B8] to-[#15A82B] transition-all duration-700 ease-out"
