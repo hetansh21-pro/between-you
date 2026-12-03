@@ -277,7 +277,10 @@ export function DetailedWorkflowTimeline({
   steps: WorkflowStepItem[];
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isHoverPaused, setIsHoverPaused] = useState(false);
+  const [isManualPaused, setIsManualPaused] = useState(false);
+
+  const isPaused = isHoverPaused || isManualPaused;
 
   useEffect(() => {
     const reducedMotion = window.matchMedia(
@@ -292,13 +295,18 @@ export function DetailedWorkflowTimeline({
     return () => window.clearInterval(timer);
   }, [isPaused, steps.length]);
 
+  const handleSelect = (index: number) => {
+    setActiveIndex(index);
+    setIsManualPaused(true);
+  };
+
   const verticalProgress =
     steps.length > 1 ? (activeIndex / (steps.length - 1)) * 100 : 100;
 
   return (
     <div
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+      onMouseEnter={() => setIsHoverPaused(true)}
+      onMouseLeave={() => setIsHoverPaused(false)}
       className="grid grid-cols-1 items-start gap-5 lg:grid-cols-12 lg:gap-8"
     >
       {/* Mobile / Tablet Compact Step Switcher Grid (< lg) */}
@@ -310,7 +318,7 @@ export function DetailedWorkflowTimeline({
             <button
               key={step.number}
               type="button"
-              onClick={() => setActiveIndex(index)}
+              onClick={() => handleSelect(index)}
               aria-pressed={isActive}
               className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2.5 text-left transition-all duration-300 ${
                 isActive
@@ -370,7 +378,7 @@ export function DetailedWorkflowTimeline({
               <button
                 key={step.number}
                 type="button"
-                onClick={() => setActiveIndex(index)}
+                onClick={() => handleSelect(index)}
                 aria-pressed={isActive}
                 className={`relative z-10 flex w-full cursor-pointer items-start gap-4 rounded-2xl border p-4 text-left transition-all duration-300 sm:p-5 ${
                   isActive
@@ -436,136 +444,141 @@ export function DetailedWorkflowTimeline({
         </div>
       </div>
 
-      {/* Right Column: Fixed-Height Stationary Card Frame (zero page shake across steps) */}
-      <div className="lg:col-span-7">
-        <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-muted-blue-100 bg-white p-4 shadow-[0_22px_54px_-18px_rgba(0,35,165,0.16)] sm:p-8">
-          {/* Top auto-progress bar */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-[3px] bg-muted-blue-50"
-          >
-            {!isPaused ? (
-              <div
-                key={`timer-bar-${activeIndex}`}
-                className="workflow-step-fill-slow h-full bg-gradient-to-r from-[#0033FC] to-[#15A82B]"
-              />
-            ) : (
-              <div className="h-full w-full bg-[#15A82B]" />
-            )}
-          </div>
+      {/* Right Column: Fixed Section Area with Snug Natural Card Sizing */}
+      <div className="lg:col-span-7 grid grid-cols-1 items-start">
+        {steps.map((step, index) => {
+          const isActive = index === activeIndex;
+          const meta = STAGE_DETAILS[index] ?? STAGE_DETAILS[0];
 
-          {/* All 4 stages share one CSS Grid cell so tallest step sets constant height */}
-          <div className="grid grid-cols-1">
-            {steps.map((step, index) => {
-              const isActive = index === activeIndex;
-              const meta = STAGE_DETAILS[index] ?? STAGE_DETAILS[0];
-
-              return (
-                <div
-                  key={step.number}
-                  aria-hidden={!isActive}
-                  className={`col-start-1 row-start-1 flex flex-col justify-between transition-opacity duration-350 ease-out motion-reduce:transition-none ${
-                    isActive
-                      ? "relative z-10 opacity-100"
-                      : "pointer-events-none invisible opacity-0 select-none"
-                  }`}
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                      <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#15A82B]/25 bg-[#15A82B]/8 px-3 py-1 text-[11px] font-bold text-[#15A82B] sm:text-xs">
-                        <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                        {meta.tag}
-                      </span>
-                      <span className="shrink-0 whitespace-nowrap text-xs font-semibold text-slate-500">
-                        Stage {step.number} of 0{steps.length}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-3.5 text-xl font-bold tracking-tight text-ink-900 sm:mt-4 sm:text-3xl">
-                      {step.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-ink-900/90 sm:mt-3 sm:text-base">
-                      {step.description}
-                    </p>
-                    {step.detail && (
-                      <p className="mt-2 text-xs leading-relaxed text-ink-700 sm:mt-2.5 sm:text-sm">
-                        {step.detail}
-                      </p>
-                    )}
-
-                    {/* 3-Part Client / Between You / Output Breakdown */}
-                    <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                      <div className="rounded-xl border border-muted-blue-100 bg-slate-50/70 p-4">
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-muted-blue-700">
-                          Your Input
-                        </p>
-                        <p className="mt-1.5 text-xs leading-relaxed text-ink-700">
-                          {meta.youShare}
-                        </p>
-                      </div>
-
-                      <div className="rounded-xl border border-muted-blue-100 bg-muted-blue-50/60 p-4">
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#0033FC]">
-                          What We Handle
-                        </p>
-                        <p className="mt-1.5 text-xs leading-relaxed text-ink-900">
-                          {meta.weDo}
-                        </p>
-                      </div>
-
-                      <div className="rounded-xl border border-[#15A82B]/25 bg-[#15A82B]/6 p-4">
-                        <p className="text-[11px] font-bold uppercase tracking-wider text-[#15A82B]">
-                          Stage Outcome
-                        </p>
-                        <p className="mt-1.5 text-xs leading-relaxed text-ink-900">
-                          {meta.outcome}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Stage-Specific Visual Animation Diagram pinned evenly */}
-                  <div className="mt-6">
-                    <StageBlueprintVisual stageIndex={index} />
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Stationary Footer Navigation Controls */}
-          <div className="mt-5 flex flex-col gap-3 border-t border-slate-100 pt-4 sm:mt-6 sm:flex-row sm:items-center sm:justify-between sm:pt-5">
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveIndex((prev) => (prev - 1 + steps.length) % steps.length)
-                }
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-muted-blue-200 bg-white px-3 py-2 text-xs font-semibold text-ink-900 transition-colors hover:bg-muted-blue-50"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-                Previous
-              </button>
-              <button
-                type="button"
-                onClick={() => setActiveIndex((prev) => (prev + 1) % steps.length)}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-navy-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-navy-800"
-              >
-                Next Stage
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            </div>
-
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#15A82B] transition-colors hover:text-whatsapp-700"
+          return (
+            <div
+              key={step.number}
+              aria-hidden={!isActive}
+              className={`col-start-1 row-start-1 self-start relative overflow-hidden rounded-2xl border border-muted-blue-100 bg-white p-4 shadow-[0_22px_54px_-18px_rgba(0,35,165,0.16)] transition-opacity duration-300 ease-out motion-reduce:transition-none sm:p-8 ${
+                isActive
+                  ? "relative z-10 opacity-100"
+                  : "pointer-events-none invisible opacity-0 select-none"
+              }`}
             >
-              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-              Start Step 01 with Our Team
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
-          </div>
-        </div>
+              {/* Top auto-progress bar */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-[3px] bg-muted-blue-50"
+              >
+                {isActive && !isPaused ? (
+                  <div
+                    key={`timer-bar-${activeIndex}`}
+                    className="workflow-step-fill-slow h-full bg-gradient-to-r from-[#0033FC] to-[#15A82B]"
+                  />
+                ) : (
+                  <div className="h-full w-full bg-[#15A82B]" />
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#15A82B]/25 bg-[#15A82B]/8 px-3 py-1 text-[11px] font-bold text-[#15A82B] sm:text-xs">
+                  <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  {meta.tag}
+                </span>
+
+                <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
+                  {isManualPaused && (
+                    <button
+                      type="button"
+                      onClick={() => setIsManualPaused(false)}
+                      className="cursor-pointer rounded-full border border-muted-blue-200 bg-muted-blue-50 px-2.5 py-0.5 text-[11px] font-semibold text-navy-900 transition-colors hover:bg-muted-blue-100"
+                    >
+                      Auto-play
+                    </button>
+                  )}
+                  <span className="text-xs font-semibold text-slate-500">
+                    Stage {step.number} of 0{steps.length}
+                  </span>
+                </div>
+              </div>
+
+              <h3 className="mt-3.5 text-xl font-bold tracking-tight text-ink-900 sm:mt-4 sm:text-3xl">
+                {step.title}
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-ink-900/90 sm:mt-3 sm:text-base">
+                {step.description}
+              </p>
+              {step.detail && (
+                <p className="mt-2 text-xs leading-relaxed text-ink-700 sm:mt-2.5 sm:text-sm">
+                  {step.detail}
+                </p>
+              )}
+
+              {/* 3-Part Client / Between You / Output Breakdown */}
+              <div className="mt-5 grid grid-cols-1 gap-3 sm:mt-6 sm:grid-cols-3">
+                <div className="rounded-xl border border-muted-blue-100 bg-slate-50/70 p-4">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-muted-blue-700">
+                    Your Input
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-ink-700">
+                    {meta.youShare}
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-muted-blue-100 bg-muted-blue-50/60 p-4">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#0033FC]">
+                    What We Handle
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-ink-900">
+                    {meta.weDo}
+                  </p>
+                </div>
+
+                <div className="rounded-xl border border-[#15A82B]/25 bg-[#15A82B]/6 p-4">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#15A82B]">
+                    Stage Outcome
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-ink-900">
+                    {meta.outcome}
+                  </p>
+                </div>
+              </div>
+
+              {/* Stage-Specific Visual Animation Diagram */}
+              <div className="mt-5 sm:mt-6">
+                <StageBlueprintVisual stageIndex={index} />
+              </div>
+
+              {/* Card Footer Navigation Controls */}
+              <div className="mt-5 flex flex-col gap-3 border-t border-slate-100 pt-4 sm:mt-6 sm:flex-row sm:items-center sm:justify-between sm:pt-5">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleSelect((index - 1 + steps.length) % steps.length)
+                    }
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-muted-blue-200 bg-white px-3 py-2 text-xs font-semibold text-ink-900 transition-colors hover:bg-muted-blue-50"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                    Previous
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSelect((index + 1) % steps.length)}
+                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-navy-900 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-navy-800"
+                  >
+                    Next Stage
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </button>
+                </div>
+
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#15A82B] transition-colors hover:text-whatsapp-700"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  Start Step 01 with Our Team
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

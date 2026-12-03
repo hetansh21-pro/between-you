@@ -179,7 +179,10 @@ export function WorkflowAnimation({
 }: WorkflowAnimationProps) {
   const HeadingTag = headingLevel;
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isHoverPaused, setIsHoverPaused] = useState(false);
+  const [isManualPaused, setIsManualPaused] = useState(false);
+
+  const isPaused = isHoverPaused || isManualPaused;
 
   useEffect(() => {
     const reducedMotion = window.matchMedia(
@@ -194,13 +197,18 @@ export function WorkflowAnimation({
     return () => window.clearInterval(timer);
   }, [isPaused, steps.length]);
 
+  const handleSelect = (index: number) => {
+    setActiveIndex(index);
+    setIsManualPaused(true);
+  };
+
   const progressPercent =
     steps.length > 1 ? (activeIndex / (steps.length - 1)) * 100 : 100;
 
   return (
     <div
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
+      onMouseEnter={() => setIsHoverPaused(true)}
+      onMouseLeave={() => setIsHoverPaused(false)}
       className="space-y-5 sm:space-y-6"
     >
       {/* Mobile / Tablet Compact Step Track (< lg) */}
@@ -212,7 +220,7 @@ export function WorkflowAnimation({
             <button
               key={`mob-${step.number}`}
               type="button"
-              onClick={() => setActiveIndex(index)}
+              onClick={() => handleSelect(index)}
               aria-label={`Highlight step ${step.number}: ${step.title}`}
               aria-pressed={isActive}
               className={`flex cursor-pointer flex-col items-center gap-1 rounded-xl border px-1.5 py-2 text-center transition-all duration-300 ${
@@ -276,7 +284,7 @@ export function WorkflowAnimation({
               <button
                 key={step.number}
                 type="button"
-                onClick={() => setActiveIndex(index)}
+                onClick={() => handleSelect(index)}
                 aria-label={`Highlight step ${step.number}: ${step.title}`}
                 aria-pressed={isActive}
                 className="relative z-10 flex cursor-pointer items-center gap-2 rounded-full border bg-white px-3 py-1.5 text-xs font-semibold shadow-xs transition-all duration-300"
@@ -329,11 +337,11 @@ export function WorkflowAnimation({
           return (
             <div
               key={step.number}
-              onClick={() => setActiveIndex(index)}
+              onClick={() => handleSelect(index)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" || e.key === " ") {
                   e.preventDefault();
-                  setActiveIndex(index);
+                  handleSelect(index);
                 }
               }}
               role="button"
