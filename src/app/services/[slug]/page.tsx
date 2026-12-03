@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   CheckCircle2,
   Clock,
   Lock,
@@ -232,41 +233,98 @@ export default async function ServiceCategoryPage({
                 </p>
               </div>
 
-              <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {category.services.map((service) => (
-                  <div
-                    key={service}
-                    className="flex flex-col justify-between rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] p-5 transition-colors hover:border-muted-blue-300"
-                  >
-                    <div>
-                      <h3 className="text-base font-bold text-ink-900">
-                        {service}
-                      </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-ink-700">
-                        {category.serviceDescriptions[service] ??
-                          "Arranged through vetted execution partners under Brokerage or Managed Service models."}
-                      </p>
-                    </div>
+              <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+                {category.services.map((service, index) => {
+                  const stepNum = String(index + 1).padStart(2, "0");
 
-                    <div className="mt-5 flex flex-col gap-2 pt-4 border-t border-slate-200/70">
-                      <a
-                        href={buildServiceWhatsAppUrl(service, category.title)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-whatsapp-600 px-3 py-2 text-xs font-semibold text-white ring-1 ring-whatsapp-500/40 transition-colors hover:bg-whatsapp-700"
+                  return (
+                    <div
+                      key={service}
+                      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-muted-blue-200/80 bg-gradient-to-br from-white via-[#F9FBFF] to-[#EDF2FF] p-5 shadow-[0_10px_28px_-14px_rgba(0,35,165,0.10)] transition-[transform,border-color,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-[#2548B8]/40 hover:shadow-[0_18px_40px_-16px_rgba(0,35,165,0.18)] sm:p-6"
+                    >
+                      {/* Top Brand Palette Strip */}
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#2548B8]/70 via-[#0033FC]/75 to-[#15A82B]/75 transition-opacity duration-300 group-hover:opacity-100"
+                      />
+
+                      {/* Subtle Brand Color Palette Background Glow & 6-Bar Motif */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#0033FC]/[0.06] blur-2xl transition-transform duration-500 group-hover:scale-110"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -left-8 bottom-10 h-24 w-24 rounded-full bg-[#15A82B]/[0.06] blur-xl transition-transform duration-500 group-hover:scale-110"
+                      />
+                      <svg
+                        viewBox="0 0 488 376"
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -right-2 bottom-16 h-16 w-20 opacity-[0.065] transition-all duration-500 group-hover:opacity-[0.13] group-hover:scale-105"
                       >
-                        <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                        WhatsApp Enquiry
-                      </a>
-                      <Link
-                        href={`/contact?category=${encodeURIComponent(category.title)}&service=${encodeURIComponent(service)}#enquiry-form`}
-                        className="inline-flex items-center justify-center rounded-lg border border-muted-blue-200 bg-white px-3 py-2 text-xs font-semibold text-ink-900 transition-colors hover:bg-muted-blue-50"
-                      >
-                        Request Quote
-                      </Link>
+                        <rect x="4" y="4" width="322" height="43" fill="#0033FC" />
+                        <rect x="143" y="69" width="342" height="43" fill="#0033FC" />
+                        <rect x="4" y="134" width="322" height="43" fill="#0033FC" />
+                        <rect x="104" y="199" width="381" height="43" fill="#15A82B" />
+                        <rect x="104" y="264" width="381" height="43" fill="#0033FC" />
+                        <rect x="104" y="329" width="381" height="44" fill="#0033FC" />
+                      </svg>
+
+                      <div className="relative z-10">
+                        {/* Card Top Header: Step Index Pill + Subtle Arrow */}
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="inline-flex h-7 items-center rounded-lg border border-muted-blue-200/80 bg-white/90 px-2.5 text-[11px] font-bold tracking-wider text-navy-900 shadow-2xs transition-colors duration-300 group-hover:border-[#15A82B]/35 group-hover:bg-[#15A82B]/12 group-hover:text-[#15A82B]">
+                            {stepNum}
+                          </span>
+                          <Link
+                            href={`/contact?category=${encodeURIComponent(category.title)}&service=${encodeURIComponent(service)}#enquiry-form`}
+                            aria-label={`Request quote for ${service}`}
+                            className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-white/80 text-slate-400 transition-all duration-300 group-hover:bg-white group-hover:text-[#0033FC] group-hover:shadow-2xs"
+                          >
+                            <ArrowUpRight
+                              className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        </div>
+
+                        <h3 className="mt-4 text-base font-bold leading-snug text-ink-900 transition-colors duration-200 group-hover:text-navy-900">
+                          {service}
+                        </h3>
+                        <p className="mt-2 text-xs leading-relaxed text-ink-700">
+                          {category.serviceDescriptions[service] ??
+                            "Arranged through vetted execution partners under Brokerage or Managed Service models."}
+                        </p>
+                      </div>
+
+                      {/* Sleek Side-by-Side Dual Action Footer */}
+                      <div className="relative z-10 mt-5 grid grid-cols-2 gap-2 border-t border-muted-blue-200/60 pt-4">
+                        <a
+                          href={buildServiceWhatsAppUrl(service, category.title)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-whatsapp-600 px-2.5 py-2 text-xs font-semibold text-white ring-1 ring-whatsapp-500/40 transition-colors hover:bg-whatsapp-700"
+                        >
+                          <MessageCircle
+                            className="h-3.5 w-3.5 shrink-0"
+                            aria-hidden="true"
+                          />
+                          WhatsApp
+                        </a>
+                        <Link
+                          href={`/contact?category=${encodeURIComponent(category.title)}&service=${encodeURIComponent(service)}#enquiry-form`}
+                          className="inline-flex items-center justify-center gap-1 rounded-xl border border-muted-blue-200 bg-white/95 px-2.5 py-2 text-xs font-semibold text-navy-950 transition-colors hover:border-navy-900 hover:bg-navy-900 hover:text-white"
+                        >
+                          Get Quote
+                          <ArrowRight
+                            className="h-3 w-3 shrink-0"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </>
           )}
