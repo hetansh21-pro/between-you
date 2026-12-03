@@ -44,22 +44,36 @@ export function BrokerageCardBg() {
   );
 }
 
-export function ManagedCardBg() {
+export function ManagedCardBg({
+  variant = "dark",
+}: {
+  variant?: "dark" | "light";
+}) {
+  const isLight = variant === "light";
+
   return (
     <>
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full bg-[#3860FF]/20 blur-2xl transition-transform duration-500 group-hover:scale-110"
+        className={`pointer-events-none absolute -right-10 -top-10 h-44 w-44 rounded-full blur-2xl transition-transform duration-500 group-hover:scale-110 ${
+          isLight ? "bg-[#0033FC]/[0.06]" : "bg-[#3860FF]/20"
+        }`}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-8 -bottom-10 h-32 w-32 rounded-full bg-[#15A82B]/18 blur-2xl transition-transform duration-500 group-hover:scale-110"
+        className={`pointer-events-none absolute left-8 -bottom-10 h-32 w-32 rounded-full blur-2xl transition-transform duration-500 group-hover:scale-110 ${
+          isLight ? "bg-[#15A82B]/[0.06]" : "bg-[#15A82B]/18"
+        }`}
       />
       {/* Architectural Project Orchestration Shield & Concentric Orbit Blueprint (no bars) */}
       <svg
         viewBox="0 0 220 140"
         aria-hidden="true"
-        className="pointer-events-none absolute right-5 top-5 h-28 w-auto opacity-[0.18] transition-all duration-500 group-hover:opacity-[0.26] group-hover:scale-[1.03] sm:right-7 sm:top-6 sm:h-32"
+        className={`pointer-events-none absolute right-5 top-5 h-28 w-auto transition-all duration-500 group-hover:scale-[1.03] sm:right-7 sm:top-6 sm:h-32 ${
+          isLight
+            ? "opacity-[0.11] group-hover:opacity-[0.18]"
+            : "opacity-[0.18] group-hover:opacity-[0.26]"
+        }`}
       >
         {/* Concentric project oversight orbits */}
         <circle
@@ -67,7 +81,7 @@ export function ManagedCardBg() {
           cy="64"
           r="52"
           fill="none"
-          stroke="#93B0FF"
+          stroke={isLight ? "#2548B8" : "#93B0FF"}
           strokeWidth="1.5"
           strokeDasharray="4 6"
         />
@@ -76,34 +90,104 @@ export function ManagedCardBg() {
           cy="64"
           r="36"
           fill="none"
-          stroke="#93B0FF"
+          stroke={isLight ? "#0033FC" : "#93B0FF"}
           strokeWidth="1.5"
         />
 
         {/* Coordinated team nodes along the outer orbit */}
-        <circle cx="98" cy="48" r="4.5" fill="#93B0FF" />
-        <circle cx="152" cy="12" r="4.5" fill="#39B54E" />
-        <circle cx="196" cy="82" r="4.5" fill="#93B0FF" />
-        <circle cx="112" cy="102" r="4" fill="#93B0FF" />
+        <circle cx="98" cy="48" r="4.5" fill={isLight ? "#0033FC" : "#93B0FF"} />
+        <circle cx="152" cy="12" r="4.5" fill={isLight ? "#15A82B" : "#39B54E"} />
+        <circle cx="196" cy="82" r="4.5" fill={isLight ? "#2548B8" : "#93B0FF"} />
+        <circle cx="112" cy="102" r="4" fill={isLight ? "#2548B8" : "#93B0FF"} />
 
         {/* Central Shield / Quality Oversight Crest */}
         <path
           d="M148 40 L166 47 V63 C166 75 158 84 148 89 C138 84 130 75 130 63 V47 Z"
           fill="#15A82B"
-          fillOpacity="0.22"
-          stroke="#39B54E"
+          fillOpacity={isLight ? "0.18" : "0.22"}
+          stroke={isLight ? "#15A82B" : "#39B54E"}
           strokeWidth="2"
           strokeLinejoin="round"
         />
         <path
           d="M141 64 L146 69 L156 59"
           fill="none"
-          stroke="#FFFFFF"
+          stroke={isLight ? "#15A82B" : "#FFFFFF"}
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
       </svg>
+    </>
+  );
+}
+
+/**
+ * Tailored top-right brand-palette background motifs for the Mission, Vision,
+ * and Approach cards on /about (without any top border line).
+ */
+export function AboutPillarBg({
+  kind,
+}: {
+  kind: "mission" | "vision" | "approach";
+}) {
+  return (
+    <>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#0033FC]/[0.06] blur-2xl transition-transform duration-500 group-hover:scale-110"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-8 -bottom-8 h-24 w-24 rounded-full bg-[#15A82B]/[0.06] blur-xl transition-transform duration-500 group-hover:scale-110"
+      />
+
+      {kind === "mission" && (
+        <svg
+          viewBox="0 0 180 120"
+          aria-hidden="true"
+          className="pointer-events-none absolute right-4 top-4 h-24 w-auto opacity-[0.11] transition-all duration-500 group-hover:opacity-[0.18] group-hover:scale-[1.03]"
+        >
+          <circle cx="122" cy="54" r="42" fill="none" stroke="#2548B8" strokeWidth="1.5" strokeDasharray="5 5" />
+          <circle cx="122" cy="54" r="27" fill="none" stroke="#0033FC" strokeWidth="1.8" />
+          <circle cx="122" cy="54" r="11" fill="#15A82B" fillOpacity="0.3" stroke="#15A82B" strokeWidth="2" />
+          <circle cx="122" cy="54" r="4" fill="#15A82B" />
+          <line x1="68" y1="92" x2="112" y2="61" stroke="#15A82B" strokeWidth="2.5" strokeLinecap="round" />
+        </svg>
+      )}
+
+      {kind === "vision" && (
+        <svg
+          viewBox="0 0 180 120"
+          aria-hidden="true"
+          className="pointer-events-none absolute right-4 top-4 h-24 w-auto opacity-[0.11] transition-all duration-500 group-hover:opacity-[0.18] group-hover:scale-[1.03]"
+        >
+          {/* Expanding horizon wave from Gujarat origin to national reach */}
+          <path d="M24 94 Q78 24 156 32" fill="none" stroke="#0033FC" strokeWidth="2.2" strokeLinecap="round" />
+          <path d="M58 98 Q102 52 162 66" fill="none" stroke="#15A82B" strokeWidth="2" strokeDasharray="4 4" strokeLinecap="round" />
+          <circle cx="24" cy="94" r="5" fill="#15A82B" />
+          <circle cx="106" cy="46" r="4" fill="#2548B8" />
+          <circle cx="156" cy="32" r="8" fill="#0033FC" fillOpacity="0.2" stroke="#0033FC" strokeWidth="2" />
+          <circle cx="162" cy="66" r="5.5" fill="#15A82B" />
+        </svg>
+      )}
+
+      {kind === "approach" && (
+        <svg
+          viewBox="0 0 180 120"
+          aria-hidden="true"
+          className="pointer-events-none absolute right-4 top-4 h-24 w-auto opacity-[0.11] transition-all duration-500 group-hover:opacity-[0.18] group-hover:scale-[1.03]"
+        >
+          {/* Calibrated alignment compass & cardinal ticks */}
+          <circle cx="124" cy="54" r="38" fill="none" stroke="#2548B8" strokeWidth="1.5" />
+          <line x1="124" y1="10" x2="124" y2="24" stroke="#0033FC" strokeWidth="2" strokeLinecap="round" />
+          <line x1="124" y1="84" x2="124" y2="98" stroke="#0033FC" strokeWidth="2" strokeLinecap="round" />
+          <line x1="80" y1="54" x2="94" y2="54" stroke="#0033FC" strokeWidth="2" strokeLinecap="round" />
+          <line x1="154" y1="54" x2="168" y2="54" stroke="#0033FC" strokeWidth="2" strokeLinecap="round" />
+          <polygon points="124,28 133,54 124,49 115,54" fill="#15A82B" />
+          <polygon points="124,80 133,54 124,59 115,54" fill="#2548B8" fillOpacity="0.45" />
+        </svg>
+      )}
     </>
   );
 }

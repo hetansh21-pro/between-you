@@ -3,6 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Compass, Eye, Layers, Target } from "lucide-react";
 import { CTASection } from "@/components/CTASection";
+import {
+  AboutPillarBg,
+  BrokerageCardBg,
+  ManagedCardBg,
+} from "@/components/EngagementCardBg";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -65,49 +70,58 @@ export default function AboutPage() {
       <section className="border-b border-slate-200/70 bg-transparent py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            <div className="rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] p-7">
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white border border-slate-200 text-muted-blue-700">
-                <Target className="h-5 w-5" aria-hidden="true" />
+            <div className="group relative overflow-hidden rounded-2xl border border-muted-blue-200/80 bg-gradient-to-br from-white via-[#F9FBFF] to-[#EDF2FF] p-7 shadow-[0_12px_34px_-14px_rgba(0,35,165,0.10)] transition-[border-color,box-shadow] duration-300 hover:border-[#2548B8]/40 hover:shadow-[0_18px_40px_-16px_rgba(0,35,165,0.16)]">
+              <AboutPillarBg kind="mission" />
+              <div className="relative z-10">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-muted-blue-200/80 bg-white/95 text-muted-blue-700 shadow-2xs">
+                  <Target className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h2 className="mt-5 text-xl font-bold text-ink-900">
+                  Our Mission
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-ink-700">
+                  To give individuals and businesses—starting in Gujarat and
+                  expanding across India—one dependable partner they can approach
+                  for multiple operational, technical, creative, sourcing, and
+                  staffing requirements without starting from scratch every time.
+                </p>
               </div>
-              <h2 className="mt-5 text-xl font-bold text-ink-900">
-                Our Mission
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-ink-700">
-                To give individuals and businesses—starting in Gujarat and
-                expanding across India—one dependable partner they can approach
-                for multiple operational, technical, creative, sourcing, and
-                staffing requirements without starting from scratch every time.
-              </p>
             </div>
 
-            <div className="rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] p-7">
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white border border-slate-200 text-muted-blue-700">
-                <Eye className="h-5 w-5" aria-hidden="true" />
+            <div className="group relative overflow-hidden rounded-2xl border border-muted-blue-200/80 bg-gradient-to-br from-white via-[#F9FBFF] to-[#EDF2FF] p-7 shadow-[0_12px_34px_-14px_rgba(0,35,165,0.10)] transition-[border-color,box-shadow] duration-300 hover:border-[#2548B8]/40 hover:shadow-[0_18px_40px_-16px_rgba(0,35,165,0.16)]">
+              <AboutPillarBg kind="vision" />
+              <div className="relative z-10">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-muted-blue-200/80 bg-white/95 text-muted-blue-700 shadow-2xs">
+                  <Eye className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h2 className="mt-5 text-xl font-bold text-ink-900">
+                  Our Vision
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-ink-700">
+                  To grow from a trusted Gujarat-first business solutions network
+                  into a nationwide partner where clients across India experience
+                  clarity, accountability, and reliable execution for every
+                  requirement.
+                </p>
               </div>
-              <h2 className="mt-5 text-xl font-bold text-ink-900">
-                Our Vision
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-ink-700">
-                To grow from a trusted Gujarat-first business solutions network
-                into a nationwide partner where clients across India experience
-                clarity, accountability, and reliable execution for every
-                requirement.
-              </p>
             </div>
 
-            <div className="rounded-xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] p-7">
-              <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white border border-slate-200 text-muted-blue-700">
-                <Compass className="h-5 w-5" aria-hidden="true" />
+            <div className="group relative overflow-hidden rounded-2xl border border-muted-blue-200/80 bg-gradient-to-br from-white via-[#F9FBFF] to-[#EDF2FF] p-7 shadow-[0_12px_34px_-14px_rgba(0,35,165,0.10)] transition-[border-color,box-shadow] duration-300 hover:border-[#2548B8]/40 hover:shadow-[0_18px_40px_-16px_rgba(0,35,165,0.16)]">
+              <AboutPillarBg kind="approach" />
+              <div className="relative z-10">
+                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-muted-blue-200/80 bg-white/95 text-muted-blue-700 shadow-2xs">
+                  <Compass className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h2 className="mt-5 text-xl font-bold text-ink-900">
+                  Our Approach
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-ink-700">
+                  We start by listening carefully to your requirement, budget, and
+                  timeline. Rather than forcing a one-size-fits-all vendor, we
+                  match your scope with suitable execution partners and align on
+                  deliverables before work begins.
+                </p>
               </div>
-              <h2 className="mt-5 text-xl font-bold text-ink-900">
-                Our Approach
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-ink-700">
-                We start by listening carefully to your requirement, budget, and
-                timeline. Rather than forcing a one-size-fits-all vendor, we
-                match your scope with suitable execution partners and align on
-                deliverables before work begins.
-              </p>
             </div>
           </div>
         </div>
@@ -133,50 +147,56 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <div className="rounded-2xl border border-muted-blue-100 bg-white p-8 shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)]">
-              <h3 className="text-xl font-bold text-ink-900">
-                1. Brokerage Model
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-700">
-                We connect you directly with suitable service providers,
-                suppliers, manufacturers, or independent professionals aligned
-                with your requirement. Our compensation comes from agreed
-                commissions or referral fees—keeping partner discovery efficient
-                and structured.
-              </p>
-              <ul className="mt-5 space-y-2 text-sm text-ink-900/85">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700" aria-hidden="true" />
-                  <span>Best when you already have clarity on your scope</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700" aria-hidden="true" />
-                  <span>Direct commercial engagement with the chosen partner</span>
-                </li>
-              </ul>
+            <div className="group relative overflow-hidden rounded-2xl border border-muted-blue-200/80 bg-gradient-to-br from-white via-[#F9FBFF] to-[#EDF2FF] p-8 shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)] transition-[border-color,box-shadow] duration-300 hover:border-[#2548B8]/40 hover:shadow-[0_18px_44px_-16px_rgba(0,35,165,0.17)]">
+              <BrokerageCardBg />
+              <div className="relative z-10">
+                <h3 className="text-xl font-bold text-ink-900">
+                  1. Brokerage Model
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink-700">
+                  We connect you directly with suitable service providers,
+                  suppliers, manufacturers, or independent professionals aligned
+                  with your requirement. Our compensation comes from agreed
+                  commissions or referral fees—keeping partner discovery efficient
+                  and structured.
+                </p>
+                <ul className="mt-5 space-y-2 text-sm text-ink-900/85">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700" aria-hidden="true" />
+                    <span>Best when you already have clarity on your scope</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700" aria-hidden="true" />
+                    <span>Direct commercial engagement with the chosen partner</span>
+                  </li>
+                </ul>
+              </div>
             </div>
 
-            <div className="rounded-2xl border border-muted-blue-100 bg-white p-8 shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)]">
-              <h3 className="text-xl font-bold text-ink-900">
-                2. Managed Service Model
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-ink-700">
-                We accept your requirement as a single point of contact, select
-                the execution partners, coordinate schedules, monitor quality
-                against agreed expectations, and deliver the final solution. Our
-                compensation is structured through transparent project margins
-                or management fees.
-              </p>
-              <ul className="mt-5 space-y-2 text-sm text-ink-900/85">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700" aria-hidden="true" />
-                  <span>Best for multi-disciplinary or complex requirements</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700" aria-hidden="true" />
-                  <span>Single-point coordination from requirement to delivery</span>
-                </li>
-              </ul>
+            <div className="group relative overflow-hidden rounded-2xl border border-muted-blue-200/80 bg-gradient-to-br from-white via-[#F9FBFF] to-[#EDF2FF] p-8 shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)] transition-[border-color,box-shadow] duration-300 hover:border-[#2548B8]/40 hover:shadow-[0_18px_44px_-16px_rgba(0,35,165,0.17)]">
+              <ManagedCardBg variant="light" />
+              <div className="relative z-10">
+                <h3 className="text-xl font-bold text-ink-900">
+                  2. Managed Service Model
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink-700">
+                  We accept your requirement as a single point of contact, select
+                  the execution partners, coordinate schedules, monitor quality
+                  against agreed expectations, and deliver the final solution. Our
+                  compensation is structured through transparent project margins
+                  or management fees.
+                </p>
+                <ul className="mt-5 space-y-2 text-sm text-ink-900/85">
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#15A82B]" aria-hidden="true" />
+                    <span>Best for multi-disciplinary or complex requirements</span>
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#15A82B]" aria-hidden="true" />
+                    <span>Single-point coordination from requirement to delivery</span>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
 
