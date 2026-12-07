@@ -36,7 +36,7 @@ const STAGE_DETAILS: DetailedStageMeta[] = [
     tag: "Step 02 • Partner Shortlisting",
     youShare: "Preferences on scale (freelancer, agency, contractor, or manufacturer).",
     weDo: "Match capability, past track record, location fit, and budget alignment.",
-    outcome: "Vetted partner options tailored directly to your actual requirement.",
+    outcome: "Evaluated partner options matched to your experience, scope, and budget fit.",
   },
   {
     tag: "Step 03 • Active Coordination",
@@ -108,7 +108,7 @@ function StageBlueprintVisual({ stageIndex }: { stageIndex: number }) {
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
           {[
             { label: "Capability Check", sub: "Domain & portfolio fit", delay: 0 },
-            { label: "Regional Coverage", sub: "Gujarat & India network", delay: 110 },
+            { label: "Regional Coverage", sub: "Online India · Local by availability", delay: 110 },
             { label: "Commercial Alignment", sub: "Budget & timeline fit", delay: 220 },
           ].map((node) => (
             <div
@@ -220,7 +220,7 @@ function StageBlueprintVisual({ stageIndex }: { stageIndex: number }) {
               Execution Side
             </p>
             <p className="mt-0.5 text-xs font-semibold text-ink-900">
-              Vetted Partner Delivery
+              Matched Partner Delivery
             </p>
           </div>
         </div>

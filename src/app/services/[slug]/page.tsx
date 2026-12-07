@@ -293,7 +293,7 @@ export default async function ServiceCategoryPage({
                         </h3>
                         <p className="mt-2 text-xs leading-relaxed text-ink-700">
                           {category.serviceDescriptions[service] ??
-                            "Arranged through vetted execution partners under Brokerage or Managed Service models."}
+                            "We evaluate providers based on their experience, portfolio, capabilities and suitability before recommending them."}
                         </p>
                       </div>
 

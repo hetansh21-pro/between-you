@@ -41,7 +41,7 @@ export function Hero() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-whatsapp-600/65 motion-reduce:hidden" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-whatsapp-600" />
               </span>
-              Currently Serving Gujarat • Expanding Across India
+              Currently Serving Across India (Online) • Location-Based by Availability
             </p>
 
             {/* Two-Tone Eye-Catching Headline */}
@@ -61,8 +61,10 @@ export function Hero() {
 
             <p className="max-w-xl text-sm leading-relaxed text-ink-700 sm:text-base lg:text-lg">
               From business operations and technology to sourcing and
-              professional services, we connect individuals and businesses across
-              Gujarat with trusted execution partners—and get the job done.
+              professional services, we evaluate providers based on their
+              experience, portfolio, capabilities and suitability before
+              recommending them. Online services available across India.
+              Location-based services subject to partner availability.
             </p>
 
             {/* Symmetrical Action Buttons */}
@@ -142,7 +144,7 @@ export function Hero() {
                     Serving Individuals (B2C) &amp; Businesses (B2B)
                   </span>
                   <span className="rounded-full bg-muted-blue-50 px-2.5 py-1 text-[11px] font-semibold text-navy-900">
-                    Active in Gujarat • Expanding Nationwide
+                    Online Across India • Location-Based by Availability
                   </span>
                 </div>
               </div>

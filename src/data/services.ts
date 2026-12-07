@@ -40,7 +40,7 @@ export const serviceCategories: ServiceCategory[] = [
     imageAlt: "Minimal modern software engineering workstation with laptop in natural light",
     seoTitle: "Website Development & Technology Solutions India",
     seoDescription:
-      "Access website development, e-commerce, mobile apps, custom software, AI automation, and IT consulting through vetted Indian execution partners.",
+      "Access website development, e-commerce, mobile apps, custom software, AI automation, and IT consulting through evaluated Indian execution partners.",
     keywords: [
       "Website Development Services",
       "Custom Software Development India",
@@ -81,7 +81,7 @@ export const serviceCategories: ServiceCategory[] = [
       "Individuals and founders validating a web or mobile application",
     ],
     brokerageExample:
-      "We introduce you to vetted web agencies, mobile developers, or IT consultants aligned with your budget and technical stack.",
+      "We introduce you to web agencies, mobile developers, or IT consultants evaluated on their experience, portfolio, capabilities, and suitability.",
     managedExample:
       "We translate your business requirement into a technical brief, coordinate the development team, track milestones, and oversee handover.",
   },
@@ -98,7 +98,7 @@ export const serviceCategories: ServiceCategory[] = [
     imageAlt: "Brand design desk with neutral paper swatches, stylus, and clean layout sheets",
     seoTitle: "Creative Design & Digital Marketing Services India",
     seoDescription:
-      "Find trusted creative partners for branding, graphic design, SEO, social media management, digital advertising, and video editing across India.",
+      "Connect with evaluated creative partners for branding, graphic design, SEO, social media management, digital advertising, and video editing across India.",
     keywords: [
       "Digital Marketing Services",
       "Logo and Branding India",
@@ -215,7 +215,7 @@ export const serviceCategories: ServiceCategory[] = [
     imageAlt: "Clean B2B procurement and packaging inspection studio with neutral product boxes",
     seoTitle: "Supplier Sourcing, Manufacturing & Procurement Services India",
     seoDescription:
-      "Discover verified-fit Indian manufacturers, wholesale suppliers, raw material sourcing, custom product manufacturing, and packaging partners.",
+      "Discover suitable Indian manufacturers, wholesale suppliers, raw material sourcing, custom product manufacturing, and packaging partners.",
     keywords: [
       "Supplier Sourcing India",
       "Manufacturing Sourcing",
@@ -234,7 +234,7 @@ export const serviceCategories: ServiceCategory[] = [
     ],
     serviceDescriptions: {
       "Product Sourcing":
-        "Finding verified-fit products matched to your quality, quantity, and price target.",
+        "Finding suitable products matched to your quality, quantity, and price target.",
       "Manufacturer Discovery":
         "Direct introductions to capable regional and national factory partners.",
       "Wholesale Procurement":
@@ -291,7 +291,7 @@ export const serviceCategories: ServiceCategory[] = [
     ],
     serviceDescriptions: {
       "Recruitment Assistance":
-        "Sourcing and shortlisting vetted candidates aligned with role requirements.",
+        "Sourcing and shortlisting suitable candidates aligned with role requirements.",
       "Freelance Professionals":
         "Independent specialists ready for scoped design, tech, or marketing tasks.",
       "Skilled Workforce Sourcing":
@@ -306,7 +306,7 @@ export const serviceCategories: ServiceCategory[] = [
     whoItIsFor: [
       "Growing companies expanding sales, operations, or technical teams",
       "Businesses requiring short-term staffing or specialized project-based teams",
-      "Individuals and teams looking for vetted freelance specialists",
+      "Individuals and teams looking for experienced freelance specialists",
     ],
     brokerageExample:
       "We connect your hiring managers with specialized recruitment agencies or independent professionals suited to the role.",
@@ -362,7 +362,7 @@ export const serviceCategories: ServiceCategory[] = [
     whoItIsFor: [
       "Businesses setting up or renovating new office spaces and commercial premises",
       "Property owners needing reliable electrical, plumbing, or ongoing maintenance",
-      "Individuals seeking vetted contractors for interior work or repairs",
+      "Individuals seeking suitable contractors for interior work or repairs",
     ],
     brokerageExample:
       "We connect you with suitable local contractors, interior teams, or trade specialists for site visits and estimates.",

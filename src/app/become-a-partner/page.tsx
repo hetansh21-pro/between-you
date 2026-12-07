@@ -8,11 +8,11 @@ import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Become a Partner — Collaborate Across India",
-  description: `Partner with ${siteConfig.companyName}. We collaborate with freelancers, agencies, manufacturers, wholesale suppliers, contractors, and recruitment partners across Gujarat and India.`,
+  description: `Partner with ${siteConfig.companyName}. We collaborate with freelancers, agencies, manufacturers, wholesale suppliers, contractors, and recruitment partners across India.`,
   openGraph: {
     title: `Become a Partner | ${siteConfig.companyName}`,
     description:
-      "Submit your capabilities to collaborate on incoming B2B and B2C client requirements across Gujarat and India.",
+      "Submit your capabilities to collaborate on incoming B2B and B2C client requirements across India.",
   },
 };
 
@@ -71,9 +71,9 @@ export default function BecomeAPartnerPage() {
                   Who Can Apply
                 </h2>
                 <p className="mt-2 text-sm text-ink-700">
-                  We are actively onboarding execution partners across Gujarat
-                  and welcoming enquiries ahead of our expansion across India in
-                  the following categories:
+                  We welcome execution partners across India for nationwide
+                  online work and location-based regional requirements in the
+                  following categories:
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {partnerCategories.map((category) => (

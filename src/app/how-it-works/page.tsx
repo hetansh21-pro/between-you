@@ -8,7 +8,7 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "How It Works — Brokerage & Managed Service Models",
-  description: `Discover how ${siteConfig.companyName} connects individuals and businesses across India with vetted execution partners through Brokerage and Managed Service models.`,
+  description: `Discover how ${siteConfig.companyName} connects individuals and businesses across India with evaluated execution partners through Brokerage and Managed Service models.`,
   openGraph: {
     title: `How It Works | ${siteConfig.companyName}`,
     description:
@@ -31,7 +31,7 @@ const workflowSteps = [
     description:
       "We identify suitable professionals, suppliers or service providers from our network based on capability, location, and budget alignment.",
     detail:
-      "Instead of cold-calling dozens of unvetted vendors, we shortlist partners matched to your specific technical, creative, operational, or sourcing requirements.",
+      "We evaluate providers based on their experience, portfolio, capabilities and suitability before recommending them for your specific technical, creative, operational, or sourcing requirements.",
   },
   {
     number: "03",
@@ -64,10 +64,11 @@ export default function HowItWorksPage() {
               From Requirement to Result. Made Simple.
             </h1>
             <p className="text-base leading-relaxed text-ink-700 sm:text-lg">
-              Your Requirements. Our Connections. Better Solutions. Currently
-              operating across Gujarat as we build toward nationwide coverage in
-              India, we serve as your single point of coordination without
-              claiming every service is delivered by an in-house department.
+              Your Requirements. Our Connections. Better Solutions. Online
+              services available across India. Location-based services subject
+              to partner availability. We serve as your single point of
+              coordination without claiming every service is delivered by an
+              in-house department.
             </p>
           </div>
         </div>
@@ -114,7 +115,7 @@ export default function HowItWorksPage() {
                 <ul className="space-y-2.5 pt-2 text-sm text-ink-900/85">
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700" aria-hidden="true" />
-                    <span>Focused partner discovery across Gujarat (expanding across India)</span>
+                    <span>Online services across India; location-based by partner availability</span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700" aria-hidden="true" />

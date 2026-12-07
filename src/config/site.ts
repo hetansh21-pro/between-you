@@ -5,11 +5,11 @@ export const siteConfig = {
   tagline: "Whatever You Need. We're Between You.",
   altHeadline: "Your Requirements. Our Connections. Better Solutions.",
   description:
-    "We simplify the way people and businesses get things done. Starting across Gujarat with plans to expand nationwide, we connect you with the right professionals and manage the process from requirement to delivery.",
+    "We simplify the way people and businesses get things done. Online services available across India. Location-based services subject to partner availability.",
   whatsappNumber: rawWhatsApp.replace(/\D/g, ""),
   businessEmail: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "betweenyouu@gmail.com",
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://yourcompany.in").replace(/\/$/, ""),
-  location: "Gujarat, India (Expanding Across India)",
+  location: "India (Online Nationwide · On-Site by Partner Availability)",
   defaultWhatsAppMessage:
     "Hello! I visited your website and would like to discuss a requirement. Please help me with the details.",
   emailSubject: "Business Service Enquiry",

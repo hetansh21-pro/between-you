@@ -29,10 +29,11 @@ export default function ServicesPage() {
               Solutions for Every Requirement.
             </h1>
             <p className="text-base leading-relaxed text-ink-700 sm:text-lg">
-              Your Requirements. Our Connections. Better Solutions. Currently
-              serving clients across Gujarat—with phased expansion across India
-              underway—we connect you with suitable execution partners through
-              direct Brokerage introductions or Managed Service coordination.
+              Your Requirements. Our Connections. Better Solutions. Online
+              services available across India. Location-based services subject
+              to partner availability. We evaluate providers based on their
+              experience, portfolio, capabilities and suitability before
+              recommending them.
             </p>
             <div className="pt-1">
               <Link

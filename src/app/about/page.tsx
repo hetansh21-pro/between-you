@@ -11,12 +11,12 @@ import {
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "About Us — Business Solutions Across Gujarat",
-  description: `Learn how ${siteConfig.companyName} simplifies business sourcing, partner discovery, and managed project delivery across Gujarat—with plans to expand across India.`,
+  title: "About Us — Business & Online Solutions Across India",
+  description: `Learn how ${siteConfig.companyName} simplifies business sourcing, partner discovery, and managed project delivery. Online services available across India. Location-based services subject to partner availability.`,
   openGraph: {
     title: `About Us | ${siteConfig.companyName}`,
     description:
-      "Your Requirements. Our Connections. Better Solutions. Currently operating across Gujarat and expanding across India.",
+      "Your Requirements. Our Connections. Better Solutions. Online services available across India. Location-based services subject to partner availability.",
   },
 };
 
@@ -42,10 +42,11 @@ export default function AboutPage() {
                 execution partners.
               </p>
               <p className="text-base leading-relaxed text-ink-700">
-                Your Requirements. Our Connections. Better Solutions. Through
-                our sourcing and managed service models, we currently serve
-                individuals and businesses across Gujarat—laying a strong local
-                foundation before expanding across India.
+                Your Requirements. Our Connections. Better Solutions. Online
+                services available across India. Location-based services subject
+                to partner availability—we evaluate providers based on their
+                experience, portfolio, capabilities and suitability before
+                recommending them.
               </p>
             </div>
 
@@ -80,10 +81,10 @@ export default function AboutPage() {
                   Our Mission
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-ink-700">
-                  To give individuals and businesses—starting in Gujarat and
-                  expanding across India—one dependable partner they can approach
-                  for multiple operational, technical, creative, sourcing, and
-                  staffing requirements without starting from scratch every time.
+                  To give individuals and businesses across India one dependable
+                  partner they can approach for online requirements across the
+                  country and location-based requirements subject to partner
+                  availability—without starting from scratch every time.
                 </p>
               </div>
             </div>
@@ -98,10 +99,10 @@ export default function AboutPage() {
                   Our Vision
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-ink-700">
-                  To grow from a trusted Gujarat-first business solutions network
-                  into a nationwide partner where clients across India experience
-                  clarity, accountability, and reliable execution for every
-                  requirement.
+                  To build a dependable India-wide business solutions network
+                  where online services are available nationwide and every
+                  partner recommendation follows clear evaluation of experience,
+                  portfolio, capabilities, and suitability.
                 </p>
               </div>
             </div>

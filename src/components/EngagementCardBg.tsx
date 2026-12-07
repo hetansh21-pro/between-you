@@ -19,7 +19,7 @@ export function BrokerageCardBg() {
         aria-hidden="true"
         className="pointer-events-none absolute right-5 top-5 h-28 w-auto opacity-[0.095] transition-all duration-500 group-hover:opacity-[0.16] group-hover:scale-[1.03] sm:right-7 sm:top-6 sm:h-32"
       >
-        {/* Outer vetted partner search halo */}
+        {/* Outer partner discovery halo */}
         <circle cx="192" cy="76" r="44" fill="none" stroke="#0033FC" strokeWidth="2" strokeDasharray="6 6" />
         <circle cx="192" cy="76" r="28" fill="none" stroke="#15A82B" strokeWidth="2.5" />
 
@@ -162,7 +162,7 @@ export function AboutPillarBg({
           aria-hidden="true"
           className="pointer-events-none absolute right-4 top-4 h-24 w-auto opacity-[0.11] transition-all duration-500 group-hover:opacity-[0.18] group-hover:scale-[1.03]"
         >
-          {/* Expanding horizon wave from Gujarat origin to national reach */}
+          {/* Expanding horizon wave representing broader regional and national reach */}
           <path d="M24 94 Q78 24 156 32" fill="none" stroke="#0033FC" strokeWidth="2.2" strokeLinecap="round" />
           <path d="M58 98 Q102 52 162 66" fill="none" stroke="#15A82B" strokeWidth="2" strokeDasharray="4 4" strokeLinecap="round" />
           <circle cx="24" cy="94" r="5" fill="#15A82B" />

@@ -24,7 +24,8 @@ export function Footer() {
               Your Requirements. Our Connections. Better Solutions.
             </p>
             <p className="text-xs text-muted-blue-300">
-              Currently operating across Gujarat — expanding across India.
+              Online services available across India. Location-based services
+              subject to partner availability.
             </p>
           </div>
 

@@ -31,8 +31,9 @@ const valueCards = [
     icon: MessageSquare,
   },
   {
-    title: "Trusted Execution Partners",
-    description: "We identify suitable service providers and professionals.",
+    title: "Evaluated Execution Partners",
+    description:
+      "We evaluate providers based on their experience, portfolio, capabilities and suitability before recommending them.",
     icon: UserCheck,
   },
   {
@@ -76,9 +77,9 @@ const benefits = [
     icon: Layers,
   },
   {
-    title: "Carefully Selected Service Providers",
+    title: "Experience & Portfolio Evaluation",
     description:
-      "We match your scope against relevant specialists, agencies, manufacturers, or contractors—starting across Gujarat as we grow nationwide.",
+      "We evaluate providers based on their experience, portfolio, capabilities and suitability before recommending them.",
     icon: ShieldCheck,
   },
   {
@@ -126,9 +127,9 @@ export default function HomePage() {
             <p className="text-base leading-relaxed text-ink-700 sm:text-lg">
               Finding reliable service providers should not be complicated. We
               bring customers, businesses and skilled professionals together
-              through one trusted platform. Currently serving clients across
-              Gujarat—with plans to expand across India—we help you find the
-              right solution, whether you need a single service or complete
+              through a single structured platform. Online services available
+              across India. Location-based services subject to partner
+              availability—whether you need a single service or complete
               project management.
             </p>
           </div>
@@ -178,9 +179,9 @@ export default function HomePage() {
               </h2>
               <p className="text-sm leading-relaxed text-ink-700 sm:text-base">
                 Your Requirements. Our Connections. Better Solutions. Every
-                service below is arranged through our network of execution
-                partners—currently active across Gujarat, with expansion across
-                India underway.
+                service below is arranged through our network of evaluated
+                execution partners—online services available across India, with
+                location-based services subject to partner availability.
               </p>
             </div>
             <Link
@@ -269,7 +270,7 @@ export default function HomePage() {
                       aria-hidden="true"
                     />
                     <span>
-                      Direct introductions to vetted partners, suppliers, and
+                      Direct introductions to evaluated partners, suppliers, and
                       professionals
                     </span>
                   </li>

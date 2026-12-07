@@ -109,12 +109,11 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                     />
                     <div>
                       <p className="font-semibold text-ink-900">
-                        Current Service Region
+                        Service Availability
                       </p>
                       <p className="mt-0.5 text-ink-700">
-                        Gujarat, India — Currently serving individuals &amp;
-                        businesses across Gujarat, with expansion across India
-                        planned next.
+                        Online services available across India. Location-based
+                        services subject to partner availability.
                       </p>
                     </div>
                   </div>
