@@ -59,6 +59,11 @@ export function Hero() {
               </p>
             </div>
 
+            <p className="max-w-xl text-base font-medium leading-relaxed text-ink-900/90 sm:text-lg">
+              We help businesses find reliable service providers, compare
+              solutions and manage projects through one point of contact.
+            </p>
+
             <p className="max-w-xl text-sm leading-relaxed text-ink-700 sm:text-base lg:text-lg">
               From business operations and technology to sourcing and
               professional services, we evaluate providers based on their
