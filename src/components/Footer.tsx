@@ -18,7 +18,8 @@ export function Footer() {
               <BrandLogo variant="light" />
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-[#E6ECFA]">
-              {siteConfig.description}
+              We help businesses find reliable service providers, compare
+              solutions and manage projects through one point of contact.
             </p>
             <p className="text-xs font-semibold text-white">
               Your Requirements. Our Connections. Better Solutions.
