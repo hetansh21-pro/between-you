@@ -174,9 +174,7 @@ export default async function ServiceCategoryPage({
                     fill
                     priority
                     sizes="(max-width: 1024px) 100vw, 50vw"
-                    className={`object-cover transition-opacity duration-500 ${
-                      category.comingSoon ? "blur-[2px] opacity-80" : "group-hover:opacity-90"
-                    }`}
+                    className="object-cover transition-opacity duration-500 group-hover:opacity-95"
                   />
                   {category.comingSoon && (
                     <span className="absolute right-4 top-4 z-10 inline-flex items-center gap-1.5 rounded-full border border-muted-blue-200 bg-white/95 px-3.5 py-1.5 text-xs font-bold text-navy-900 shadow-sm">

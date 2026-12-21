@@ -107,9 +107,7 @@ export function ServiceCard({ category }: ServiceCardProps) {
             alt={category.imageAlt}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-            className={`object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-              isComingSoon ? "blur-[2px] opacity-85" : "group-hover:scale-[1.04]"
-            }`}
+            className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
           />
           <div className="absolute left-3.5 top-3.5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-muted-blue-100 bg-white text-navy-900 shadow-sm sm:left-4 sm:top-4 sm:h-10 sm:w-10">
             <ServiceIcon iconKey={category.icon} className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
