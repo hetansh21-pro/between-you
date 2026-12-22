@@ -291,7 +291,7 @@ export default async function ServiceCategoryPage({
                         </h3>
                         <p className="mt-2 text-xs leading-relaxed text-ink-700">
                           {category.serviceDescriptions[service] ??
-                            "We evaluate providers based on their experience, portfolio, capabilities and suitability before recommending them."}
+                            "Available via Managed Project Delivery or Professional Network Access."}
                         </p>
                       </div>
 
@@ -350,9 +350,40 @@ export default async function ServiceCategoryPage({
               </ul>
             </div>
 
+            <div className="rounded-xl border border-navy-950 bg-navy-950 p-7 text-white shadow-[0_18px_44px_-14px_rgba(19,36,94,0.36)]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="inline-flex rounded-md border border-muted-blue-300/30 bg-muted-blue-500/20 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-muted-blue-200">
+                  Managed Project Delivery
+                </span>
+                <span className="inline-flex rounded-full bg-whatsapp-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                  MOST POPULAR
+                </span>
+              </div>
+              <h2 className="mt-3 text-lg font-bold text-white">
+                End-to-End Coordination
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#E6ECFA]">
+                {category.managedExample}
+              </p>
+              {category.comingSoon ? (
+                <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-muted-blue-300">
+                  <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                  Request Locked — Opening Soon
+                </span>
+              ) : (
+                <Link
+                  href={`/contact?category=${encodeURIComponent(category.title)}&model=Managed%20Project%20Delivery#enquiry-form`}
+                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-muted-blue-200"
+                >
+                  Start a {category.shortTitle} Project
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
+              )}
+            </div>
+
             <div className="rounded-xl border border-muted-blue-100 bg-white p-7 shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)]">
               <span className="inline-flex rounded-md bg-slate-100 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-ink-900/85">
-                Brokerage Model
+                Professional Network Access
               </span>
               <h2 className="mt-3 text-lg font-bold text-ink-900">
                 Direct Partner Match
@@ -367,36 +398,10 @@ export default async function ServiceCategoryPage({
                 </span>
               ) : (
                 <Link
-                  href={`/contact?category=${encodeURIComponent(category.title)}&model=Brokerage%20(Find%20a%20Partner)#enquiry-form`}
+                  href={`/contact?category=${encodeURIComponent(category.title)}&model=Professional%20Network%20Access#enquiry-form`}
                   className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-muted-blue-700 hover:text-muted-blue-800"
                 >
-                  Find a Partner for {category.shortTitle}
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              )}
-            </div>
-
-            <div className="rounded-xl border border-navy-950 bg-navy-950 p-7 text-white shadow-[0_18px_44px_-14px_rgba(19,36,94,0.36)]">
-              <span className="inline-flex rounded-md border border-muted-blue-300/30 bg-muted-blue-500/20 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wider text-muted-blue-200">
-                Managed Service Model
-              </span>
-              <h2 className="mt-3 text-lg font-bold text-white">
-                End-to-End Coordination
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#E6ECFA]">
-                {category.managedExample}
-              </p>
-              {category.comingSoon ? (
-                <span className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-muted-blue-300">
-                  <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                  Request Locked — Opening Soon
-                </span>
-              ) : (
-                <Link
-                  href={`/contact?category=${encodeURIComponent(category.title)}&model=Managed%20Service%20(Full%20Coordination)#enquiry-form`}
-                  className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-muted-blue-200"
-                >
-                  Let Us Manage This Project
+                  Explore Network for {category.shortTitle}
                   <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               )}

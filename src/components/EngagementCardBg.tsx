@@ -1,6 +1,6 @@
 /**
  * Brand-palette decorative corner glows and conceptual SVG motifs for the
- * Brokerage and Managed Service engagement cards (shared cleanly without top strips).
+ * Managed Project Delivery and Professional Network Access engagement cards (shared cleanly without top strips).
  */
 export function BrokerageCardBg() {
   return (

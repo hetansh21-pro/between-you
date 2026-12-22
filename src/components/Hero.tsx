@@ -17,14 +17,14 @@ const heroPillars = [
     icon: Layers,
   },
   {
-    title: "Brokerage Model",
-    subtitle: "Direct partner & vendor match",
-    icon: Handshake,
-  },
-  {
-    title: "Managed Service",
+    title: "Managed Delivery",
     subtitle: "End-to-end delivery oversight",
     icon: ShieldCheck,
+  },
+  {
+    title: "Network Access",
+    subtitle: "Direct partner introductions",
+    icon: Handshake,
   },
 ];
 

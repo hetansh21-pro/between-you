@@ -148,53 +148,57 @@ export default function AboutPage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <div className="group relative overflow-hidden rounded-2xl border border-muted-blue-200/80 bg-gradient-to-br from-white via-[#F9FBFF] to-[#EDF2FF] p-8 shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)] transition-[border-color,box-shadow] duration-300 hover:border-[#2548B8]/40 hover:shadow-[0_18px_44px_-16px_rgba(0,35,165,0.17)]">
-              <BrokerageCardBg />
+            <div className="group relative overflow-hidden rounded-2xl border-2 border-[#2548B8]/40 bg-gradient-to-br from-white via-[#F9FBFF] to-[#EDF2FF] p-8 shadow-[0_16px_40px_-14px_rgba(0,35,165,0.15)] transition-[border-color,box-shadow] duration-300 hover:border-[#2548B8]/60 hover:shadow-[0_20px_48px_-16px_rgba(0,35,165,0.20)]">
+              <ManagedCardBg variant="light" />
               <div className="relative z-10">
-                <h3 className="text-xl font-bold text-ink-900">
-                  1. Brokerage Model
-                </h3>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-xl font-bold text-ink-900">
+                    1. Managed Project Delivery
+                  </h3>
+                  <span className="inline-flex rounded-full bg-whatsapp-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                    Primary · Most Popular
+                  </span>
+                </div>
                 <p className="mt-3 text-sm leading-relaxed text-ink-700">
-                  We connect you directly with suitable service providers,
-                  suppliers, manufacturers, or independent professionals aligned
-                  with your requirement. Our compensation comes from agreed
-                  commissions or referral fees—keeping partner discovery efficient
-                  and structured.
+                  Your Project. Our Team. One Point of Contact. Share your
+                  requirements, budget, timeline, and expected deliverables and
+                  let us handle complete execution—from selecting suitable
+                  professionals to coordinating work, quality checks, and final
+                  delivery.
                 </p>
                 <ul className="mt-5 space-y-2 text-sm text-ink-900/85">
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700" aria-hidden="true" />
-                    <span>Best when you already have clarity on your scope</span>
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#15A82B]" aria-hidden="true" />
+                    <span>Dedicated coordination, quality checks &amp; milestone tracking</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700" aria-hidden="true" />
-                    <span>Direct commercial engagement with the chosen partner</span>
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#15A82B]" aria-hidden="true" />
+                    <span>Centralized communication &amp; post-delivery assistance options</span>
                   </li>
                 </ul>
               </div>
             </div>
 
             <div className="group relative overflow-hidden rounded-2xl border border-muted-blue-200/80 bg-gradient-to-br from-white via-[#F9FBFF] to-[#EDF2FF] p-8 shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)] transition-[border-color,box-shadow] duration-300 hover:border-[#2548B8]/40 hover:shadow-[0_18px_44px_-16px_rgba(0,35,165,0.17)]">
-              <ManagedCardBg variant="light" />
+              <BrokerageCardBg />
               <div className="relative z-10">
                 <h3 className="text-xl font-bold text-ink-900">
-                  2. Managed Service Model
+                  2. Professional Network Access
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-ink-700">
-                  We accept your requirement as a single point of contact, select
-                  the execution partners, coordinate schedules, monitor quality
-                  against agreed expectations, and deliver the final solution. Our
-                  compensation is structured through transparent project margins
-                  or management fees.
+                  The Right People for Your Next Project. Already know what you
+                  need and prefer managing work yourself? Based on your required
+                  service category and matching preferences, we conduct
+                  portfolio screening and facilitate structured introductions.
                 </p>
                 <ul className="mt-5 space-y-2 text-sm text-ink-900/85">
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#15A82B]" aria-hidden="true" />
-                    <span>Best for multi-disciplinary or complex requirements</span>
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700" aria-hidden="true" />
+                    <span>Requirement-based matching &amp; portfolio screening</span>
                   </li>
                   <li className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#15A82B]" aria-hidden="true" />
-                    <span>Single-point coordination from requirement to delivery</span>
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700" aria-hidden="true" />
+                    <span>Transparent referral terms with optional coordination upgrades</span>
                   </li>
                 </ul>
               </div>

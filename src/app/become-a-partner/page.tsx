@@ -108,9 +108,9 @@ export default function BecomeAPartnerPage() {
                       aria-hidden="true"
                     />
                     <span>
-                      Opportunities may be shared under either Brokerage
-                      (direct referral/commission) or Managed Service
-                      agreements.
+                      Opportunities may be shared under either Managed Project
+                      Delivery (full team coordination) or Professional Network
+                      Access (structured referral introductions).
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">

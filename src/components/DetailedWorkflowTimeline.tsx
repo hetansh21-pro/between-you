@@ -28,27 +28,28 @@ interface DetailedStageMeta {
 const STAGE_DETAILS: DetailedStageMeta[] = [
   {
     tag: "Step 01 • Requirement Intake",
-    youShare: "Your goal, rough budget range, preferred city/region, and timeline.",
-    weDo: "Structure your brief into clear technical, operational, or sourcing specs.",
-    outcome: "One clean project scope without calling ten different vendors.",
+    youShare:
+      "Managed Delivery: scope, budget, timeline & deliverables. Network Access: category & matching preferences.",
+    weDo: "Structure your brief around Managed Project Delivery or Professional Network Access.",
+    outcome: "One clear project scope or partner matching brief through a single contact.",
   },
   {
-    tag: "Step 02 • Partner Shortlisting",
-    youShare: "Preferences on scale (freelancer, agency, contractor, or manufacturer).",
-    weDo: "Match capability, past track record, location fit, and budget alignment.",
-    outcome: "Evaluated partner options matched to your experience, scope, and budget fit.",
+    tag: "Step 02 • Evaluation & Screening",
+    youShare: "Preferences on scale, timeline, or direct vs. managed execution.",
+    weDo: "Evaluate providers on experience, portfolio, capabilities, location, and suitability.",
+    outcome: "Curated professionals selected for Managed Delivery or screened for Network Access.",
   },
   {
-    tag: "Step 03 • Active Coordination",
-    youShare: "Selection of Brokerage (direct quotes) or Managed Service oversight.",
-    weDo: "Align quotations, bridge communication, and track milestones end-to-end.",
-    outcome: "Smooth execution with Between You coordinating every moving part.",
+    tag: "Step 03 • Execution or Connection",
+    youShare: "Managed Project Delivery (primary) or Professional Network Access (secondary).",
+    weDo: "Managed Delivery: milestones, quality checks & central updates. Network Access: structured introductions.",
+    outcome: "Smooth progress—fully handled by our team or handed to you under clear referral terms.",
   },
   {
     tag: "Step 04 • Delivery & Handover",
-    youShare: "Feedback during final review and handover confirmation.",
-    weDo: "Verify agreed deliverables, quality alignment, and smooth closure.",
-    outcome: "Work completed cleanly—with one partner ready for your next need.",
+    youShare: "Feedback during milestone reviews and final handover confirmation.",
+    weDo: "Oversee final delivery checks and provide post-delivery assistance options.",
+    outcome: "Work completed cleanly—with upgradeable support ready for your next need.",
   },
 ];
 

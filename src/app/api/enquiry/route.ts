@@ -32,10 +32,23 @@ export async function POST(request: Request) {
     serviceCategory: body.serviceCategory!.trim(),
     specificService: body.specificService?.trim() || undefined,
     serviceModel: body.serviceModel?.trim() || undefined,
+    projectTimeline: body.projectTimeline?.trim() || undefined,
+    expectedDeliverables: body.expectedDeliverables?.trim() || undefined,
+    matchingPreferences: body.matchingPreferences?.trim() || undefined,
     requirementDescription: body.requirementDescription!.trim(),
     approximateBudget: body.approximateBudget!.trim(),
     preferredContactMethod: body.preferredContactMethod!,
   };
+
+  const extraScopeDetails = [
+    payload.projectTimeline ? `Target Timeline: ${payload.projectTimeline}` : null,
+    payload.expectedDeliverables ? `Expected Deliverables: ${payload.expectedDeliverables}` : null,
+    payload.matchingPreferences ? `Matching Preferences: ${payload.matchingPreferences}` : null,
+  ].filter(Boolean);
+
+  const combinedDbDescription = extraScopeDetails.length
+    ? `${payload.requirementDescription}\n\n${extraScopeDetails.join("\n")}`
+    : payload.requirementDescription;
 
   const textLines = [
     `New Customer Requirement — ${siteConfig.companyName}`,
@@ -46,7 +59,10 @@ export async function POST(request: Request) {
     `Customer Type: ${payload.customerType}`,
     `Service Category: ${payload.serviceCategory}`,
     payload.specificService ? `Specific Service: ${payload.specificService}` : null,
-    payload.serviceModel ? `Preferred Model: ${payload.serviceModel}` : null,
+    payload.serviceModel ? `Engagement Model: ${payload.serviceModel}` : null,
+    payload.projectTimeline ? `Target Timeline: ${payload.projectTimeline}` : null,
+    payload.expectedDeliverables ? `Expected Deliverables: ${payload.expectedDeliverables}` : null,
+    payload.matchingPreferences ? `Matching Preferences: ${payload.matchingPreferences}` : null,
     `Approximate Budget: ${payload.approximateBudget}`,
     `Preferred Contact Method: ${payload.preferredContactMethod}`,
     "",
@@ -64,7 +80,16 @@ export async function POST(request: Request) {
       ? [{ label: "Specific Service", value: payload.specificService }]
       : []),
     ...(payload.serviceModel
-      ? [{ label: "Preferred Model", value: payload.serviceModel }]
+      ? [{ label: "Engagement Model", value: payload.serviceModel }]
+      : []),
+    ...(payload.projectTimeline
+      ? [{ label: "Target Timeline", value: payload.projectTimeline }]
+      : []),
+    ...(payload.expectedDeliverables
+      ? [{ label: "Expected Deliverables", value: payload.expectedDeliverables }]
+      : []),
+    ...(payload.matchingPreferences
+      ? [{ label: "Matching Preferences", value: payload.matchingPreferences }]
       : []),
     { label: "Approximate Budget", value: payload.approximateBudget },
     { label: "Preferred Contact", value: payload.preferredContactMethod },
@@ -102,7 +127,7 @@ export async function POST(request: Request) {
       service_category: payload.serviceCategory,
       specific_service: payload.specificService ?? null,
       service_model: payload.serviceModel ?? null,
-      requirement_description: payload.requirementDescription,
+      requirement_description: combinedDbDescription,
       approximate_budget: payload.approximateBudget,
       preferred_contact_method: payload.preferredContactMethod,
       email_delivered: emailResult.sent,

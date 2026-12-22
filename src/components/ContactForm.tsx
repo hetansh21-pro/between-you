@@ -35,6 +35,20 @@ interface SubmissionResult {
 const inputBaseClass =
   "mt-1.5 w-full rounded-xl border border-muted-blue-200/90 bg-white px-4 py-3 text-sm text-ink-900 placeholder:text-slate-400 shadow-[0_2px_10px_-3px_rgba(0,35,165,0.06)] transition-all focus:border-muted-blue-600 focus:ring-4 focus:ring-muted-blue-100/70 focus:outline-none";
 
+function normalizeModelParam(raw?: string): string {
+  const val = (raw || "").trim();
+  if (!val) return "Managed Project Delivery";
+  if (val.toLowerCase().includes("managed")) return "Managed Project Delivery";
+  if (
+    val.toLowerCase().includes("network") ||
+    val.toLowerCase().includes("brokerage") ||
+    val.toLowerCase().includes("partner")
+  ) {
+    return "Professional Network Access";
+  }
+  return val;
+}
+
 export function ContactForm({
   initialCategory = "",
   initialService = "",
@@ -46,6 +60,7 @@ export function ContactForm({
   const safeInitialService = isCategoryLocked(initialCategory)
     ? ""
     : initialService;
+  const normalizedInitialModel = normalizeModelParam(initialModel);
 
   const [form, setForm] = useState<EnquiryPayload>({
     fullName: "",
@@ -54,14 +69,17 @@ export function ContactForm({
     customerType: "Business",
     serviceCategory: safeInitialCategory,
     specificService: safeInitialService,
-    serviceModel: initialModel,
+    serviceModel: normalizedInitialModel,
+    projectTimeline: "",
+    expectedDeliverables: "",
+    matchingPreferences: "",
     requirementDescription: "",
     approximateBudget: "",
     preferredContactMethod: "WhatsApp",
   });
 
   const [showMoreOptions, setShowMoreOptions] = useState(
-    Boolean(safeInitialService || initialModel)
+    Boolean(safeInitialService)
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [submitting, setSubmitting] = useState(false);
@@ -86,9 +104,9 @@ export function ContactForm({
         ...prev,
         serviceCategory: safeInitialCategory || prev.serviceCategory,
         specificService: safeInitialService || prev.specificService,
-        serviceModel: initialModel || prev.serviceModel,
+        serviceModel: initialModel ? normalizeModelParam(initialModel) : prev.serviceModel,
       }));
-      if (safeInitialService || initialModel) {
+      if (safeInitialService) {
         setShowMoreOptions(true);
       }
     }
@@ -119,7 +137,10 @@ export function ContactForm({
       `Customer Type: ${data.customerType}`,
       `Service Category: ${data.serviceCategory}`,
       data.specificService ? `Specific Service: ${data.specificService}` : null,
-      data.serviceModel ? `Preferred Model: ${data.serviceModel}` : null,
+      data.serviceModel ? `Engagement Model: ${data.serviceModel}` : null,
+      data.projectTimeline ? `Target Timeline: ${data.projectTimeline}` : null,
+      data.expectedDeliverables ? `Expected Deliverables: ${data.expectedDeliverables}` : null,
+      data.matchingPreferences ? `Matching Preferences: ${data.matchingPreferences}` : null,
       `Approximate Budget: ${data.approximateBudget}`,
       `Phone: ${data.phone}`,
       `Email: ${data.email}`,
@@ -182,7 +203,10 @@ export function ContactForm({
           customerType: "Business",
           serviceCategory: safeInitialCategory,
           specificService: safeInitialService,
-          serviceModel: initialModel,
+          serviceModel: normalizedInitialModel,
+          projectTimeline: "",
+          expectedDeliverables: "",
+          matchingPreferences: "",
           requirementDescription: "",
           approximateBudget: "",
           preferredContactMethod: "WhatsApp",
@@ -383,11 +407,65 @@ export function ContactForm({
           </div>
         </div>
 
-        {/* Step 2: Requirement Info */}
+        {/* Step 2: Requirement & Model Info */}
         <div className="space-y-4 border-t border-muted-blue-100/80 pt-6">
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-blue-700">
-            2. Requirement &amp; Contact Preference
+            2. Engagement Model &amp; Requirement
           </p>
+
+          <div>
+            <span className="block text-sm font-medium text-ink-900">
+              How would you like to work with us?
+            </span>
+            <div className="mt-1.5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+              {[
+                {
+                  value: "Managed Project Delivery",
+                  title: "Managed Project Delivery",
+                  badge: "Recommended",
+                },
+                {
+                  value: "Professional Network Access",
+                  title: "Professional Network Access",
+                  badge: undefined,
+                },
+                {
+                  value: "Not sure yet",
+                  title: "Recommend Best Fit",
+                  badge: undefined,
+                },
+              ].map((opt) => {
+                const selected = form.serviceModel === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => updateField("serviceModel", opt.value)}
+                    className={`flex flex-col items-start rounded-xl border px-3.5 py-2.5 text-left transition-all ${
+                      selected
+                        ? "border-navy-900 bg-navy-900 text-white shadow-xs"
+                        : "border-muted-blue-200/90 bg-white text-ink-900 hover:bg-muted-blue-50"
+                    }`}
+                  >
+                    <span className="text-xs font-semibold leading-snug">
+                      {opt.title}
+                    </span>
+                    {opt.badge && (
+                      <span
+                        className={`mt-1 inline-flex rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider ${
+                          selected
+                            ? "bg-whatsapp-600 text-white"
+                            : "bg-whatsapp-50 text-whatsapp-700"
+                        }`}
+                      >
+                        {opt.badge}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
@@ -395,7 +473,10 @@ export function ContactForm({
                 htmlFor="enquiry-category"
                 className="block text-sm font-medium text-ink-900"
               >
-                Service Category <span className="text-red-600">*</span>
+                {form.serviceModel === "Professional Network Access"
+                  ? "Required Service Category"
+                  : "Service Category"}{" "}
+                <span className="text-red-600">*</span>
               </label>
               <select
                 id="enquiry-category"
@@ -459,6 +540,86 @@ export function ContactForm({
               )}
             </div>
           </div>
+
+          {/* Model-Specific Structured Fields */}
+          {form.serviceModel === "Managed Project Delivery" && (
+            <div className="grid grid-cols-1 gap-4 rounded-xl border border-muted-blue-200 bg-muted-blue-50/60 p-4 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="enquiry-timeline"
+                  className="block text-sm font-medium text-ink-900"
+                >
+                  Target Timeline <span className="text-red-600">*</span>
+                </label>
+                <input
+                  id="enquiry-timeline"
+                  type="text"
+                  required
+                  value={form.projectTimeline || ""}
+                  onChange={(e) => updateField("projectTimeline", e.target.value)}
+                  placeholder="e.g. Complete within 4 weeks"
+                  className={inputBaseClass}
+                />
+                {errors.projectTimeline && (
+                  <p className="mt-1.5 text-xs text-red-600">
+                    {errors.projectTimeline}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <label
+                  htmlFor="enquiry-deliverables"
+                  className="block text-sm font-medium text-ink-900"
+                >
+                  Expected Deliverables <span className="text-red-600">*</span>
+                </label>
+                <input
+                  id="enquiry-deliverables"
+                  type="text"
+                  required
+                  value={form.expectedDeliverables || ""}
+                  onChange={(e) =>
+                    updateField("expectedDeliverables", e.target.value)
+                  }
+                  placeholder="e.g. Complete website, admin dashboard & training"
+                  className={inputBaseClass}
+                />
+                {errors.expectedDeliverables && (
+                  <p className="mt-1.5 text-xs text-red-600">
+                    {errors.expectedDeliverables}
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
+
+          {form.serviceModel === "Professional Network Access" && (
+            <div className="rounded-xl border border-muted-blue-200 bg-muted-blue-50/60 p-4">
+              <label
+                htmlFor="enquiry-matching"
+                className="block text-sm font-medium text-ink-900"
+              >
+                Matching Preferences <span className="text-red-600">*</span>
+              </label>
+              <input
+                id="enquiry-matching"
+                type="text"
+                required
+                value={form.matchingPreferences || ""}
+                onChange={(e) =>
+                  updateField("matchingPreferences", e.target.value)
+                }
+                placeholder="e.g. Freelancer or agency, 3+ years experience, remote across India or local to city"
+                className={inputBaseClass}
+              />
+              {errors.matchingPreferences && (
+                <p className="mt-1.5 text-xs text-red-600">
+                  {errors.matchingPreferences}
+                </p>
+              )}
+            </div>
+          )}
 
           {/* Preferred Contact Method as friendly one-tap pills */}
           <div>
@@ -528,12 +689,12 @@ export function ContactForm({
                 aria-hidden="true"
               />
               {showMoreOptions
-                ? "Hide optional service & model preferences"
-                : "Add specific service or engagement model (optional)"}
+                ? "Hide specific service option"
+                : "Add specific service (optional)"}
             </button>
 
             {showMoreOptions && (
-              <div className="mt-4 space-y-4 rounded-xl border border-muted-blue-100 bg-muted-blue-50/50 p-4">
+              <div className="mt-4 rounded-xl border border-muted-blue-100 bg-muted-blue-50/50 p-4">
                 <div>
                   <label
                     htmlFor="enquiry-specific-service"
@@ -569,41 +730,6 @@ export function ContactForm({
                       className={inputBaseClass}
                     />
                   )}
-                </div>
-
-                <div>
-                  <span className="block text-sm font-medium text-ink-900">
-                    Preferred Engagement Model (Optional)
-                  </span>
-                  <div className="mt-1.5 grid grid-cols-1 gap-2 sm:grid-cols-3">
-                    {[
-                      {
-                        value: "Brokerage (Find a Partner)",
-                        label: "Find a Service Provider",
-                      },
-                      {
-                        value: "Managed Service (Full Coordination)",
-                        label: "Manage My Project",
-                      },
-                      {
-                        value: "Not sure yet",
-                        label: "Recommend Best Fit",
-                      },
-                    ].map((opt) => (
-                      <button
-                        key={opt.value}
-                        type="button"
-                        onClick={() => updateField("serviceModel", opt.value)}
-                        className={`rounded-xl border px-3 py-2.5 text-xs font-medium text-left transition-colors ${
-                          form.serviceModel === opt.value
-                            ? "border-muted-blue-700 bg-white text-muted-blue-700 shadow-xs"
-                            : "border-muted-blue-100 bg-white/80 text-ink-700 hover:bg-white"
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
                 </div>
               </div>
             )}

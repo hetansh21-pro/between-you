@@ -3,7 +3,7 @@ import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: `Terms and Conditions governing enquiries, brokerage introductions, and managed service engagements with ${siteConfig.companyName}.`,
+  description: `Terms and Conditions governing enquiries, Managed Project Delivery engagements, and Professional Network Access introductions with ${siteConfig.companyName}.`,
 };
 
 export default function TermsAndConditionsPage() {
@@ -33,23 +33,23 @@ export default function TermsAndConditionsPage() {
               solutions platform serving individuals and businesses across
               India. Services listed on this website are executed through our
               network of independent service providers, agencies, suppliers,
-              manufacturers, and contractors under either our Brokerage Model or
-              Managed Service Model.
+              manufacturers, and contractors under either Managed Project
+              Delivery or Professional Network Access.
             </p>
           </div>
 
           <div>
             <h2 className="text-lg font-bold text-ink-900">
-              2. Brokerage &amp; Managed Engagements
+              2. Managed Project Delivery &amp; Professional Network Access
             </h2>
             <p className="mt-2">
-              Under the Brokerage Model, we facilitate introductions and earn
+              Under Managed Project Delivery, scope, deliverables, milestones,
+              fees, and timelines are governed by a separate written proposal or
+              work order agreed prior to commencement. Under Professional
+              Network Access, we facilitate structured introductions and earn
               agreed referral fees or commissions; commercial contracts and
               execution warranties rest directly between the client and the
-              selected provider unless otherwise agreed in writing. Under the
-              Managed Service Model, scope, deliverables, milestones, fees, and
-              timelines are governed by a separate written proposal or work
-              order agreed prior to commencement.
+              selected provider unless otherwise agreed in writing.
             </p>
           </div>
 

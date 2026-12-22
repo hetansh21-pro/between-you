@@ -8,6 +8,9 @@ export interface EnquiryPayload {
   serviceCategory: string;
   specificService?: string;
   serviceModel?: string;
+  projectTimeline?: string;
+  expectedDeliverables?: string;
+  matchingPreferences?: string;
   requirementDescription: string;
   approximateBudget: string;
   preferredContactMethod: "WhatsApp" | "Phone Call" | "Email";
@@ -63,6 +66,19 @@ export function validateEnquiryPayload(data: Partial<EnquiryPayload>): {
   }
   if (!data.requirementDescription?.trim() || data.requirementDescription.trim().length < 10) {
     errors.requirementDescription = "Please describe your requirement (at least 10 characters).";
+  }
+  if (data.serviceModel === "Managed Project Delivery") {
+    if (!data.projectTimeline?.trim()) {
+      errors.projectTimeline = "Please specify your target timeline.";
+    }
+    if (!data.expectedDeliverables?.trim()) {
+      errors.expectedDeliverables = "Please share expected deliverables for your project.";
+    }
+  }
+  if (data.serviceModel === "Professional Network Access") {
+    if (!data.matchingPreferences?.trim()) {
+      errors.matchingPreferences = "Please share your partner matching preferences.";
+    }
   }
   if (!data.approximateBudget?.trim()) {
     errors.approximateBudget = "Please select or enter an approximate budget.";
