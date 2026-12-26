@@ -1,15 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
   Check,
+  ChevronDown,
   Pause,
   Play,
 } from "lucide-react";
 import type { WorkflowStepItem } from "@/components/WorkflowAnimation";
+import { scrollToAccordionItem } from "@/lib/accordionScroll";
 
 interface DetailedStageMeta {
   shortLabel: string;
@@ -288,6 +290,8 @@ export function DetailedWorkflowTimeline({
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHoverPaused, setIsHoverPaused] = useState(false);
   const [isManualPaused, setIsManualPaused] = useState(false);
+  const mobileItemRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const mobileContentRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const isPaused = isHoverPaused || isManualPaused;
 
@@ -309,62 +313,201 @@ export function DetailedWorkflowTimeline({
     setIsManualPaused(true);
   };
 
+  const handleMobileSelect = (index: number) => {
+    const prevOpen = activeIndex;
+    scrollToAccordionItem(
+      mobileItemRefs.current[index],
+      prevOpen,
+      index,
+      (i) => mobileContentRefs.current[i]
+    );
+    setActiveIndex(index);
+    setIsManualPaused(true);
+  };
+
   return (
     <div
       onMouseEnter={() => setIsHoverPaused(true)}
       onMouseLeave={() => setIsHoverPaused(false)}
       className="border border-ink-900/15 bg-[#E1E7EF]"
     >
-      {/* Mobile / Tablet Horizontal Step Strip (< lg) */}
-      <div className="grid grid-cols-2 border-b border-white/10 bg-[#0D1117] sm:grid-cols-4 lg:hidden">
+      {/* Mobile / Tablet Inline Accordion (< lg): tap a step to open directly underneath */}
+      <div className="divide-y divide-white/10 lg:hidden">
         {steps.map((step, index) => {
           const isActive = index === activeIndex;
           const isCompleted = index < activeIndex;
-          const meta = STAGE_DETAILS[index];
+          const meta = STAGE_DETAILS[index] ?? STAGE_DETAILS[0];
 
           return (
-            <button
-              key={step.number}
-              type="button"
-              onClick={() => handleSelect(index)}
-              aria-pressed={isActive}
-              className={`relative flex cursor-pointer items-center gap-2.5 border-b border-r border-white/10 px-4 py-3.5 text-left transition-colors sm:border-b-0 sm:last:border-r-0 ${
-                isActive
-                  ? "bg-[#151C26] text-white"
-                  : "text-[#D6DDE6]/70 hover:bg-[#151C26]/60 hover:text-white"
-              }`}
+            <div
+              key={`mob-stage-${step.number}`}
+              ref={(el) => {
+                mobileItemRefs.current[index] = el;
+              }}
+              className="scroll-mt-24"
             >
-              <span
-                className={`text-xs font-semibold tabular-nums ${
+              <button
+                type="button"
+                onClick={() => handleMobileSelect(index)}
+                aria-expanded={isActive}
+                className={`relative flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-4 text-left transition-colors sm:px-6 ${
                   isActive
-                    ? "text-[#34D399]"
-                    : isCompleted
-                      ? "text-[#D6DDE6]"
-                      : "text-[#D6DDE6]/50"
+                    ? "bg-[#151C26] text-white"
+                    : "bg-[#0D1117] text-[#D6DDE6]/80 hover:bg-[#151C26]/70 hover:text-white"
                 }`}
               >
-                {isCompleted ? (
-                  <Check className="h-3.5 w-3.5 text-[#34D399]" aria-hidden="true" />
-                ) : (
-                  step.number
-                )}
-              </span>
-              <span className="truncate text-xs font-semibold">
-                {meta?.shortLabel ?? step.title}
-              </span>
-              {isActive && (
+                {/* Left active emerald bar */}
                 <span
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-[2px] bg-[#34D399]"
+                  className={`absolute inset-y-0 left-0 w-[3px] transition-colors ${
+                    isActive
+                      ? "bg-[#34D399]"
+                      : isCompleted
+                        ? "bg-[#0D9F6E]/45"
+                        : "bg-transparent"
+                  }`}
                 />
-              )}
-            </button>
+
+                <div className="flex min-w-0 items-center gap-3.5">
+                  <span
+                    className={`inline-flex h-8 w-8 shrink-0 items-center justify-center text-xs font-semibold tabular-nums transition-colors ${
+                      isActive
+                        ? "bg-[#34D399] text-[#0D1117]"
+                        : isCompleted
+                          ? "border border-[#34D399]/40 bg-[#0D9F6E]/15 text-[#34D399]"
+                          : "border border-white/15 text-[#D6DDE6]/70"
+                    }`}
+                  >
+                    {isCompleted ? (
+                      <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                    ) : (
+                      step.number
+                    )}
+                  </span>
+
+                  <div className="min-w-0">
+                    <p
+                      className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${
+                        isActive ? "text-[#34D399]" : "text-[#D6DDE6]/55"
+                      }`}
+                    >
+                      Step {step.number} · {meta.shortLabel}
+                    </p>
+                    <h2 className="mt-0.5 truncate text-base font-semibold tracking-[-0.015em]">
+                      {step.title}
+                    </h2>
+                  </div>
+                </div>
+
+                <ChevronDown
+                  aria-hidden="true"
+                  className={`h-4 w-4 shrink-0 transition-transform duration-300 ${
+                    isActive ? "rotate-180 text-[#34D399]" : "text-[#D6DDE6]/45"
+                  }`}
+                />
+              </button>
+
+              <div
+                ref={(el) => {
+                  mobileContentRefs.current[index] = el;
+                }}
+                className={`grid bg-[#E1E7EF] transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                  isActive
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0"
+                }`}
+              >
+                <div className="overflow-hidden">
+                  <div className="space-y-5 p-4 sm:p-6">
+                    <div className="flex items-center justify-between gap-2 border-b border-ink-900/10 pb-3">
+                      <span className="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#0D9F6E]">
+                        <span className="h-1.5 w-1.5 bg-[#0D9F6E]" aria-hidden="true" />
+                        {meta.phase}
+                      </span>
+                      <span className="text-[10px] font-semibold tabular-nums uppercase tracking-[0.14em] text-ink-700">
+                        {step.number} / 0{steps.length}
+                      </span>
+                    </div>
+
+                    <div className="space-y-2">
+                      <p className="text-sm font-medium leading-relaxed text-ink-900">
+                        {step.description}
+                      </p>
+                      {step.detail && (
+                        <p className="text-xs leading-relaxed text-ink-700">
+                          {step.detail}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Compact 3-part breakdown */}
+                    <div className="divide-y divide-ink-900/10 border-y border-ink-900/12">
+                      <div className="py-3">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-ink-700">
+                          01 · Your Input
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-ink-900/85">
+                          {meta.youShare}
+                        </p>
+                      </div>
+                      <div className="py-3">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-ink-900">
+                          02 · What We Handle
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-ink-900">
+                          {meta.weDo}
+                        </p>
+                      </div>
+                      <div className="py-3">
+                        <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#0D9F6E]">
+                          03 · Stage Outcome
+                        </p>
+                        <p className="mt-1 text-xs leading-relaxed text-ink-900">
+                          {meta.outcome}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Stage Schematic */}
+                    <StageSchematic stageIndex={index} />
+
+                    {/* Mobile CTA + Playback */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-ink-900/10 pt-4">
+                      <Link
+                        href="/contact"
+                        className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-xs font-semibold uppercase tracking-[0.12em] text-[#0D9F6E]"
+                      >
+                        Start Step 01
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                      <button
+                        type="button"
+                        onClick={() => setIsManualPaused((prev) => !prev)}
+                        className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap border border-ink-900/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-700"
+                      >
+                        {isPaused ? (
+                          <>
+                            <Play className="h-2.5 w-2.5" aria-hidden="true" />
+                            Auto-play
+                          </>
+                        ) : (
+                          <>
+                            <Pause className="h-2.5 w-2.5" aria-hidden="true" />
+                            Pause
+                          </>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           );
         })}
       </div>
 
-      {/* Main Split Architectural Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12">
+      {/* Main Split Architectural Grid (lg+) */}
+      <div className="hidden grid-cols-12 lg:grid">
         {/* Desktop Left Rail: Obsidian Step Index */}
         <aside
           aria-label="Workflow steps"

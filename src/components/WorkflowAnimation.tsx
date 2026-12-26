@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Check,
   ChevronDown,
@@ -8,6 +8,7 @@ import {
   Network,
   CheckCircle2,
 } from "lucide-react";
+import { scrollToAccordionItem } from "@/lib/accordionScroll";
 
 export interface WorkflowStepItem {
   number: string;
@@ -135,6 +136,8 @@ export function WorkflowAnimation({
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHoverPaused, setIsHoverPaused] = useState(false);
   const [isManualPaused, setIsManualPaused] = useState(false);
+  const mobileItemRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const mobileContentRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const isPaused = isHoverPaused || isManualPaused;
 
@@ -156,6 +159,18 @@ export function WorkflowAnimation({
     setIsManualPaused(true);
   };
 
+  const handleMobileSelect = (index: number) => {
+    const prevOpen = activeIndex;
+    scrollToAccordionItem(
+      mobileItemRefs.current[index],
+      prevOpen,
+      index,
+      (i) => mobileContentRefs.current[i]
+    );
+    setActiveIndex(index);
+    setIsManualPaused(true);
+  };
+
   return (
     <div
       onMouseEnter={() => setIsHoverPaused(true)}
@@ -171,7 +186,10 @@ export function WorkflowAnimation({
           return (
             <div
               key={`mob-acc-${step.number}`}
-              className={`relative transition-colors ${
+              ref={(el) => {
+                mobileItemRefs.current[index] = el;
+              }}
+              className={`scroll-mt-24 relative transition-colors ${
                 isActive ? "bg-[#D6DDE6]/85" : "bg-[#E1E7EF]"
               }`}
             >
@@ -190,7 +208,7 @@ export function WorkflowAnimation({
               <button
                 type="button"
                 aria-expanded={isActive}
-                onClick={() => handleSelect(index)}
+                onClick={() => handleMobileSelect(index)}
                 className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-4 text-left sm:px-5"
               >
                 <div className="flex min-w-0 items-center gap-3.5">
@@ -233,6 +251,9 @@ export function WorkflowAnimation({
               </button>
 
               <div
+                ref={(el) => {
+                  mobileContentRefs.current[index] = el;
+                }}
                 className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
                   isActive
                     ? "grid-rows-[1fr] opacity-100"

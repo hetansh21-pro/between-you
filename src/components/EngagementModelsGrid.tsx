@@ -26,7 +26,7 @@ export function EngagementModelsGrid() {
     <div className="mx-auto w-full max-w-[1280px] px-6 pb-16 sm:px-10 lg:px-12 lg:pb-20">
       <div className="grid grid-cols-1 border border-ink-900/12 lg:grid-cols-2">
         {/* PRIMARY MODEL — MANAGED PROJECT DELIVERY */}
-        <div className="flex flex-col justify-between bg-[#10151D] p-8 text-white sm:p-10">
+        <div className="flex flex-col justify-between bg-[#10151D] p-6 text-white sm:p-10">
           <div className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
               <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-blue-200">
@@ -80,7 +80,7 @@ export function EngagementModelsGrid() {
         </div>
 
         {/* SECONDARY MODEL — PROFESSIONAL NETWORK ACCESS */}
-        <div className="flex flex-col justify-between bg-[#CBD3DF] p-8 text-ink-900 sm:p-10">
+        <div className="flex flex-col justify-between bg-[#CBD3DF] p-6 text-ink-900 sm:p-10">
           <div className="space-y-5">
             <div className="flex items-center justify-between gap-3 border-b border-ink-900/15 pb-4">
               <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-ink-700">

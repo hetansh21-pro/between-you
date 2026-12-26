@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Lock } from "lucide-react";
 import { type ServiceCategory, serviceCategories } from "@/data/services";
+import { scrollToAccordionItem } from "@/lib/accordionScroll";
 import { buildServiceWhatsAppUrl } from "@/lib/whatsapp";
 
 /**
@@ -16,9 +17,24 @@ import { buildServiceWhatsAppUrl } from "@/lib/whatsapp";
 export function ServiceSpotlightShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [mobileOpenIndex, setMobileOpenIndex] = useState<number | null>(0);
+  const mobileItemRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const mobileContentRefs = useRef<(HTMLDivElement | null)[]>([]);
   const active: ServiceCategory =
     serviceCategories[activeIndex] ?? serviceCategories[0];
   const isComingSoon = Boolean(active.comingSoon);
+
+  const handleMobileToggle = (idx: number, isOpen: boolean) => {
+    const next = isOpen ? null : idx;
+    if (next !== null) {
+      scrollToAccordionItem(
+        mobileItemRefs.current[idx],
+        mobileOpenIndex,
+        idx,
+        (i) => mobileContentRefs.current[i]
+      );
+    }
+    setMobileOpenIndex(next);
+  };
 
   return (
     <>
@@ -30,11 +46,17 @@ export function ServiceSpotlightShowcase() {
           const num = String(idx + 1).padStart(2, "0");
 
           return (
-            <div key={`mob-${cat.slug}`}>
+            <div
+              key={`mob-${cat.slug}`}
+              ref={(el) => {
+                mobileItemRefs.current[idx] = el;
+              }}
+              className="scroll-mt-24"
+            >
               <button
                 type="button"
                 aria-expanded={isOpen}
-                onClick={() => setMobileOpenIndex(isOpen ? null : idx)}
+                onClick={() => handleMobileToggle(idx, isOpen)}
                 className={`flex w-full cursor-pointer items-center justify-between gap-4 py-5 text-left transition-colors ${
                   isOpen ? "text-white" : "text-white/70 hover:text-white"
                 }`}
@@ -76,6 +98,9 @@ export function ServiceSpotlightShowcase() {
               </button>
 
               <div
+                ref={(el) => {
+                  mobileContentRefs.current[idx] = el;
+                }}
                 className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
                   isOpen
                     ? "grid-rows-[1fr] opacity-100"
