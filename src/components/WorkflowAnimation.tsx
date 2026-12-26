@@ -1,7 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, FileText, Network, CheckCircle2 } from "lucide-react";
+import {
+  Check,
+  ChevronDown,
+  FileText,
+  Network,
+  CheckCircle2,
+} from "lucide-react";
 
 export interface WorkflowStepItem {
   number: string;
@@ -156,111 +162,45 @@ export function WorkflowAnimation({
       onMouseLeave={() => setIsHoverPaused(false)}
       className="border border-ink-900/15 bg-[#E1E7EF]"
     >
-      {/* Top Obsidian Stage Index Strip */}
-      <div className="grid grid-cols-2 border-b border-white/10 bg-[#0D1117] sm:grid-cols-4">
-        {steps.map((step, index) => {
-          const isActive = index === activeIndex;
-          const isCompleted = index < activeIndex;
-          return (
-            <button
-              key={`tab-${step.number}`}
-              type="button"
-              onClick={() => handleSelect(index)}
-              aria-label={`Highlight step ${step.number}: ${step.title}`}
-              aria-pressed={isActive}
-              className={`relative flex cursor-pointer items-center justify-between gap-2 border-b border-r border-white/10 px-4 py-3.5 text-left transition-colors sm:border-b-0 sm:px-5 sm:last:border-r-0 ${
-                isActive
-                  ? "bg-[#151C26] text-white"
-                  : "text-[#D6DDE6]/65 hover:bg-[#151C26]/55 hover:text-white"
-              }`}
-            >
-              <span className="flex min-w-0 items-center gap-2.5">
-                <span
-                  className={`inline-flex h-5 w-5 shrink-0 items-center justify-center text-[10px] font-semibold tabular-nums transition-colors ${
-                    isActive
-                      ? "bg-[#34D399] text-[#0D1117]"
-                      : isCompleted
-                        ? "border border-[#34D399]/45 bg-[#0D9F6E]/15 text-[#34D399]"
-                        : "border border-white/15 text-[#D6DDE6]/65"
-                  }`}
-                >
-                  {isCompleted ? (
-                    <Check className="h-3 w-3" aria-hidden="true" />
-                  ) : (
-                    step.number
-                  )}
-                </span>
-                <span className="truncate text-[11px] font-semibold uppercase tracking-[0.12em]">
-                  {STEP_STAGE_TAGS[index] ?? step.title}
-                </span>
-              </span>
-
-              {isActive && (
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-[2px] overflow-hidden bg-white/10"
-                >
-                  {!isPaused ? (
-                    <span
-                      key={`tab-progress-${activeIndex}`}
-                      className="workflow-step-fill block h-full bg-[#34D399]"
-                    />
-                  ) : (
-                    <span className="block h-full w-full bg-[#34D399]" />
-                  )}
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* 4-Column Hairline Step Grid with Normal Direct Subtitles */}
-      <div className="grid grid-cols-1 divide-y divide-ink-900/12 md:grid-cols-2 lg:grid-cols-4 lg:divide-x lg:divide-y-0">
+      {/* Mobile / Tablet Inline Accordion (< lg): tap a step to expand directly below */}
+      <div className="divide-y divide-ink-900/12 lg:hidden">
         {steps.map((step, index) => {
           const isActive = index === activeIndex;
           const isCompleted = index < activeIndex;
 
           return (
             <div
-              key={step.number}
-              onClick={() => handleSelect(index)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  handleSelect(index);
-                }
-              }}
-              role="button"
-              tabIndex={0}
-              aria-pressed={isActive}
-              className={`group relative flex cursor-pointer flex-col justify-between p-6 text-left transition-colors duration-300 sm:p-7 lg:min-h-[250px] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0D9F6E] ${
-                isActive
-                  ? "bg-[#D6DDE6]/80"
-                  : "bg-[#E1E7EF] hover:bg-[#D6DDE6]/45"
+              key={`mob-acc-${step.number}`}
+              className={`relative transition-colors ${
+                isActive ? "bg-[#D6DDE6]/85" : "bg-[#E1E7EF]"
               }`}
             >
-              {/* Top active accent hairline */}
+              {/* Left emerald active indicator */}
               <span
                 aria-hidden="true"
-                className={`absolute inset-x-0 top-0 h-[2px] transition-colors duration-300 ${
+                className={`absolute inset-y-0 left-0 w-[3px] transition-colors ${
                   isActive
                     ? "bg-[#0D9F6E]"
                     : isCompleted
-                      ? "bg-[#0D1117]/25"
+                      ? "bg-[#0D1117]/30"
                       : "bg-transparent"
                 }`}
               />
 
-              <div>
-                <div className="flex items-center justify-between gap-3">
+              <button
+                type="button"
+                aria-expanded={isActive}
+                onClick={() => handleSelect(index)}
+                className="flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-4 text-left sm:px-5"
+              >
+                <div className="flex min-w-0 items-center gap-3.5">
                   <span
-                    className={`inline-flex h-8 w-8 shrink-0 items-center justify-center text-xs font-semibold tabular-nums transition-colors duration-300 ${
+                    className={`inline-flex h-8 w-8 shrink-0 items-center justify-center text-xs font-semibold tabular-nums transition-colors ${
                       isActive
                         ? "bg-[#0D1117] text-[#34D399]"
                         : isCompleted
                           ? "bg-[#0D9F6E] text-white"
-                          : "border border-ink-900/20 bg-transparent text-ink-900"
+                          : "border border-ink-900/20 text-ink-900"
                     }`}
                   >
                     {isCompleted ? (
@@ -270,53 +210,231 @@ export function WorkflowAnimation({
                     )}
                   </span>
 
-                  <StageIcon index={index} active={isActive} />
+                  <div className="min-w-0">
+                    <p
+                      className={`text-[10px] font-semibold uppercase tracking-[0.14em] ${
+                        isActive ? "text-[#0D9F6E]" : "text-ink-700/70"
+                      }`}
+                    >
+                      {STEP_STAGE_TAGS[index] ?? `Step ${step.number}`}
+                    </p>
+                    <HeadingTag className="mt-0.5 truncate text-base font-semibold tracking-[-0.02em] text-ink-900">
+                      {step.title}
+                    </HeadingTag>
+                  </div>
                 </div>
 
-                <HeadingTag
-                  className={`mt-6 text-lg font-semibold tracking-[-0.02em] transition-colors duration-300 ${
-                    isActive ? "text-[#0D1117]" : "text-ink-900"
+                <ChevronDown
+                  aria-hidden="true"
+                  className={`h-4 w-4 shrink-0 transition-transform duration-300 ${
+                    isActive ? "rotate-180 text-[#0D9F6E]" : "text-ink-700/50"
                   }`}
-                >
-                  {step.title}
-                </HeadingTag>
+                />
+              </button>
 
-                <p className="mt-2.5 text-sm leading-relaxed text-ink-700">
-                  {step.description}
-                </p>
-
-                {step.detail && (
-                  <p className="mt-2.5 text-xs leading-relaxed text-ink-700/85">
-                    {step.detail}
-                  </p>
-                )}
-              </div>
-
-              {/* Subtle bottom progress line */}
               <div
-                aria-hidden="true"
-                className="mt-6 h-[1px] w-full bg-ink-900/10"
+                className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+                  isActive
+                    ? "grid-rows-[1fr] opacity-100"
+                    : "grid-rows-[0fr] opacity-0"
+                }`}
               >
-                {isActive && !isPaused ? (
-                  <div
-                    key={`card-progress-${activeIndex}`}
-                    className="workflow-step-fill h-full bg-[#0D9F6E]"
-                  />
-                ) : (
-                  <div
-                    className={`h-full transition-all duration-300 ${
-                      isActive
-                        ? "w-full bg-[#0D9F6E]"
-                        : isCompleted
-                          ? "w-full bg-[#0D1117]/30"
-                          : "w-0 bg-transparent"
-                    }`}
-                  />
-                )}
+                <div className="overflow-hidden">
+                  <div className="px-4 pb-5 pl-[66px] pt-0 sm:px-5 sm:pl-[70px]">
+                    <p className="text-sm leading-relaxed text-ink-700">
+                      {step.description}
+                    </p>
+                    {step.detail && (
+                      <p className="mt-2 text-xs leading-relaxed text-ink-700/85">
+                        {step.detail}
+                      </p>
+                    )}
+
+                    <div
+                      aria-hidden="true"
+                      className="mt-4 h-[2px] w-full overflow-hidden bg-ink-900/10"
+                    >
+                      {isActive && !isPaused ? (
+                        <div
+                          key={`mob-progress-${activeIndex}`}
+                          className="workflow-step-fill h-full bg-[#0D9F6E]"
+                        />
+                      ) : (
+                        <div className="h-full w-full bg-[#0D9F6E]" />
+                      )}
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           );
         })}
+      </div>
+
+      {/* Desktop View (lg+): Obsidian Stage Index Strip + 4-Column Hairline Grid */}
+      <div className="hidden lg:block">
+        {/* Top Obsidian Stage Index Strip */}
+        <div className="grid grid-cols-4 border-b border-white/10 bg-[#0D1117]">
+          {steps.map((step, index) => {
+            const isActive = index === activeIndex;
+            const isCompleted = index < activeIndex;
+            return (
+              <button
+                key={`tab-${step.number}`}
+                type="button"
+                onClick={() => handleSelect(index)}
+                aria-label={`Highlight step ${step.number}: ${step.title}`}
+                aria-pressed={isActive}
+                className={`relative flex cursor-pointer items-center justify-between gap-2 border-r border-white/10 px-5 py-3.5 text-left transition-colors last:border-r-0 ${
+                  isActive
+                    ? "bg-[#151C26] text-white"
+                    : "text-[#D6DDE6]/65 hover:bg-[#151C26]/55 hover:text-white"
+                }`}
+              >
+                <span className="flex min-w-0 items-center gap-2.5">
+                  <span
+                    className={`inline-flex h-5 w-5 shrink-0 items-center justify-center text-[10px] font-semibold tabular-nums transition-colors ${
+                      isActive
+                        ? "bg-[#34D399] text-[#0D1117]"
+                        : isCompleted
+                          ? "border border-[#34D399]/45 bg-[#0D9F6E]/15 text-[#34D399]"
+                          : "border border-white/15 text-[#D6DDE6]/65"
+                    }`}
+                  >
+                    {isCompleted ? (
+                      <Check className="h-3 w-3" aria-hidden="true" />
+                    ) : (
+                      step.number
+                    )}
+                  </span>
+                  <span className="truncate text-[11px] font-semibold uppercase tracking-[0.12em]">
+                    {STEP_STAGE_TAGS[index] ?? step.title}
+                  </span>
+                </span>
+
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-[2px] overflow-hidden bg-white/10"
+                  >
+                    {!isPaused ? (
+                      <span
+                        key={`tab-progress-${activeIndex}`}
+                        className="workflow-step-fill block h-full bg-[#34D399]"
+                      />
+                    ) : (
+                      <span className="block h-full w-full bg-[#34D399]" />
+                    )}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* 4-Column Hairline Step Grid with Normal Direct Subtitles */}
+        <div className="grid grid-cols-4 divide-x divide-ink-900/12">
+          {steps.map((step, index) => {
+            const isActive = index === activeIndex;
+            const isCompleted = index < activeIndex;
+
+            return (
+              <div
+                key={step.number}
+                onClick={() => handleSelect(index)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    handleSelect(index);
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+                aria-pressed={isActive}
+                className={`group relative flex min-h-[250px] cursor-pointer flex-col justify-between p-7 text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#0D9F6E] ${
+                  isActive
+                    ? "bg-[#D6DDE6]/80"
+                    : "bg-[#E1E7EF] hover:bg-[#D6DDE6]/45"
+                }`}
+              >
+                {/* Top active accent hairline */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 top-0 h-[2px] transition-colors duration-300 ${
+                    isActive
+                      ? "bg-[#0D9F6E]"
+                      : isCompleted
+                        ? "bg-[#0D1117]/25"
+                        : "bg-transparent"
+                  }`}
+                />
+
+                <div>
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      className={`inline-flex h-8 w-8 shrink-0 items-center justify-center text-xs font-semibold tabular-nums transition-colors duration-300 ${
+                        isActive
+                          ? "bg-[#0D1117] text-[#34D399]"
+                          : isCompleted
+                            ? "bg-[#0D9F6E] text-white"
+                            : "border border-ink-900/20 bg-transparent text-ink-900"
+                      }`}
+                    >
+                      {isCompleted ? (
+                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                      ) : (
+                        step.number
+                      )}
+                    </span>
+
+                    <StageIcon index={index} active={isActive} />
+                  </div>
+
+                  <HeadingTag
+                    className={`mt-6 text-lg font-semibold tracking-[-0.02em] transition-colors duration-300 ${
+                      isActive ? "text-[#0D1117]" : "text-ink-900"
+                    }`}
+                  >
+                    {step.title}
+                  </HeadingTag>
+
+                  <p className="mt-2.5 text-sm leading-relaxed text-ink-700">
+                    {step.description}
+                  </p>
+
+                  {step.detail && (
+                    <p className="mt-2.5 text-xs leading-relaxed text-ink-700/85">
+                      {step.detail}
+                    </p>
+                  )}
+                </div>
+
+                {/* Subtle bottom progress line */}
+                <div
+                  aria-hidden="true"
+                  className="mt-6 h-[1px] w-full bg-ink-900/10"
+                >
+                  {isActive && !isPaused ? (
+                    <div
+                      key={`card-progress-${activeIndex}`}
+                      className="workflow-step-fill h-full bg-[#0D9F6E]"
+                    />
+                  ) : (
+                    <div
+                      className={`h-full transition-all duration-300 ${
+                        isActive
+                          ? "w-full bg-[#0D9F6E]"
+                          : isCompleted
+                            ? "w-full bg-[#0D1117]/30"
+                            : "w-0 bg-transparent"
+                      }`}
+                    />
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
