@@ -2,13 +2,12 @@
 
 import { useEffect, useState } from "react";
 
-const EXIT_START_MS = 1150;
-const UNMOUNT_MS = 1520;
+const EXIT_START_MS = 780;
+const UNMOUNT_MS = 1220;
 
 /**
- * Compact, text-free brand opening loader using the exact 6 rectangular bars
- * from Between You's icon mark (header-icon proportions: 5 #0033FC bars +
- * central #15A82B green bar), animated smoothly before revealing the page.
+ * Minimal Obsidian opening loader using the new custom 6-bar alignment mark
+ * (#DCE4EE bars + #34D399 Signal Emerald bridge bar) — zero white flash.
  */
 export function BrandIntroLoader() {
   const [phase, setPhase] = useState<"active" | "exiting" | "done">("active");
@@ -19,7 +18,7 @@ export function BrandIntroLoader() {
     ).matches;
 
     if (reducedMotion) {
-      const doneTimer = window.setTimeout(() => setPhase("done"), 180);
+      const doneTimer = window.setTimeout(() => setPhase("done"), 150);
       return () => window.clearTimeout(doneTimer);
     }
 
@@ -41,69 +40,73 @@ export function BrandIntroLoader() {
       role="status"
       aria-label="Loading Between You"
       onClick={() => setPhase("exiting")}
-      className={`fixed inset-0 z-50 flex cursor-pointer items-center justify-center bg-white transition-all duration-350 ease-out ${
+      className={`fixed inset-0 z-50 flex cursor-pointer items-center justify-center border-b border-white/10 bg-[#0D1117] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isExiting
-          ? "pointer-events-none scale-[1.01] opacity-0"
-          : "opacity-100"
+          ? "pointer-events-none -translate-y-full"
+          : "translate-y-0"
       }`}
     >
-      {/* Exact 6-Bar Between You Icon Mark (no text, compact & sharp rectangular bars) */}
+      {/* New Custom 6-Bar Minimal Mark (matches BrandLogo.tsx) */}
       <svg
-        viewBox="0 0 488 376"
+        viewBox="0 0 40 30"
         aria-hidden="true"
         className="h-auto w-14 overflow-visible sm:w-16"
       >
         <rect
-          x="4"
-          y="4"
-          width="322"
-          height="43"
-          fill="#0033FC"
+          x="0"
+          y="0"
+          width="24"
+          height="3"
+          fill="#DCE4EE"
           className="intro-bar-left"
           style={{ animationDelay: "0ms" }}
         />
         <rect
-          x="143"
-          y="69"
-          width="342"
-          height="43"
-          fill="#0033FC"
+          x="12"
+          y="5.4"
+          width="28"
+          height="3"
+          fill="#DCE4EE"
+          fillOpacity="0.82"
           className="intro-bar-right"
           style={{ animationDelay: "70ms" }}
         />
         <rect
-          x="4"
-          y="134"
-          width="322"
-          height="43"
-          fill="#0033FC"
+          x="0"
+          y="10.8"
+          width="24"
+          height="3"
+          fill="#DCE4EE"
+          fillOpacity="0.65"
           className="intro-bar-left"
           style={{ animationDelay: "140ms" }}
         />
         <rect
-          x="104"
-          y="199"
-          width="381"
-          height="43"
-          fill="#15A82B"
+          x="8"
+          y="16.2"
+          width="32"
+          height="3"
+          fill="#34D399"
           className="intro-green-bridge"
           style={{ animationDelay: "190ms" }}
         />
         <rect
-          x="104"
-          y="264"
-          width="381"
-          height="43"
-          fill="#0033FC"
+          x="8"
+          y="21.6"
+          width="32"
+          height="3"
+          fill="#DCE4EE"
+          fillOpacity="0.72"
           className="intro-bar-right"
           style={{ animationDelay: "240ms" }}
         />
         <rect
-          x="104"
-          y="329"
-          width="381"
-          height="44"
-          fill="#0033FC"
+          x="8"
+          y="27"
+          width="32"
+          height="3"
+          fill="#DCE4EE"
+          fillOpacity="0.45"
           className="intro-bar-left"
           style={{ animationDelay: "300ms" }}
         />

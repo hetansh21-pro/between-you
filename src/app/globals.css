@@ -6,40 +6,40 @@
  */
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Helvetica Neue", Helvetica, "Inter", Arial, ui-sans-serif, system-ui, -apple-system, sans-serif;
 
-  /* Crisp, Comfortable Ink on White */
+  /* Crisp Obsidian Ink & Soft Eye-Comfort Slate Mist */
   --color-ink-900: #111827;
-  --color-ink-700: #475569;
+  --color-ink-700: #3F4A59;
 
-  /* Soft Royal Blue Palette (Gentle, Low-Glare Match to Logo Blue) */
-  --color-navy-950: #13245E;
-  --color-navy-900: #2548B8;
-  --color-navy-800: #1D3B9C;
-  --color-navy-deep: #0F1D4C;
+  /* Calm Graphite-Slate + Signal Emerald (Zero harsh blue) */
+  --color-navy-950: #0D1117;
+  --color-navy-900: #1E293B;
+  --color-navy-800: #293548;
+  --color-navy-deep: #090C11;
 
-  --color-warm-white: #FFFFFF;
-  --color-stone-50: #FFFFFF;
+  --color-warm-white: #D8DFE8;
+  --color-stone-50: #D8DFE8;
 
-  --color-muted-blue-50: #F5F7FC;
-  --color-muted-blue-100: #E6ECFA;
-  --color-muted-blue-200: #CED8F5;
-  --color-muted-blue-300: #A6B9EB;
-  --color-muted-blue-400: #7892DB;
-  --color-muted-blue-500: #4F6CC7;
-  --color-muted-blue-600: #1D3B9C;
-  --color-muted-blue-700: #2548B8;
-  --color-muted-blue-800: #1A3387;
+  --color-muted-blue-50: #CFD7E2;
+  --color-muted-blue-100: #BEC8D6;
+  --color-muted-blue-200: #A9B5C6;
+  --color-muted-blue-300: #8796AA;
+  --color-muted-blue-400: #64748B;
+  --color-muted-blue-500: #475569;
+  --color-muted-blue-600: #334155;
+  --color-muted-blue-700: #1E293B;
+  --color-muted-blue-800: #0F172A;
 
-  /* Calm Logo Connection Green + WhatsApp Green */
-  --color-whatsapp-50: #F0FAF2;
-  --color-whatsapp-100: #DCF2E0;
-  --color-whatsapp-200: #B6E2BF;
-  --color-whatsapp-400: #39B54E;
-  --color-whatsapp-500: #26993A;
-  --color-whatsapp-600: #1E8E33;
-  --color-whatsapp-700: #177529;
-  --color-whatsapp-800: #12591F;
+  /* Signal Emerald Bridge Accent */
+  --color-whatsapp-50: #E2F1EC;
+  --color-whatsapp-100: #C8E6DB;
+  --color-whatsapp-200: #9CD4C0;
+  --color-whatsapp-400: #34D399;
+  --color-whatsapp-500: #10B981;
+  --color-whatsapp-600: #0D9F6E;
+  --color-whatsapp-700: #097A54;
+  --color-whatsapp-800: #065F46;
 }
 
 html {
@@ -47,7 +47,7 @@ html {
 }
 
 body {
-  background-color: #ffffff;
+  background-color: #d6dde6;
   color: #111827;
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -56,7 +56,7 @@ body {
 
 /* Clean focus rings for accessibility */
 :focus-visible {
-  outline: 2px solid #2548B8;
+  outline: 2px solid #0D9F6E;
   outline-offset: 2px;
 }
 
@@ -168,12 +168,74 @@ a[class*="px-"]:active {
 @keyframes routeContentAlign {
   0% {
     opacity: 0;
-    transform: translateY(12px) scale(0.994);
+    transform: translateY(10px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
+}
+
+/* Soft daylight dot canvas + editorial hover underline & cinematic reveal */
+.daylight-dot-canvas {
+  background-image: radial-gradient(rgba(37, 72, 184, 0.085) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.editorial-line-link {
+  position: relative;
+}
+
+.editorial-line-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-line-link:hover::after,
+.editorial-line-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@keyframes editorialRise {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.editorial-rise {
+  animation: editorialRise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes gentleFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.gentle-float {
+  animation: gentleFloat 4.5s ease-in-out infinite;
+}
+
+.gentle-float-delayed {
+  animation: gentleFloat 5.2s ease-in-out 1.2s infinite;
 }
 
 .intro-bar-left {
@@ -303,7 +365,10 @@ a[class*="px-"]:active {
   .workflow-step-fill,
   .workflow-step-fill-slow,
   .workflow-signal-glide,
-  .workflow-float-pulse {
+  .workflow-float-pulse,
+  .gentle-float,
+  .gentle-float-delayed,
+  .editorial-rise {
     animation: none !important;
   }
 }

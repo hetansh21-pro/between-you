@@ -52,16 +52,25 @@ const workflowSteps = [
 export default function HowItWorksPage() {
   return (
     <>
-      <section className="border-b border-slate-200/70 bg-transparent py-14 sm:py-18">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-blue-700">
+      <section className="relative overflow-hidden bg-[#0D1117] py-20 text-white sm:py-24 lg:py-28">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)",
+            backgroundSize: "96px 96px",
+          }}
+        />
+        <div className="relative mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-12">
+          <div className="max-w-4xl space-y-5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-whatsapp-400">
               Process &amp; Models
             </p>
-            <h1 className="text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl lg:text-5xl">
+            <h1 className="text-4xl font-semibold leading-[1.03] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">
               From Requirement to Result. Made Simple.
             </h1>
-            <p className="text-base leading-relaxed text-ink-700 sm:text-lg">
+            <p className="max-w-3xl text-base leading-relaxed text-[#E5E7EB]/85 sm:text-lg">
               Your Requirements. Our Connections. Better Solutions. Online
               services available across India. Location-based services subject
               to partner availability. We serve as your single point of
@@ -73,29 +82,25 @@ export default function HowItWorksPage() {
       </section>
 
       {/* 4-Step Process */}
-      <section className="border-b border-slate-200/70 bg-transparent py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-ink-900/10 bg-[#D6DDE6] py-20 sm:py-24">
+        <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-12">
           <DetailedWorkflowTimeline steps={workflowSteps} />
         </div>
       </section>
 
       {/* Engagement Models */}
-      <section
-        id="models"
-        className="border-b border-slate-200/70 bg-transparent py-16 sm:py-20"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl space-y-3">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-blue-700">
+      <section id="models" className="bg-[#E1E7EF]">
+        <div className="mx-auto w-full max-w-[1280px] px-6 pb-8 pt-16 sm:px-10 lg:px-12 lg:pt-20">
+          <div className="max-w-none space-y-3">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-900">
               Flexible Engagement
             </p>
-            <h2 className="text-3xl font-bold tracking-tight text-ink-900">
+            <h2 className="text-3xl font-semibold tracking-[-0.03em] text-ink-900 sm:text-4xl lg:text-5xl">
               Choose How You Work With Us
             </h2>
           </div>
-
-          <EngagementModelsGrid />
         </div>
+        <EngagementModelsGrid />
       </section>
 
       <CTASection />

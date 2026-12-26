@@ -22,11 +22,11 @@ function CardActions({ category }: { category: ServiceCategory }) {
   const isComingSoon = Boolean(category.comingSoon);
 
   return (
-    <div className="flex flex-col gap-2 border-t border-muted-blue-100 bg-white p-4 sm:p-5">
+    <div className="flex flex-col gap-2 border-t border-ink-900/10 bg-[#E1E7EF] p-4 sm:p-5">
       <div className="grid grid-cols-2 gap-2">
         <Link
           href={`/services/${category.slug}`}
-          className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-muted-blue-200 bg-white px-3 py-2.5 text-xs font-semibold text-navy-950 transition-colors hover:bg-muted-blue-50"
+          className="inline-flex items-center justify-center gap-1.5 border border-ink-900/20 bg-[#E1E7EF] px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-navy-950 transition-colors hover:border-navy-950 hover:bg-[#CBD3DF]"
         >
           View Details
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -37,15 +37,15 @@ function CardActions({ category }: { category: ServiceCategory }) {
             type="button"
             disabled
             aria-disabled="true"
-            className="inline-flex cursor-not-allowed items-center justify-center gap-1.5 rounded-xl border border-muted-blue-100 bg-slate-100 px-3 py-2.5 text-xs font-semibold text-slate-400"
+            className="inline-flex cursor-not-allowed items-center justify-center gap-1.5 border border-ink-900/10 bg-slate-100 px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-400"
           >
             <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            Request Locked
+            Locked
           </button>
         ) : (
           <Link
             href={`/contact?category=${encodeURIComponent(category.title)}#enquiry-form`}
-            className="inline-flex items-center justify-center rounded-xl bg-navy-900 px-3 py-2.5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-navy-800"
+            className="inline-flex items-center justify-center bg-navy-950 px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-navy-900"
           >
             Request Service
           </Link>
@@ -57,7 +57,7 @@ function CardActions({ category }: { category: ServiceCategory }) {
           type="button"
           disabled
           aria-disabled="true"
-          className="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl border border-muted-blue-100 bg-slate-100 px-3 py-2.5 text-xs font-semibold text-slate-500"
+          className="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 border border-ink-900/10 bg-slate-100 px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-slate-500"
         >
           <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           Opening in Future Soon
@@ -67,10 +67,10 @@ function CardActions({ category }: { category: ServiceCategory }) {
           href={buildServiceWhatsAppUrl(category.title)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-whatsapp-600 px-3 py-2.5 text-xs font-semibold text-white ring-1 ring-whatsapp-500/40 transition-colors hover:bg-whatsapp-700"
+          className="inline-flex w-full items-center justify-center gap-2 bg-whatsapp-600 px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-white transition-colors hover:bg-whatsapp-700"
         >
           <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-          WhatsApp Enquiry — {category.shortTitle}
+          WhatsApp — {category.shortTitle}
         </a>
       )}
     </div>
@@ -80,7 +80,7 @@ function CardActions({ category }: { category: ServiceCategory }) {
 function ComingSoonOverlayPill() {
   return (
     <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center p-3">
-      <div className="inline-flex items-center gap-2 rounded-full border border-muted-blue-200 bg-white/95 px-4 py-2 text-xs font-bold text-ink-900 shadow-[0_10px_28px_-8px_rgba(19,36,94,0.22)] backdrop-blur-xs">
+      <div className="inline-flex items-center gap-2 border border-ink-900/20 bg-[#E1E7EF]/95 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-900 backdrop-blur-xs">
         <Lock className="h-3.5 w-3.5 shrink-0 text-navy-900" aria-hidden="true" />
         <span>We Will Open in Future Soon</span>
       </div>
@@ -94,9 +94,7 @@ export function ServiceCard({ category }: ServiceCardProps) {
 
   return (
     <article
-      className={`group flex flex-col overflow-hidden rounded-2xl border border-muted-blue-100 bg-white shadow-[0_10px_28px_-14px_rgba(0,35,165,0.09)] transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-muted-blue-200 hover:shadow-[0_14px_34px_-14px_rgba(0,35,165,0.13)] ${
-        isComingSoon ? "" : "hover:-translate-y-1"
-      }`}
+      className="group flex flex-col overflow-hidden border border-ink-900/12 bg-[#E1E7EF] transition-colors duration-300 hover:border-navy-950"
     >
       {/* Upper Visual Stage: Image + Title + Subtitle (with Slide-Up Quick Services Overlay) */}
       <div className="relative flex flex-1 flex-col overflow-hidden">
@@ -109,11 +107,11 @@ export function ServiceCard({ category }: ServiceCardProps) {
             sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
             className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
           />
-          <div className="absolute left-3.5 top-3.5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-muted-blue-100 bg-white text-navy-900 shadow-sm sm:left-4 sm:top-4 sm:h-10 sm:w-10">
+          <div className="absolute left-3.5 top-3.5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-muted-blue-100 bg-[#E1E7EF] text-navy-900 shadow-sm sm:left-4 sm:top-4 sm:h-10 sm:w-10">
             <ServiceIcon iconKey={category.icon} className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
           </div>
           {isComingSoon && (
-            <span className="absolute right-3.5 top-3.5 z-10 inline-flex items-center gap-1.5 rounded-full border border-muted-blue-200 bg-white/95 px-3 py-1 text-[11px] font-bold text-navy-900 shadow-xs sm:right-4 sm:top-4">
+            <span className="absolute right-3.5 top-3.5 z-10 inline-flex items-center gap-1.5 rounded-full border border-muted-blue-200 bg-[#E1E7EF]/95 px-3 py-1 text-[11px] font-bold text-navy-900 shadow-xs sm:right-4 sm:top-4">
               <Lock className="h-3 w-3" aria-hidden="true" />
               Opening Soon
             </span>
@@ -159,16 +157,16 @@ export function ServiceCard({ category }: ServiceCardProps) {
             </button>
 
             {!isComingSoon && (
-              <span className="rounded-full bg-[#15A82B]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#15A82B]">
+              <span className="rounded-full bg-[#0D9F6E]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#0D9F6E]">
                 {category.services.length} Services
               </span>
             )}
           </div>
         </div>
 
-        {/* Pure Bottom-to-Top / Top-to-Bottom Slide Quick Services Curtain (Desktop Hover / Focus + Mobile Tap) */}
+        {/* Pure Bottom-to-Top / Top-to-Bottom Slide Quick Services Curtain */}
         <div
-          className={`absolute inset-0 z-20 flex flex-col justify-between border-t border-muted-blue-100 bg-white p-4 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform motion-reduce:transition-none sm:p-5 md:group-hover:translate-y-0 md:group-focus-within:translate-y-0 ${
+          className={`absolute inset-0 z-20 flex flex-col justify-between border-t border-muted-blue-100 bg-[#E1E7EF] p-4 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform motion-reduce:transition-none sm:p-5 md:group-hover:translate-y-0 md:group-focus-within:translate-y-0 ${
             drawerOpen ? "translate-y-0" : "translate-y-full"
           }`}
         >
@@ -193,7 +191,7 @@ export function ServiceCard({ category }: ServiceCardProps) {
               type="button"
               onClick={() => setDrawerOpen(false)}
               aria-label={`Close ${category.shortTitle} quick services`}
-              className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-muted-blue-100 bg-white text-ink-700 hover:bg-muted-blue-50 md:hidden"
+              className="inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-muted-blue-100 bg-[#E1E7EF] text-ink-700 hover:bg-muted-blue-50 md:hidden"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>

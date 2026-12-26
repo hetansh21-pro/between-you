@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import "@fontsource/plus-jakarta-sans/400.css";
-import "@fontsource/plus-jakarta-sans/500.css";
-import "@fontsource/plus-jakarta-sans/600.css";
-import "@fontsource/plus-jakarta-sans/700.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/500.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
 import "./globals.css";
 import { BrandIntroLoader } from "@/components/BrandIntroLoader";
 import { ButtonClickFeedback } from "@/components/ButtonClickFeedback";
@@ -67,7 +67,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="relative min-h-screen flex flex-col bg-white text-ink-900">
+      <body className="relative min-h-screen flex flex-col bg-[#D6DDE6] text-ink-900">
         <BrandIntroLoader />
         <ButtonClickFeedback />
         <Scroll3DBackground />

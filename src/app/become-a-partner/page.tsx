@@ -23,17 +23,26 @@ export default function BecomeAPartnerPage() {
 
   return (
     <>
-      <section className="border-b border-slate-200/70 bg-transparent py-14 sm:py-18">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-blue-700">
+      <section className="relative overflow-hidden bg-[#0D1117] py-20 text-white sm:py-24 lg:py-28">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)",
+            backgroundSize: "96px 96px",
+          }}
+        />
+        <div className="relative mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-12">
+          <div className="max-w-3xl space-y-5">
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-whatsapp-400">
               <Handshake className="h-4 w-4" aria-hidden="true" />
-              Partner Network
+              <span>Partner Network</span>
             </div>
-            <h1 className="text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl lg:text-5xl">
+            <h1 className="text-4xl font-semibold leading-[1.03] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">
               Let&apos;s Grow Together.
             </h1>
-            <p className="text-base leading-relaxed text-ink-700 sm:text-lg">
+            <p className="text-base leading-relaxed text-[#E5E7EB]/85 sm:text-lg">
               We collaborate with agencies, freelancers, manufacturers,
               suppliers, contractors and professionals who want to work with new
               clients and businesses.
@@ -42,16 +51,16 @@ export default function BecomeAPartnerPage() {
         </div>
       </section>
 
-      <section className="bg-transparent py-14 sm:py-18">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#D6DDE6] py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-12">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             {/* Left Side Information */}
             <Scroll3DReveal className="lg:col-span-5 space-y-6">
-              <div className="rounded-2xl border border-navy-950 bg-navy-950 p-7 text-white shadow-[0_18px_44px_-14px_rgba(19,36,94,0.36)]">
-                <h2 className="text-xl font-bold">
+              <div className="border border-navy-950 bg-[#10151D] p-8 text-white">
+                <h2 className="text-xl font-semibold tracking-[-0.02em]">
                   Quick Partner Desk on WhatsApp
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#E6ECFA]">
+                <p className="mt-2 text-sm leading-relaxed text-[#E5E7EB]/90">
                   Prefer a direct introduction? Message our partner coordination
                   team on WhatsApp along with your company profile.
                 </p>
@@ -59,15 +68,15 @@ export default function BecomeAPartnerPage() {
                   href={partnerWhatsAppHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-whatsapp-600 px-5 py-3 text-sm font-semibold text-white ring-1 ring-whatsapp-500/50 transition-colors hover:bg-whatsapp-700"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 border border-whatsapp-500 bg-whatsapp-600 px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-whatsapp-700"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   Discuss Partnership on WhatsApp
                 </a>
               </div>
 
-              <div className="rounded-2xl border border-muted-blue-100 bg-white p-7 shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)]">
-                <h2 className="text-lg font-bold text-ink-900">
+              <div className="border border-ink-900/12 bg-[#CBD3DF] p-8">
+                <h2 className="text-lg font-semibold tracking-[-0.02em] text-ink-900">
                   Who Can Apply
                 </h2>
                 <p className="mt-2 text-sm text-ink-700">
@@ -79,7 +88,7 @@ export default function BecomeAPartnerPage() {
                   {partnerCategories.map((category) => (
                     <span
                       key={category}
-                      className="rounded-lg border border-muted-blue-100 bg-muted-blue-50/70 px-3 py-1.5 text-xs font-medium text-ink-900"
+                      className="border border-ink-900/15 bg-[#E1E7EF] px-3 py-1.5 text-xs font-medium text-ink-900"
                     >
                       {category}
                     </span>
@@ -87,14 +96,14 @@ export default function BecomeAPartnerPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-muted-blue-100 bg-white p-7 shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] space-y-4">
-                <h2 className="text-lg font-bold text-ink-900">
+              <div className="border border-ink-900/12 bg-[#E1E7EF] p-8 space-y-4">
+                <h2 className="text-lg font-semibold tracking-[-0.02em] text-ink-900">
                   How Partnership Works
                 </h2>
                 <ul className="space-y-3 text-sm text-ink-700">
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-navy-900"
                       aria-hidden="true"
                     />
                     <span>
@@ -104,7 +113,7 @@ export default function BecomeAPartnerPage() {
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-navy-900"
                       aria-hidden="true"
                     />
                     <span>
@@ -115,7 +124,7 @@ export default function BecomeAPartnerPage() {
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2
-                      className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700"
+                      className="mt-0.5 h-4 w-4 shrink-0 text-navy-900"
                       aria-hidden="true"
                     />
                     <span>

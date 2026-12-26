@@ -31,16 +31,25 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
   return (
     <>
-      <section className="border-b border-slate-200/70 bg-transparent py-14 sm:py-18">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-blue-700">
+      <section className="relative overflow-hidden bg-[#0D1117] py-20 text-white sm:py-24 lg:py-28">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)",
+            backgroundSize: "96px 96px",
+          }}
+        />
+        <div className="relative mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-12">
+          <div className="max-w-3xl space-y-5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-whatsapp-400">
               Get in Touch
             </p>
-            <h1 className="text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl lg:text-5xl">
+            <h1 className="text-4xl font-semibold leading-[1.03] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">
               Have a Requirement? Let&apos;s Get It Done.
             </h1>
-            <p className="text-base leading-relaxed text-ink-700 sm:text-lg">
+            <p className="text-base leading-relaxed text-[#E5E7EB]/85 sm:text-lg">
               Whether you need a single service provider or full project
               management, share your details below or message us directly on
               WhatsApp.
@@ -49,16 +58,16 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
         </div>
       </section>
 
-      <section className="bg-transparent py-14 sm:py-18">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#D6DDE6] py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-12">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             {/* Left Column — Direct Channels */}
             <Scroll3DReveal className="lg:col-span-5 space-y-6">
-              <div className="rounded-2xl border border-navy-950 bg-navy-950 p-7 text-white shadow-[0_18px_44px_-14px_rgba(19,36,94,0.36)]">
-                <h2 className="text-xl font-bold">
+              <div className="border border-navy-950 bg-[#10151D] p-8 text-white">
+                <h2 className="text-xl font-semibold tracking-[-0.02em]">
                   Fastest Response via WhatsApp
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#E6ECFA]">
+                <p className="mt-2 text-sm leading-relaxed text-[#E5E7EB]/90">
                   Prefer a quick conversation? Start a WhatsApp chat directly
                   with our team to discuss your scope and budget.
                 </p>
@@ -66,16 +75,16 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-whatsapp-600 px-5 py-3 text-sm font-semibold text-white ring-1 ring-whatsapp-500/50 transition-colors hover:bg-whatsapp-700"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 border border-whatsapp-500 bg-whatsapp-600 px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-whatsapp-700"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   Chat on WhatsApp
                 </a>
               </div>
 
-              <div className="rounded-2xl border border-muted-blue-100 bg-white shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] p-7 space-y-5">
+              <div className="border border-ink-900/12 bg-[#CBD3DF] p-8 space-y-5">
                 <div>
-                  <h2 className="text-lg font-bold text-ink-900">
+                  <h2 className="text-lg font-semibold tracking-[-0.02em] text-ink-900">
                     Direct Contact Details
                   </h2>
                   <p className="mt-1 text-sm text-ink-700">

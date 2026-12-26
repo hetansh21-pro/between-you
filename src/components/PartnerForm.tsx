@@ -28,7 +28,7 @@ const experienceOptions = [
 ] as const;
 
 const inputBaseClass =
-  "mt-1.5 w-full rounded-xl border border-muted-blue-200/90 bg-white px-4 py-3 text-sm text-ink-900 placeholder:text-slate-400 shadow-[0_2px_10px_-3px_rgba(0,35,165,0.06)] transition-all focus:border-muted-blue-600 focus:ring-4 focus:ring-muted-blue-100/70 focus:outline-none";
+  "mt-1.5 w-full border border-ink-900/15 bg-[#E1E7EF] px-4 py-3 text-sm text-ink-900 placeholder:text-slate-400 transition-colors focus:border-navy-950 focus:outline-none";
 
 export function PartnerForm() {
   const [form, setForm] = useState<PartnerPayload>({
@@ -172,13 +172,13 @@ export function PartnerForm() {
   return (
     <div
       ref={formCardRef}
-      className="scroll-mt-24 rounded-2xl border border-muted-blue-100 bg-white p-6 shadow-[0_20px_50px_-16px_rgba(0,35,165,0.12)] sm:p-9"
+      className="scroll-mt-24 border border-ink-900/12 bg-[#E1E7EF] p-6 sm:p-10"
     >
-      <div className="mb-7 border-b border-muted-blue-100/80 pb-5">
-        <span className="inline-flex rounded-full bg-muted-blue-50 px-3 py-1 text-xs font-semibold text-muted-blue-700">
+      <div className="mb-7 border-b border-ink-900/10 pb-5">
+        <span className="inline-flex text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-900">
           Partner Network Application
         </span>
-        <h2 className="mt-3 text-xl font-bold tracking-tight text-ink-900 sm:text-2xl">
+        <h2 className="mt-2 text-2xl font-semibold tracking-[-0.025em] text-ink-900">
           Share Your Partner Profile
         </h2>
         <p className="mt-1.5 text-sm text-ink-700">
@@ -192,7 +192,7 @@ export function PartnerForm() {
           ref={statusBannerRef}
           role="status"
           aria-live="polite"
-          className={`scroll-mt-24 mb-7 rounded-2xl border p-5 shadow-sm ${
+          className={`scroll-mt-24 mb-7 border p-5 ${
             result.transmitted
               ? "border-whatsapp-200 bg-whatsapp-50 text-ink-900"
               : "border-amber-200 bg-amber-50/80 text-ink-900"
@@ -233,7 +233,7 @@ export function PartnerForm() {
                 </a>
                 <a
                   href={mailtoHref}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-muted-blue-200 bg-white px-4 py-2.5 text-xs font-semibold text-ink-900 shadow-xs transition-colors hover:bg-muted-blue-50"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-muted-blue-200 bg-[#E1E7EF] px-4 py-2.5 text-xs font-semibold text-ink-900 shadow-xs transition-colors hover:bg-muted-blue-50"
                 >
                   <Mail className="h-4 w-4 text-muted-blue-700" aria-hidden="true" />
                   Send via Email
@@ -381,7 +381,7 @@ export function PartnerForm() {
                   className={`rounded-xl border px-3.5 py-2 text-xs font-medium shadow-[0_2px_8px_-3px_rgba(0,35,165,0.06)] transition-all ${
                     form.partnerCategory === cat
                       ? "border-muted-blue-700 bg-muted-blue-700 text-white"
-                      : "border-muted-blue-200/90 bg-white text-ink-900 hover:bg-muted-blue-50"
+                      : "border-muted-blue-200/90 bg-[#E1E7EF] text-ink-900 hover:bg-muted-blue-50"
                   }`}
                 >
                   {cat}
@@ -409,7 +409,7 @@ export function PartnerForm() {
                   className={`rounded-xl border px-3 py-2.5 text-xs sm:text-sm font-medium shadow-[0_2px_8px_-3px_rgba(0,35,165,0.06)] transition-all ${
                     form.experience === exp
                       ? "border-muted-blue-700 bg-muted-blue-700 text-white"
-                      : "border-muted-blue-200/90 bg-white text-ink-900 hover:bg-muted-blue-50"
+                      : "border-muted-blue-200/90 bg-[#E1E7EF] text-ink-900 hover:bg-muted-blue-50"
                   }`}
                 >
                   {exp}
@@ -512,7 +512,7 @@ export function PartnerForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-muted-blue-700 px-6 py-4 text-sm font-semibold text-white shadow-[0_10px_24px_-6px_rgba(0,35,165,0.35)] transition-all hover:bg-muted-blue-600 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 border border-navy-950 bg-navy-950 px-6 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-navy-900 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? (
             <>

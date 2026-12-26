@@ -34,8 +34,8 @@ export function ServicesExplorer({ categories }: ServicesExplorerProps) {
 
   return (
     <div className="space-y-8">
-      {/* Filter & Search Bar */}
-      <div className="flex flex-col gap-4 rounded-2xl border border-muted-blue-100 bg-white p-4 shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)] sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+      {/* Sharp Full-Width Filter & Search Bar */}
+      <div className="flex flex-col gap-4 border border-ink-900/12 bg-[#CBD3DF] p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
         <div
           className="flex flex-wrap gap-2"
           role="tablist"
@@ -46,10 +46,10 @@ export function ServicesExplorer({ categories }: ServicesExplorerProps) {
             role="tab"
             aria-selected={selectedSlug === "all"}
             onClick={() => setSelectedSlug("all")}
-            className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
+            className={`px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors ${
               selectedSlug === "all"
-                ? "bg-navy-900 text-white shadow-xs"
-                : "border border-muted-blue-100 bg-white text-ink-700 hover:bg-muted-blue-50 hover:text-navy-900"
+                ? "bg-navy-950 text-white"
+                : "border border-ink-900/15 bg-[#E1E7EF] text-ink-700 hover:border-navy-950 hover:text-navy-950"
             }`}
           >
             All Categories
@@ -61,18 +61,18 @@ export function ServicesExplorer({ categories }: ServicesExplorerProps) {
               role="tab"
               aria-selected={selectedSlug === cat.slug}
               onClick={() => setSelectedSlug(cat.slug)}
-              className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition-colors ${
+              className={`px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors ${
                 selectedSlug === cat.slug
-                  ? "bg-navy-900 text-white shadow-xs"
-                  : "border border-muted-blue-100 bg-white text-ink-700 hover:bg-muted-blue-50 hover:text-navy-900"
+                  ? "bg-navy-950 text-white"
+                  : "border border-ink-900/15 bg-[#E1E7EF] text-ink-700 hover:border-navy-950 hover:text-navy-950"
               }`}
             >
               {cat.shortTitle}
               {cat.comingSoon && (
                 <span
-                  className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] font-bold ${
+                  className={`ml-1.5 px-1.5 py-0.5 text-[9px] font-bold ${
                     selectedSlug === cat.slug
-                      ? "bg-white/20 text-white"
+                      ? "bg-[#E1E7EF]/20 text-white"
                       : "bg-muted-blue-100 text-navy-900"
                   }`}
                 >
@@ -83,7 +83,7 @@ export function ServicesExplorer({ categories }: ServicesExplorerProps) {
           ))}
         </div>
 
-        <div className="relative w-full lg:w-72">
+        <div className="relative w-full lg:w-80">
           <Search
             className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
             aria-hidden="true"
@@ -92,9 +92,9 @@ export function ServicesExplorer({ categories }: ServicesExplorerProps) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search a service (e.g. SEO, Packaging)..."
+            placeholder="Search a service..."
             aria-label="Search services"
-            className="w-full rounded-xl border border-muted-blue-200 bg-white py-2 pl-9 pr-8 text-sm text-ink-900 placeholder:text-slate-400 focus:border-navy-900 focus:outline-none"
+            className="w-full border border-ink-900/15 bg-[#E1E7EF] py-2.5 pl-9 pr-8 text-sm text-ink-900 placeholder:text-slate-400 focus:border-navy-950 focus:outline-none"
           />
           {query && (
             <button
@@ -112,7 +112,7 @@ export function ServicesExplorer({ categories }: ServicesExplorerProps) {
       {filteredCategories.length > 0 ? (
         <ServiceGrid categories={filteredCategories} />
       ) : (
-        <div className="rounded-2xl border border-muted-blue-100 bg-white p-10 text-center shadow-[0_12px_34px_-14px_rgba(0,35,165,0.12)]">
+        <div className="border border-ink-900/12 bg-[#E1E7EF] p-12 text-center">
           <p className="text-base font-semibold text-ink-900">
             No matching service categories found.
           </p>
@@ -125,7 +125,7 @@ export function ServicesExplorer({ categories }: ServicesExplorerProps) {
               setSelectedSlug("all");
               setQuery("");
             }}
-            className="mt-4 inline-flex items-center justify-center rounded-xl bg-navy-900 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-navy-800"
+            className="mt-5 inline-flex items-center justify-center bg-navy-950 px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-navy-900"
           >
             Reset Filters
           </button>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { CTASection } from "@/components/CTASection";
 import { ServicesExplorer } from "@/components/ServicesExplorer";
 import { siteConfig } from "@/config/site";
@@ -19,37 +19,46 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <section className="border-b border-slate-200/70 bg-transparent py-14 sm:py-18">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-blue-700">
-              Multi-Industry Solutions
-            </p>
-            <h1 className="text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl lg:text-5xl">
-              Solutions for Every Requirement.
-            </h1>
-            <p className="text-base leading-relaxed text-ink-700 sm:text-lg">
-              Your Requirements. Our Connections. Better Solutions. Online
-              services available across India. Location-based services subject
-              to partner availability. We evaluate providers based on their
-              experience, portfolio, capabilities and suitability before
-              recommending them.
-            </p>
-            <div className="pt-1">
-              <Link
-                href="/contact#enquiry-form"
-                className="inline-flex items-center gap-2 text-sm font-semibold text-muted-blue-700 hover:text-muted-blue-800"
-              >
-                Need multiple services bundled together? Request a custom consultation
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+      <section className="relative overflow-hidden bg-[#0D1117] py-20 text-white sm:py-24 lg:py-28">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)",
+            backgroundSize: "96px 96px",
+          }}
+        />
+        <div className="relative mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-12">
+          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+            <div className="max-w-3xl space-y-5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-whatsapp-400">
+                Multi-Industry Solutions
+              </p>
+              <h1 className="text-4xl font-semibold leading-[1.03] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">
+                Solutions for Every Requirement.
+              </h1>
+              <p className="text-base leading-relaxed text-[#E5E7EB]/85 sm:text-lg">
+                Your Requirements. Our Connections. Better Solutions. Online
+                services available across India. Location-based services subject
+                to partner availability. We evaluate providers based on their
+                experience, portfolio, capabilities and suitability before
+                recommending them.
+              </p>
             </div>
+            <Link
+              href="/contact#enquiry-form"
+              className="group editorial-line-link inline-flex shrink-0 items-center gap-2 self-start text-[11px] font-semibold uppercase tracking-[0.14em] text-white lg:self-auto"
+            >
+              <span>Request a custom consultation</span>
+              <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className="bg-transparent py-14 sm:py-18">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#D6DDE6] py-16 sm:py-20 lg:py-24">
+        <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-12">
           <ServicesExplorer categories={serviceCategories} />
         </div>
       </section>

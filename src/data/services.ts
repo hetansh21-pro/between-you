@@ -36,7 +36,7 @@ export const serviceCategories: ServiceCategory[] = [
     extendedDescription:
       "Through our network of independent software engineers, web studios, and IT specialists across India, we help individuals and businesses scope, source, and deliver reliable digital products and automation systems.",
     icon: "laptop",
-    image: "/images/services/technology.jpg",
+    image: "/images/services/technology.jpg?v=3",
     imageAlt: "Minimal modern software engineering workstation with laptop in natural light",
     seoTitle: "Website Development & Technology Solutions India",
     seoDescription:
@@ -94,7 +94,7 @@ export const serviceCategories: ServiceCategory[] = [
     extendedDescription:
       "We connect brands and individuals with specialized designers, performance marketers, video editors, and content professionals—giving you a single point of coordination instead of juggling multiple agencies.",
     icon: "palette",
-    image: "/images/services/creative.jpg",
+    image: "/images/services/creative.jpg?v=3",
     imageAlt: "Brand design desk with neutral paper swatches, stylus, and clean layout sheets",
     seoTitle: "Creative Design & Digital Marketing Services India",
     seoDescription:
@@ -152,7 +152,7 @@ export const serviceCategories: ServiceCategory[] = [
     extendedDescription:
       "From back-office outsourcing and documentation assistance to research and administrative support, we arrange dependable operational partners so your core team can focus on growth.",
     icon: "briefcase",
-    image: "/images/services/business.jpg",
+    image: "/images/services/business.jpg?v=3",
     imageAlt: "Corporate advisors reviewing structured operational binders in natural daylight",
     seoTitle: "Business Process Outsourcing & Professional Support India",
     seoDescription:
@@ -211,7 +211,7 @@ export const serviceCategories: ServiceCategory[] = [
     extendedDescription:
       "Navigating Indian manufacturers, wholesalers, packaging vendors, and print suppliers takes time and due diligence. We source quotes, compare options, and coordinate procurement to match your specifications.",
     icon: "package",
-    image: "/images/services/supply.jpg",
+    image: "/images/services/supply.jpg?v=3",
     imageAlt: "Clean B2B procurement and packaging inspection studio with neutral product boxes",
     seoTitle: "Supplier Sourcing, Manufacturing & Procurement Services India",
     seoDescription:
@@ -270,7 +270,7 @@ export const serviceCategories: ServiceCategory[] = [
     extendedDescription:
       "Whether you are hiring full-time staff, assembling a project-based team, or sourcing skilled technicians and temporary personnel, we work with recruitment partners and talent networks across India.",
     icon: "users",
-    image: "/images/services/workforce.jpg",
+    image: "/images/services/workforce.jpg?v=3",
     imageAlt: "Executive talent consultation inside a calm contemporary office space",
     seoTitle: "Recruitment Solutions & Workforce Sourcing India",
     seoDescription:
@@ -323,7 +323,7 @@ export const serviceCategories: ServiceCategory[] = [
     extendedDescription:
       "From commercial office setup and interior execution to electrical, plumbing, and ongoing property maintenance, we connect homeowners and businesses with dependable contractors and technical trades.",
     icon: "building",
-    image: "/images/services/infrastructure.jpg",
+    image: "/images/services/infrastructure.jpg?v=3",
     imageAlt: "Commercial interior fit-out review with architectural plans and material samples",
     seoTitle: "Office Setup, Contractors & Property Maintenance India",
     seoDescription:

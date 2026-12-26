@@ -49,7 +49,7 @@ export function PageTransitionShell({
         >
           <div
             key={`sweep-${transitionId}`}
-            className="route-bridge-sweep h-full w-full bg-gradient-to-r from-[#0033FC] via-[#15A82B] to-[#2548B8] shadow-[0_0_12px_rgba(21,168,43,0.45)]"
+            className="route-bridge-sweep h-full w-full bg-gradient-to-r from-[#334155] via-[#0D9F6E] to-[#334155] shadow-[0_0_12px_rgba(21,168,43,0.45)]"
           />
         </div>
       )}

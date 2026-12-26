@@ -1,13 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Compass, Eye, Layers, Target } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { CTASection } from "@/components/CTASection";
-import {
-  AboutPillarBg,
-  BrokerageCardBg,
-  ManagedCardBg,
-} from "@/components/EngagementCardBg";
+import { EngagementModelsGrid } from "@/components/EngagementModelsGrid";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -20,28 +16,55 @@ export const metadata: Metadata = {
   },
 };
 
+const pillars = [
+  {
+    number: "01",
+    title: "Our Mission",
+    body: "To give individuals and businesses across India one dependable partner they can approach for online requirements across the country and location-based requirements subject to partner availability—without starting from scratch every time.",
+  },
+  {
+    number: "02",
+    title: "Our Vision",
+    body: "To build a dependable India-wide business solutions network where online services are available nationwide and every partner recommendation follows clear evaluation of experience, portfolio, capabilities, and suitability.",
+  },
+  {
+    number: "03",
+    title: "Our Approach",
+    body: "We start by listening carefully to your requirement, budget, and timeline. Rather than forcing a one-size-fits-all vendor, we match your scope with suitable execution partners and align on deliverables before work begins.",
+  },
+];
+
 export default function AboutPage() {
   return (
     <>
-      {/* Header */}
-      <section className="border-b border-slate-200/70 bg-transparent py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Full-Bleed Dark Hero */}
+      <section className="relative overflow-hidden bg-[#0D1117] py-20 text-white sm:py-24 lg:py-28">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)",
+            backgroundSize: "96px 96px",
+          }}
+        />
+        <div className="relative mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-12">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6 space-y-5">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-blue-700">
+            <div className="lg:col-span-6 space-y-6">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-whatsapp-400">
                 About {siteConfig.companyName}
               </p>
-              <h1 className="text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl lg:text-5xl">
+              <h1 className="text-4xl font-semibold leading-[1.03] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">
                 Making Business Connections Simple.
               </h1>
-              <p className="text-base leading-relaxed text-ink-700 sm:text-lg">
+              <p className="text-base leading-relaxed text-[#E5E7EB]/90 sm:text-lg">
                 We believe getting things done should be simple. Businesses and
                 individuals often spend unnecessary time searching for
                 suppliers, professionals and service providers. Our goal is to
                 simplify that process by connecting requirements with the right
                 execution partners.
               </p>
-              <p className="text-base leading-relaxed text-ink-700">
+              <p className="text-sm leading-relaxed text-muted-blue-200 sm:text-base">
                 Your Requirements. Our Connections. Better Solutions. Online
                 services available across India. Location-based services subject
                 to partner availability—we evaluate providers based on their
@@ -51,176 +74,81 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="group overflow-hidden rounded-2xl border border-muted-blue-100 bg-white shadow-xs">
-                <div className="image-shine-sweep relative aspect-[16/9] w-full bg-muted-blue-50">
-                  <Image
-                    src="/images/about-coordination.jpg"
-                    alt="Between You branded workspace featuring white, royal blue, deep navy, and emerald coordination visuals"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="object-cover transition-opacity duration-500 group-hover:opacity-90"
-                  />
-                </div>
+              <div className="image-shine-sweep relative aspect-[16/10] w-full overflow-hidden border border-white/20 bg-[#090C11]">
+                <Image
+                  src="/images/about-coordination.jpg?v=4"
+                  alt="Between You branded hardcover book and workspace featuring the six-bar logo in obsidian slate and signal emerald"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
+                />
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Mission, Vision, Approach */}
-      <section className="border-b border-slate-200/70 bg-transparent py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
-            <div className="group relative overflow-hidden rounded-2xl border border-muted-blue-200/80 bg-gradient-to-br from-white via-[#F9FBFF] to-[#EDF2FF] p-7 shadow-[0_12px_34px_-14px_rgba(0,35,165,0.10)] transition-[border-color,box-shadow] duration-300 hover:border-[#2548B8]/40 hover:shadow-[0_18px_40px_-16px_rgba(0,35,165,0.16)]">
-              <AboutPillarBg kind="mission" />
-              <div className="relative z-10">
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-muted-blue-200/80 bg-white/95 text-muted-blue-700 shadow-2xs">
-                  <Target className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <h2 className="mt-5 text-xl font-bold text-ink-900">
-                  Our Mission
+      {/* Clinical White Mission / Vision / Approach */}
+      <section className="border-b border-ink-900/10 bg-[#D6DDE6] py-20 sm:py-24 lg:py-28">
+        <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-12">
+          <div className="grid grid-cols-1 divide-y divide-ink-900/10 border-y border-ink-900/10 md:grid-cols-3 md:divide-x md:divide-y-0">
+            {pillars.map((item) => (
+              <div
+                key={item.title}
+                className="py-10 md:px-10 md:first:pl-0 md:last:pr-0"
+              >
+                <span className="text-xs font-semibold tabular-nums tracking-[0.14em] text-navy-900">
+                  {item.number}
+                </span>
+                <h2 className="mt-4 text-2xl font-semibold tracking-[-0.025em] text-ink-900">
+                  {item.title}
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-ink-700">
-                  To give individuals and businesses across India one dependable
-                  partner they can approach for online requirements across the
-                  country and location-based requirements subject to partner
-                  availability—without starting from scratch every time.
+                <p className="mt-3 text-sm leading-relaxed text-ink-700 sm:text-base">
+                  {item.body}
                 </p>
               </div>
-            </div>
-
-            <div className="group relative overflow-hidden rounded-2xl border border-muted-blue-200/80 bg-gradient-to-br from-white via-[#F9FBFF] to-[#EDF2FF] p-7 shadow-[0_12px_34px_-14px_rgba(0,35,165,0.10)] transition-[border-color,box-shadow] duration-300 hover:border-[#2548B8]/40 hover:shadow-[0_18px_40px_-16px_rgba(0,35,165,0.16)]">
-              <AboutPillarBg kind="vision" />
-              <div className="relative z-10">
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-muted-blue-200/80 bg-white/95 text-muted-blue-700 shadow-2xs">
-                  <Eye className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <h2 className="mt-5 text-xl font-bold text-ink-900">
-                  Our Vision
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-ink-700">
-                  To build a dependable India-wide business solutions network
-                  where online services are available nationwide and every
-                  partner recommendation follows clear evaluation of experience,
-                  portfolio, capabilities, and suitability.
-                </p>
-              </div>
-            </div>
-
-            <div className="group relative overflow-hidden rounded-2xl border border-muted-blue-200/80 bg-gradient-to-br from-white via-[#F9FBFF] to-[#EDF2FF] p-7 shadow-[0_12px_34px_-14px_rgba(0,35,165,0.10)] transition-[border-color,box-shadow] duration-300 hover:border-[#2548B8]/40 hover:shadow-[0_18px_40px_-16px_rgba(0,35,165,0.16)]">
-              <AboutPillarBg kind="approach" />
-              <div className="relative z-10">
-                <div className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-muted-blue-200/80 bg-white/95 text-muted-blue-700 shadow-2xs">
-                  <Compass className="h-5 w-5" aria-hidden="true" />
-                </div>
-                <h2 className="mt-5 text-xl font-bold text-ink-900">
-                  Our Approach
-                </h2>
-                <p className="mt-3 text-sm leading-relaxed text-ink-700">
-                  We start by listening carefully to your requirement, budget, and
-                  timeline. Rather than forcing a one-size-fits-all vendor, we
-                  match your scope with suitable execution partners and align on
-                  deliverables before work begins.
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Our Business Model */}
-      <section className="border-b border-slate-200/70 bg-transparent py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-blue-700">
-              <Layers className="h-4 w-4" aria-hidden="true" />
-              Transparency First
+      {/* Business Model Split */}
+      <section className="bg-[#E1E7EF]">
+        <div className="mx-auto w-full max-w-[1280px] px-6 pb-8 pt-16 sm:px-10 lg:px-12 lg:pt-20">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-3xl space-y-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-900">
+                Transparency First
+              </p>
+              <h2 className="text-3xl font-semibold tracking-[-0.03em] text-ink-900 sm:text-5xl">
+                Our Business Model
+              </h2>
+              <p className="text-base leading-relaxed text-ink-700">
+                We are not a traditional single-specialty agency, nor an open
+                classifieds board. We operate a structured network of service
+                providers, suppliers, manufacturers, agencies, and professionals,
+                offering two transparent ways to engage.
+              </p>
             </div>
-            <h2 className="text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">
-              Our Business Model
-            </h2>
-            <p className="text-base leading-relaxed text-ink-700">
-              We are not a traditional single-specialty agency, nor an open
-              classifieds board. We operate a structured network of service
-              providers, suppliers, manufacturers, agencies, and professionals,
-              offering two transparent ways to engage.
-            </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <div className="group relative overflow-hidden rounded-2xl border-2 border-[#2548B8]/40 bg-gradient-to-br from-white via-[#F9FBFF] to-[#EDF2FF] p-8 shadow-[0_16px_40px_-14px_rgba(0,35,165,0.15)] transition-[border-color,box-shadow] duration-300 hover:border-[#2548B8]/60 hover:shadow-[0_20px_48px_-16px_rgba(0,35,165,0.20)]">
-              <ManagedCardBg variant="light" />
-              <div className="relative z-10">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-xl font-bold text-ink-900">
-                    1. Managed Project Delivery
-                  </h3>
-                  <span className="inline-flex rounded-full bg-whatsapp-600 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
-                    Primary · Most Popular
-                  </span>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-ink-700">
-                  Your Project. Our Team. One Point of Contact. Share your
-                  requirements, budget, timeline, and expected deliverables and
-                  let us handle complete execution—from selecting suitable
-                  professionals to coordinating work, quality checks, and final
-                  delivery.
-                </p>
-                <ul className="mt-5 space-y-2 text-sm text-ink-900/85">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#15A82B]" aria-hidden="true" />
-                    <span>Dedicated coordination, quality checks &amp; milestone tracking</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#15A82B]" aria-hidden="true" />
-                    <span>Centralized communication &amp; post-delivery assistance options</span>
-                  </li>
-                </ul>
-              </div>
+            <div className="flex flex-wrap gap-6">
+              <Link
+                href="/services"
+                className="group editorial-line-link inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-navy-900"
+              >
+                <span>Explore Services</span>
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+              </Link>
+              <Link
+                href="/how-it-works"
+                className="group editorial-line-link inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-900/75 hover:text-navy-900"
+              >
+                <span>How It Works</span>
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
+              </Link>
             </div>
-
-            <div className="group relative overflow-hidden rounded-2xl border border-muted-blue-200/80 bg-gradient-to-br from-white via-[#F9FBFF] to-[#EDF2FF] p-8 shadow-[0_14px_38px_-14px_rgba(0,35,165,0.12)] transition-[border-color,box-shadow] duration-300 hover:border-[#2548B8]/40 hover:shadow-[0_18px_44px_-16px_rgba(0,35,165,0.17)]">
-              <BrokerageCardBg />
-              <div className="relative z-10">
-                <h3 className="text-xl font-bold text-ink-900">
-                  2. Professional Network Access
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink-700">
-                  The Right People for Your Next Project. Already know what you
-                  need and prefer managing work yourself? Based on your required
-                  service category and matching preferences, we conduct
-                  portfolio screening and facilitate structured introductions.
-                </p>
-                <ul className="mt-5 space-y-2 text-sm text-ink-900/85">
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700" aria-hidden="true" />
-                    <span>Requirement-based matching &amp; portfolio screening</span>
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-muted-blue-700" aria-hidden="true" />
-                    <span>Transparent referral terms with optional coordination upgrades</span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div className="mt-10 flex flex-wrap gap-4">
-            <Link
-              href="/services"
-              className="inline-flex items-center gap-2 rounded-lg bg-muted-blue-700 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-muted-blue-600"
-            >
-              Explore Our Services
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <Link
-              href="/how-it-works"
-              className="inline-flex items-center gap-2 rounded-lg border border-muted-blue-200 bg-white px-6 py-3 text-sm font-semibold text-ink-900 transition-colors hover:bg-muted-blue-50"
-            >
-              How It Works
-            </Link>
           </div>
         </div>
+        <EngagementModelsGrid />
       </section>
 
       <CTASection />
