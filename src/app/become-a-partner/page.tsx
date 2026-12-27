@@ -69,10 +69,10 @@ export default function BecomeAPartnerPage() {
 
             <div className="hidden lg:col-span-5 lg:flex lg:justify-end">
               <Image
-                src="/images/illustrations/partner-handshake.png?v=2"
+                src="/images/illustrations/partner-handshake.png?v=3"
                 alt="Cut-paper illustration of two partners shaking hands"
-                width={1010}
-                height={682}
+                width={841}
+                height={313}
                 sizes="(max-width: 1024px) 100vw, 44vw"
                 priority
                 className="h-auto w-full max-w-[520px] object-contain"

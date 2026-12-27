@@ -76,13 +76,13 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
             <div className="hidden lg:col-span-5 lg:flex lg:justify-end">
               <Image
-                src="/images/illustrations/creator-dark.png?v=2"
-                alt="Cut-paper illustration of a client in a Signal Emerald sweater preparing a requirement brief at a laptop"
-                width={611}
-                height={585}
-                sizes="(max-width: 1024px) 100vw, 38vw"
+                src="/images/illustrations/contact-channels.png"
+                alt="Illustration of phone, email envelope, chat bubble, and location pin representing Between You contact channels"
+                width={810}
+                height={389}
+                sizes="(max-width: 1024px) 100vw, 42vw"
                 priority
-                className="h-auto w-full max-w-[420px] object-contain"
+                className="h-auto w-full max-w-[520px] object-contain"
               />
             </div>
           </div>
