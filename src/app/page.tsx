@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CTASection } from "@/components/CTASection";
@@ -100,21 +101,34 @@ export default function HomePage() {
       {/* SECTION 2 — CLEAN WHITE MANIFESTO STATEMENT */}
       <section className="border-b border-ink-900/10 bg-[#D6DDE6] py-20 sm:py-24 lg:py-28">
         <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-12">
-          <div className="max-w-4xl space-y-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-900">
-              Overview
-            </p>
-            <h2 className="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-ink-900 sm:text-5xl">
-              Everything You Need, Under One Roof.
-            </h2>
-            <p className="max-w-3xl text-base leading-relaxed text-ink-700 sm:text-lg">
-              Finding reliable service providers should not be complicated. We
-              bring customers, businesses and skilled professionals together
-              through a single structured platform. Online services available
-              across India. Location-based services subject to partner
-              availability—whether you need a single service or complete
-              project management.
-            </p>
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="space-y-5 lg:col-span-7">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-900">
+                Overview
+              </p>
+              <h2 className="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-ink-900 sm:text-5xl">
+                Everything You Need, Under One Roof.
+              </h2>
+              <p className="max-w-2xl text-base leading-relaxed text-ink-700 sm:text-lg">
+                Finding reliable service providers should not be complicated. We
+                bring customers, businesses and skilled professionals together
+                through a single structured platform. Online services available
+                across India. Location-based services subject to partner
+                availability—whether you need a single service or complete
+                project management.
+              </p>
+            </div>
+
+            <div className="flex justify-center lg:col-span-5 lg:justify-end">
+              <Image
+                src="/images/illustrations/bridge.png"
+                alt="Cut-paper illustration of two people connected across a Signal Emerald bridge representing Between You"
+                width={851}
+                height={381}
+                sizes="(max-width: 1024px) 100vw, 42vw"
+                className="h-auto w-full max-w-[460px] object-contain"
+              />
+            </div>
           </div>
 
           <Scroll3DReveal>
@@ -250,30 +264,43 @@ export default function HomePage() {
       {/* SECTION 7 — PARTNER NETWORK EDITORIAL STRIP */}
       <section className="bg-[#CBD3DF] py-20 sm:py-24">
         <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-12">
-          <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
-            <div className="max-w-2xl space-y-4">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-900">
-                Partner Network
-              </p>
-              <h2 className="text-3xl font-semibold tracking-[-0.03em] text-ink-900 sm:text-4xl">
-                Grow Your Business With Us.
-              </h2>
-              <p className="text-base leading-relaxed text-ink-700">
-                Are you a freelancer, agency, manufacturer, supplier, contractor
-                or professional service provider? Partner with us to discover
-                new business opportunities and connect with potential customers.
-              </p>
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="space-y-6 lg:col-span-7">
+              <div className="max-w-2xl space-y-4">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-900">
+                  Partner Network
+                </p>
+                <h2 className="text-3xl font-semibold tracking-[-0.03em] text-ink-900 sm:text-4xl">
+                  Grow Your Business With Us.
+                </h2>
+                <p className="text-base leading-relaxed text-ink-700">
+                  Are you a freelancer, agency, manufacturer, supplier, contractor
+                  or professional service provider? Partner with us to discover
+                  new business opportunities and connect with potential customers.
+                </p>
+              </div>
+              <Link
+                href="/become-a-partner"
+                className="group inline-flex shrink-0 items-center gap-3 border border-navy-950 bg-navy-950 px-7 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-navy-900"
+              >
+                <span>Become a Partner</span>
+                <ArrowUpRight
+                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
             </div>
-            <Link
-              href="/become-a-partner"
-              className="group inline-flex shrink-0 items-center gap-3 border border-navy-950 bg-navy-950 px-7 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-navy-900"
-            >
-              <span>Become a Partner</span>
-              <ArrowUpRight
-                className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                aria-hidden="true"
+
+            <div className="flex justify-center lg:col-span-5 lg:justify-end">
+              <Image
+                src="/images/illustrations/strategist.png"
+                alt="Cut-paper illustration of a strategist presenting growth metrics with a Signal Emerald upward arrow"
+                width={485}
+                height={479}
+                sizes="(max-width: 1024px) 260px, 320px"
+                className="h-auto w-full max-w-[300px] object-contain"
               />
-            </Link>
+            </div>
           </div>
         </div>
       </section>

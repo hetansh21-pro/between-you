@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { CTASection } from "@/components/CTASection";
 import { DetailedWorkflowTimeline } from "@/components/DetailedWorkflowTimeline";
 import { EngagementModelsGrid } from "@/components/EngagementModelsGrid";
@@ -63,33 +64,47 @@ export default function HowItWorksPage() {
           }}
         />
         <div className="relative mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-14">
-          <div className="max-w-4xl space-y-6">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-whatsapp-400">
-              Process &amp; Models
-            </p>
-            <h1 className="text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl">
-              From Requirement to Result. Made Simple.
-            </h1>
-            <p className="max-w-2xl text-base leading-relaxed text-[#E5E7EB]/85 sm:text-lg lg:text-[19px]">
-              Your Requirements. Our Connections. Better Solutions. Online
-              services available across India. Location-based services subject
-              to partner availability. We serve as your single point of
-              coordination without claiming every service is delivered by an
-              in-house department.
-            </p>
-            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
-              <a
-                href="#process-steps"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white bg-[#E1E7EF] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-navy-950 transition-colors hover:bg-white"
-              >
-                Explore Process
-              </a>
-              <a
-                href="#models"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white/25 bg-transparent px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:border-white hover:bg-white/5"
-              >
-                Compare Models
-              </a>
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+            <div className="space-y-6 lg:col-span-7">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-whatsapp-400">
+                Process &amp; Models
+              </p>
+              <h1 className="text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl">
+                From Requirement to Result. Made Simple.
+              </h1>
+              <p className="max-w-2xl text-base leading-relaxed text-[#E5E7EB]/85 sm:text-lg lg:text-[19px]">
+                Your Requirements. Our Connections. Better Solutions. Online
+                services available across India. Location-based services subject
+                to partner availability. We serve as your single point of
+                coordination without claiming every service is delivered by an
+                in-house department.
+              </p>
+              <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+                <a
+                  href="#process-steps"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white bg-[#E1E7EF] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-navy-950 transition-colors hover:bg-white"
+                >
+                  Explore Process
+                </a>
+                <a
+                  href="#models"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white/25 bg-transparent px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:border-white hover:bg-white/5"
+                >
+                  Compare Models
+                </a>
+              </div>
+            </div>
+
+            <div className="hidden lg:col-span-5 lg:flex lg:justify-end">
+              <Image
+                src="/images/illustrations/hero-how-it-works.png"
+                alt="Cut-paper illustration of a project brief linked by a folded Signal Emerald ribbon to a specialist's tablet"
+                width={590}
+                height={475}
+                sizes="(max-width: 1024px) 100vw, 40vw"
+                priority
+                className="h-auto w-full max-w-[460px] object-contain"
+              />
             </div>
           </div>
         </div>

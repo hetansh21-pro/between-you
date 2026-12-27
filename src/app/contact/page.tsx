@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Mail, MapPin, MessageCircle } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
 import { Scroll3DReveal } from "@/components/Scroll3DReveal";
@@ -42,33 +43,47 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
           }}
         />
         <div className="relative mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-14">
-          <div className="max-w-4xl space-y-6">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-whatsapp-400">
-              Get in Touch
-            </p>
-            <h1 className="text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl">
-              Have a Requirement? Let&apos;s Get It Done.
-            </h1>
-            <p className="max-w-2xl text-base leading-relaxed text-[#E5E7EB]/85 sm:text-lg lg:text-[19px]">
-              Whether you need a single service provider or full project
-              management, share your details below or message us directly on
-              WhatsApp.
-            </p>
-            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
-              <a
-                href="#contact-section"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white bg-[#E1E7EF] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-navy-950 transition-colors hover:bg-white"
-              >
-                Send Requirement
-              </a>
-              <a
-                href={buildWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white/25 bg-transparent px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:border-white hover:bg-white/5"
-              >
-                WhatsApp Us
-              </a>
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+            <div className="space-y-6 lg:col-span-7">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-whatsapp-400">
+                Get in Touch
+              </p>
+              <h1 className="text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl">
+                Have a Requirement? Let&apos;s Get It Done.
+              </h1>
+              <p className="max-w-2xl text-base leading-relaxed text-[#E5E7EB]/85 sm:text-lg lg:text-[19px]">
+                Whether you need a single service provider or full project
+                management, share your details below or message us directly on
+                WhatsApp.
+              </p>
+              <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+                <a
+                  href="#contact-section"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white bg-[#E1E7EF] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-navy-950 transition-colors hover:bg-white"
+                >
+                  Send Requirement
+                </a>
+                <a
+                  href={buildWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white/25 bg-transparent px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:border-white hover:bg-white/5"
+                >
+                  WhatsApp Us
+                </a>
+              </div>
+            </div>
+
+            <div className="hidden lg:col-span-5 lg:flex lg:justify-end">
+              <Image
+                src="/images/illustrations/creator-dark.png?v=2"
+                alt="Cut-paper illustration of a client in a Signal Emerald sweater preparing a requirement brief at a laptop"
+                width={611}
+                height={585}
+                sizes="(max-width: 1024px) 100vw, 38vw"
+                priority
+                className="h-auto w-full max-w-[420px] object-contain"
+              />
             </div>
           </div>
         </div>

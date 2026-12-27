@@ -91,6 +91,32 @@ export default function AboutPage() {
       {/* Clinical White Mission / Vision / Approach */}
       <section className="border-b border-ink-900/10 bg-[#D6DDE6] py-20 sm:py-24 lg:py-28">
         <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-12">
+          <div className="mb-14 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="space-y-3 lg:col-span-7">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-900">
+                Direction &amp; Clarity
+              </p>
+              <h2 className="text-3xl font-semibold tracking-[-0.03em] text-ink-900 sm:text-4xl">
+                Built to Simplify Every Connection.
+              </h2>
+              <p className="max-w-2xl text-sm leading-relaxed text-ink-700 sm:text-base">
+                From nationwide online services to location-based execution
+                subject to partner availability, our focus is clear
+                communication, structured evaluation, and dependable delivery.
+              </p>
+            </div>
+            <div className="flex justify-center lg:col-span-5 lg:justify-end">
+              <Image
+                src="/images/illustrations/vision.png"
+                alt="Cut-paper illustration of a leader looking through a telescope over slate hills with a Signal Emerald horizon"
+                width={823}
+                height={643}
+                sizes="(max-width: 1024px) 280px, 340px"
+                className="h-auto w-full max-w-[330px] object-contain"
+              />
+            </div>
+          </div>
+
           <div className="grid grid-cols-1 divide-y divide-ink-900/10 border-y border-ink-900/10 md:grid-cols-3 md:divide-x md:divide-y-0">
             {pillars.map((item) => (
               <div

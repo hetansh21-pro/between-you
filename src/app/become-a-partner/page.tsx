@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { CheckCircle2, Handshake, MessageCircle } from "lucide-react";
 import { PartnerForm } from "@/components/PartnerForm";
 import { Scroll3DReveal } from "@/components/Scroll3DReveal";
@@ -34,34 +35,48 @@ export default function BecomeAPartnerPage() {
           }}
         />
         <div className="relative mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-14">
-          <div className="max-w-4xl space-y-6">
-            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-whatsapp-400">
-              <Handshake className="h-4 w-4" aria-hidden="true" />
-              <span>Partner Network</span>
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+            <div className="space-y-6 lg:col-span-7">
+              <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-whatsapp-400">
+                <Handshake className="h-4 w-4" aria-hidden="true" />
+                <span>Partner Network</span>
+              </div>
+              <h1 className="text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl">
+                Let&apos;s Grow Together.
+              </h1>
+              <p className="max-w-2xl text-base leading-relaxed text-[#E5E7EB]/85 sm:text-lg lg:text-[19px]">
+                We collaborate with agencies, freelancers, manufacturers,
+                suppliers, contractors and professionals who want to work with new
+                clients and businesses.
+              </p>
+              <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+                <a
+                  href="#partner-section"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white bg-[#E1E7EF] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-navy-950 transition-colors hover:bg-white"
+                >
+                  Apply as Partner
+                </a>
+                <a
+                  href={partnerWhatsAppHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white/25 bg-transparent px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:border-white hover:bg-white/5"
+                >
+                  WhatsApp Desk
+                </a>
+              </div>
             </div>
-            <h1 className="text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl">
-              Let&apos;s Grow Together.
-            </h1>
-            <p className="max-w-2xl text-base leading-relaxed text-[#E5E7EB]/85 sm:text-lg lg:text-[19px]">
-              We collaborate with agencies, freelancers, manufacturers,
-              suppliers, contractors and professionals who want to work with new
-              clients and businesses.
-            </p>
-            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
-              <a
-                href="#partner-section"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white bg-[#E1E7EF] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-navy-950 transition-colors hover:bg-white"
-              >
-                Apply as Partner
-              </a>
-              <a
-                href={partnerWhatsAppHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white/25 bg-transparent px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:border-white hover:bg-white/5"
-              >
-                WhatsApp Desk
-              </a>
+
+            <div className="hidden lg:col-span-5 lg:flex lg:justify-end">
+              <Image
+                src="/images/illustrations/partner-handshake.png?v=2"
+                alt="Cut-paper illustration of two partners shaking hands"
+                width={1010}
+                height={682}
+                sizes="(max-width: 1024px) 100vw, 44vw"
+                priority
+                className="h-auto w-full max-w-[520px] object-contain"
+              />
             </div>
           </div>
         </div>
