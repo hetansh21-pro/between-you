@@ -288,6 +288,7 @@ export function DetailedWorkflowTimeline({
   steps: WorkflowStepItem[];
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [mobileOpenIndex, setMobileOpenIndex] = useState<number | null>(null);
   const [isHoverPaused, setIsHoverPaused] = useState(false);
   const [isManualPaused, setIsManualPaused] = useState(false);
   const mobileItemRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -299,7 +300,8 @@ export function DetailedWorkflowTimeline({
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
-    if (reducedMotion || isPaused) return;
+    const isMobile = window.matchMedia("(max-width: 1023px)").matches;
+    if (reducedMotion || isMobile || isPaused) return;
 
     const timer = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % steps.length);
@@ -314,14 +316,18 @@ export function DetailedWorkflowTimeline({
   };
 
   const handleMobileSelect = (index: number) => {
-    const prevOpen = activeIndex;
-    scrollToAccordionItem(
-      mobileItemRefs.current[index],
-      prevOpen,
-      index,
-      (i) => mobileContentRefs.current[i]
-    );
-    setActiveIndex(index);
+    const isClosing = mobileOpenIndex === index;
+    const prevOpen = mobileOpenIndex ?? -1;
+    if (!isClosing) {
+      scrollToAccordionItem(
+        mobileItemRefs.current[index],
+        prevOpen,
+        index,
+        (i) => mobileContentRefs.current[i]
+      );
+      setActiveIndex(index);
+    }
+    setMobileOpenIndex((prev) => (prev === index ? null : index));
     setIsManualPaused(true);
   };
 
@@ -331,11 +337,11 @@ export function DetailedWorkflowTimeline({
       onMouseLeave={() => setIsHoverPaused(false)}
       className="border border-ink-900/15 bg-[#E1E7EF]"
     >
-      {/* Mobile / Tablet Inline Accordion (< lg): tap a step to open directly underneath */}
+      {/* Mobile / Tablet Inline Accordion (< lg): tap a step to open/close directly underneath */}
       <div className="divide-y divide-white/10 lg:hidden">
         {steps.map((step, index) => {
-          const isActive = index === activeIndex;
-          const isCompleted = index < activeIndex;
+          const isActive = index === mobileOpenIndex;
+          const isCompleted = mobileOpenIndex !== null && index < mobileOpenIndex;
           const meta = STAGE_DETAILS[index] ?? STAGE_DETAILS[0];
 
           return (

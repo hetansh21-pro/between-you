@@ -25,10 +25,13 @@ export function Hero() {
       />
 
       {/* Minimal Top Metadata Strip */}
-      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 pt-10 sm:px-10 lg:px-12">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-5 text-[11px] font-medium uppercase tracking-[0.16em] text-[#9CA3AF]">
-          <span className="inline-flex items-center gap-2.5 text-[#D8E0EA]">
-            <span className="h-2 w-2 bg-[#34D399]" aria-hidden="true" />
+      <div className="relative z-10 mx-auto w-full max-w-[1280px] px-6 pt-6 sm:px-10 sm:pt-10 lg:px-12">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 border-b border-white/10 pb-4 text-[9.5px] font-medium uppercase tracking-[0.12em] text-[#9CA3AF] sm:gap-4 sm:pb-5 sm:text-[11px] sm:tracking-[0.16em]">
+          <span className="inline-flex items-center gap-2 text-[#D8E0EA] sm:gap-2.5">
+            <span
+              className="h-1.5 w-1.5 bg-[#34D399] sm:h-2 sm:w-2"
+              aria-hidden="true"
+            />
             Online Services Across India
           </span>
           <span>Location-Based Subject to Partner Availability</span>

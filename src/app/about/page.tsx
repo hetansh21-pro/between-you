@@ -38,7 +38,7 @@ export default function AboutPage() {
   return (
     <>
       {/* Full-Bleed Dark Hero */}
-      <section className="relative overflow-hidden bg-[#0D1117] py-20 text-white sm:py-24 lg:py-28">
+      <section className="relative flex min-h-[calc(100svh-68px)] items-center overflow-hidden bg-[#0D1117] py-20 text-white sm:py-24 lg:py-28">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-20"

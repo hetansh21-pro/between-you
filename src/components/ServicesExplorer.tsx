@@ -37,7 +37,7 @@ export function ServicesExplorer({ categories }: ServicesExplorerProps) {
       {/* Sharp Full-Width Filter & Search Bar */}
       <div className="flex flex-col gap-4 border border-ink-900/12 bg-[#CBD3DF] p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
         <div
-          className="flex flex-wrap gap-2"
+          className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
           role="tablist"
           aria-label="Filter service categories"
         >
@@ -46,7 +46,7 @@ export function ServicesExplorer({ categories }: ServicesExplorerProps) {
             role="tab"
             aria-selected={selectedSlug === "all"}
             onClick={() => setSelectedSlug("all")}
-            className={`px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors ${
+            className={`col-span-2 flex items-center justify-center px-3 py-2.5 text-[10.5px] font-semibold uppercase tracking-[0.1em] transition-colors sm:col-span-1 sm:px-4 sm:py-2 sm:text-[11px] ${
               selectedSlug === "all"
                 ? "bg-navy-950 text-white"
                 : "border border-ink-900/15 bg-[#E1E7EF] text-ink-700 hover:border-navy-950 hover:text-navy-950"
@@ -61,16 +61,16 @@ export function ServicesExplorer({ categories }: ServicesExplorerProps) {
               role="tab"
               aria-selected={selectedSlug === cat.slug}
               onClick={() => setSelectedSlug(cat.slug)}
-              className={`px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] transition-colors ${
+              className={`flex min-w-0 items-center justify-center gap-1 px-2.5 py-2.5 text-[10px] font-semibold uppercase tracking-[0.07em] transition-colors sm:px-4 sm:py-2 sm:text-[11px] sm:tracking-[0.1em] ${
                 selectedSlug === cat.slug
                   ? "bg-navy-950 text-white"
                   : "border border-ink-900/15 bg-[#E1E7EF] text-ink-700 hover:border-navy-950 hover:text-navy-950"
               }`}
             >
-              {cat.shortTitle}
+              <span className="truncate">{cat.shortTitle}</span>
               {cat.comingSoon && (
                 <span
-                  className={`ml-1.5 px-1.5 py-0.5 text-[9px] font-bold ${
+                  className={`shrink-0 px-1 py-0.5 text-[8px] font-bold sm:ml-0.5 sm:px-1.5 sm:text-[9px] ${
                     selectedSlug === cat.slug
                       ? "bg-[#E1E7EF]/20 text-white"
                       : "bg-muted-blue-100 text-navy-900"

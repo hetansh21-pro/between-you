@@ -10,19 +10,21 @@ export function Footer() {
 
   return (
     <footer className="relative overflow-hidden border-t border-white/15 bg-[#090C11] text-[#E5E7EB]">
-      <div className="mx-auto w-full max-w-[1280px] px-6 py-16 sm:px-10 lg:px-12 lg:py-20">
-        <div className="grid grid-cols-1 gap-10 border-b border-white/15 pb-14 md:grid-cols-2 lg:grid-cols-12">
+      <div className="mx-auto w-full max-w-[1280px] px-5 py-12 sm:px-10 sm:py-16 lg:px-12 lg:py-20">
+        <div className="grid grid-cols-[0.72fr_1.28fr] gap-x-5 gap-y-9 border-b border-white/15 pb-10 sm:grid-cols-2 sm:gap-10 sm:pb-14 lg:grid-cols-12">
           {/* Brand & Description */}
-          <div className="lg:col-span-4 space-y-5">
-            <Link href="/" className="inline-block">
-              <BrandLogo variant="light" />
-            </Link>
+          <div className="col-span-2 space-y-4 border-b border-white/10 pb-8 md:border-b-0 md:pb-0 lg:col-span-4 lg:space-y-5">
+            <div className="space-y-2.5">
+              <Link href="/" className="inline-block">
+                <BrandLogo variant="light" />
+              </Link>
+              <p className="whitespace-nowrap text-[9.5px] font-semibold uppercase tracking-[0.05em] text-white sm:text-[10.5px] sm:tracking-[0.08em]">
+                Your Requirements. Our Connections. Better Solutions.
+              </p>
+            </div>
             <p className="max-w-sm text-sm leading-relaxed text-[#E5E7EB]/85">
               We help businesses find reliable service providers, compare
               solutions and manage projects through one point of contact.
-            </p>
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-white">
-              Your Requirements. Our Connections. Better Solutions.
             </p>
             <p className="text-xs text-muted-blue-300">
               Online services available across India. Location-based services
@@ -31,11 +33,11 @@ export function Footer() {
           </div>
 
           {/* Quick Navigation */}
-          <div className="lg:col-span-2">
-            <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-blue-300">
+          <div className="col-span-1 lg:col-span-2">
+            <h3 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-blue-300 sm:mb-5 sm:text-[11px]">
               Company
             </h3>
-            <ul className="space-y-3 text-sm">
+            <ul className="space-y-2.5 text-[13px] sm:space-y-3 sm:text-sm">
               {siteConfig.navLinks.map((item) => (
                 <li key={item.href}>
                   <Link
@@ -50,20 +52,22 @@ export function Footer() {
           </div>
 
           {/* Service Categories */}
-          <div className="lg:col-span-3">
-            <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-blue-300">
-              Service Categories
+          <div className="col-span-1 lg:col-span-3">
+            <h3 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-blue-300 sm:mb-5 sm:text-[11px]">
+              Services
             </h3>
-            <ul className="space-y-3 text-sm">
+            <ul className="space-y-2.5 text-[13px] sm:space-y-3 sm:text-sm">
               {serviceCategories.map((category) => (
                 <li key={category.slug}>
                   <Link
                     href={`/services/${category.slug}`}
-                    className="inline-flex items-center gap-2 text-[#E5E7EB] transition-colors hover:text-white"
+                    className="flex items-center justify-between gap-2 text-[#E5E7EB] transition-colors hover:text-white"
                   >
-                    <span className="editorial-line-link">{category.title}</span>
+                    <span className="editorial-line-link truncate leading-snug sm:whitespace-normal">
+                      {category.shortTitle || category.title}
+                    </span>
                     {category.comingSoon && (
-                      <span className="border border-white/20 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-blue-200">
+                      <span className="shrink-0 border border-white/20 px-1.5 py-0.5 text-[8.5px] font-semibold uppercase tracking-wider text-muted-blue-200">
                         Soon
                       </span>
                     )}
@@ -74,8 +78,8 @@ export function Footer() {
           </div>
 
           {/* Contact */}
-          <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted-blue-300">
+          <div className="col-span-2 space-y-4 border-t border-white/10 pt-8 md:border-t-0 md:pt-0 lg:col-span-3">
+            <h3 className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-blue-300 sm:text-[11px]">
               Direct Contact
             </h3>
             <ul className="space-y-3 text-sm">
@@ -101,13 +105,13 @@ export function Footer() {
               </li>
               <li className="inline-flex items-center gap-2.5 text-[#E5E7EB]">
                 <MapPin className="h-4 w-4 shrink-0 text-muted-blue-300" aria-hidden="true" />
-                <span>Operating Region: {siteConfig.location}</span>
+                <span>{siteConfig.location}</span>
               </li>
             </ul>
             <div className="pt-2">
               <Link
                 href="/contact#enquiry-form"
-                className="group inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white bg-[#E1E7EF] px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-navy-950 transition-colors hover:bg-[#CBD3DF]"
+                className="group inline-flex w-full items-center justify-center gap-2 whitespace-nowrap border border-white bg-[#E1E7EF] px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-navy-950 transition-colors hover:bg-[#CBD3DF] sm:w-auto sm:py-2.5"
               >
                 <span>Get a Free Consultation</span>
                 <ArrowUpRight className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
@@ -116,11 +120,8 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 text-[11px] uppercase tracking-[0.12em] text-muted-blue-300 sm:flex-row sm:items-center">
-          <p>
-            &copy; {currentYear} {siteConfig.companyName}. All rights reserved.
-          </p>
-          <div className="flex flex-wrap items-center gap-8">
+        <div className="mt-6 flex flex-col items-center justify-between gap-3 text-center text-[10px] uppercase tracking-[0.12em] text-muted-blue-300 sm:mt-8 sm:flex-row sm:items-center sm:text-left sm:text-[11px]">
+          <div className="flex flex-wrap items-center justify-center gap-6 sm:order-2 sm:gap-8">
             <Link href="/privacy-policy" className="editorial-line-link transition-colors hover:text-white">
               Privacy Policy
             </Link>
@@ -128,6 +129,9 @@ export function Footer() {
               Terms &amp; Conditions
             </Link>
           </div>
+          <p className="sm:order-1">
+            &copy; {currentYear} {siteConfig.companyName}. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

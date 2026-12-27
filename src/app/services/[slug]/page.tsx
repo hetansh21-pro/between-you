@@ -78,7 +78,7 @@ export default async function ServiceCategoryPage({
   return (
     <>
       {/* Full-Bleed Dark Category Hero */}
-      <section className="relative overflow-hidden bg-[#0D1117] py-16 text-white sm:py-22 lg:py-26">
+      <section className="relative flex min-h-[calc(100svh-68px)] items-center overflow-hidden bg-[#0D1117] py-16 text-white sm:py-20 lg:py-24">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-20"
@@ -88,7 +88,7 @@ export default async function ServiceCategoryPage({
             backgroundSize: "96px 96px",
           }}
         />
-        <div className="relative mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-12">
+        <div className="relative mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-14">
           <Link
             href="/services"
             className="editorial-line-link inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-blue-200 transition-colors hover:text-white"
@@ -121,31 +121,31 @@ export default async function ServiceCategoryPage({
                 </div>
               )}
 
-              <h1 className="text-4xl font-semibold leading-[1.03] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">
+              <h1 className="text-4xl font-semibold leading-[1.03] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl xl:text-[66px]">
                 {category.title}
               </h1>
 
-              <p className="text-base leading-relaxed text-[#E5E7EB]/85 sm:text-lg">
+              <p className="max-w-xl text-base leading-relaxed text-[#E5E7EB]/85 sm:text-lg lg:text-[19px]">
                 {category.extendedDescription}
               </p>
 
-              <div className="flex flex-col gap-3 pt-2 sm:flex-row">
+              <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
                 {category.comingSoon ? (
                   <>
                     <button
                       type="button"
                       disabled
                       aria-disabled="true"
-                      className="inline-flex cursor-not-allowed items-center justify-center gap-2 border border-white/15 bg-[#E1E7EF]/5 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-muted-blue-300"
+                      className="inline-flex cursor-not-allowed items-center justify-center gap-2 whitespace-nowrap border border-white/15 bg-[#E1E7EF]/5 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-muted-blue-300"
                     >
                       <Lock className="h-4 w-4" aria-hidden="true" />
-                      Request Locked — Opening Soon
+                      Request Locked
                     </button>
                     <button
                       type="button"
                       disabled
                       aria-disabled="true"
-                      className="inline-flex cursor-not-allowed items-center justify-center gap-2 border border-white/15 bg-[#E1E7EF]/5 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-muted-blue-300"
+                      className="inline-flex cursor-not-allowed items-center justify-center gap-2 whitespace-nowrap border border-white/15 bg-[#E1E7EF]/5 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-muted-blue-300"
                     >
                       <Lock className="h-4 w-4" aria-hidden="true" />
                       WhatsApp Locked
@@ -155,19 +155,19 @@ export default async function ServiceCategoryPage({
                   <>
                     <Link
                       href={`/contact?category=${encodeURIComponent(category.title)}#enquiry-form`}
-                      className="group inline-flex items-center justify-center gap-2 border border-white bg-[#E1E7EF] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-navy-950 transition-colors hover:bg-muted-blue-50"
+                      className="group inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white bg-[#E1E7EF] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-navy-950 transition-colors hover:bg-muted-blue-50"
                     >
-                      <span>Request This Service</span>
+                      <span>Request Service</span>
                       <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
                     </Link>
                     <a
                       href={buildServiceWhatsAppUrl(category.title)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 border border-whatsapp-500 bg-whatsapp-600 px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-whatsapp-700"
+                      className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-whatsapp-500 bg-whatsapp-600 px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-whatsapp-700"
                     >
                       <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                      WhatsApp {category.shortTitle}
+                      WhatsApp Us
                     </a>
                   </>
                 )}

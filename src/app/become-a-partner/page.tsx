@@ -23,7 +23,7 @@ export default function BecomeAPartnerPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[#0D1117] py-20 text-white sm:py-24 lg:py-28">
+      <section className="relative flex min-h-[calc(100svh-68px)] items-center overflow-hidden bg-[#0D1117] py-20 text-white sm:py-24 lg:py-28">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-20"
@@ -33,25 +33,41 @@ export default function BecomeAPartnerPage() {
             backgroundSize: "96px 96px",
           }}
         />
-        <div className="relative mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-12">
-          <div className="max-w-3xl space-y-5">
-            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-whatsapp-400">
+        <div className="relative mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-14">
+          <div className="max-w-4xl space-y-6">
+            <div className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.18em] text-whatsapp-400">
               <Handshake className="h-4 w-4" aria-hidden="true" />
               <span>Partner Network</span>
             </div>
-            <h1 className="text-4xl font-semibold leading-[1.03] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">
+            <h1 className="text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl">
               Let&apos;s Grow Together.
             </h1>
-            <p className="text-base leading-relaxed text-[#E5E7EB]/85 sm:text-lg">
+            <p className="max-w-2xl text-base leading-relaxed text-[#E5E7EB]/85 sm:text-lg lg:text-[19px]">
               We collaborate with agencies, freelancers, manufacturers,
               suppliers, contractors and professionals who want to work with new
               clients and businesses.
             </p>
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+              <a
+                href="#partner-section"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white bg-[#E1E7EF] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-navy-950 transition-colors hover:bg-white"
+              >
+                Apply as Partner
+              </a>
+              <a
+                href={partnerWhatsAppHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white/25 bg-transparent px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:border-white hover:bg-white/5"
+              >
+                WhatsApp Desk
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="bg-[#D6DDE6] py-16 sm:py-20 lg:py-24">
+      <section id="partner-section" className="scroll-mt-16 bg-[#D6DDE6] py-16 sm:py-20 lg:py-24">
         <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-12">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             {/* Left Side Information */}
@@ -68,10 +84,10 @@ export default function BecomeAPartnerPage() {
                   href={partnerWhatsAppHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 border border-whatsapp-500 bg-whatsapp-600 px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:bg-whatsapp-700"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 whitespace-nowrap border border-whatsapp-500 bg-whatsapp-600 px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-whatsapp-700"
                 >
-                  <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  Discuss Partnership on WhatsApp
+                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  WhatsApp Partner Desk
                 </a>
               </div>
 

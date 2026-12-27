@@ -100,25 +100,21 @@ export default function HomePage() {
       {/* SECTION 2 — CLEAN WHITE MANIFESTO STATEMENT */}
       <section className="border-b border-ink-900/10 bg-[#D6DDE6] py-20 sm:py-24 lg:py-28">
         <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-12">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-3">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-900">
-                Overview
-              </p>
-            </div>
-            <div className="lg:col-span-9 space-y-6">
-              <h2 className="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-ink-900 sm:text-5xl">
-                Everything You Need, Under One Roof.
-              </h2>
-              <p className="max-w-3xl text-base leading-relaxed text-ink-700 sm:text-lg">
-                Finding reliable service providers should not be complicated. We
-                bring customers, businesses and skilled professionals together
-                through a single structured platform. Online services available
-                across India. Location-based services subject to partner
-                availability—whether you need a single service or complete
-                project management.
-              </p>
-            </div>
+          <div className="max-w-4xl space-y-5">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-navy-900">
+              Overview
+            </p>
+            <h2 className="text-3xl font-semibold leading-[1.08] tracking-[-0.03em] text-ink-900 sm:text-5xl">
+              Everything You Need, Under One Roof.
+            </h2>
+            <p className="max-w-3xl text-base leading-relaxed text-ink-700 sm:text-lg">
+              Finding reliable service providers should not be complicated. We
+              bring customers, businesses and skilled professionals together
+              through a single structured platform. Online services available
+              across India. Location-based services subject to partner
+              availability—whether you need a single service or complete
+              project management.
+            </p>
           </div>
 
           <Scroll3DReveal>

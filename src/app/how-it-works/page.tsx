@@ -52,7 +52,7 @@ const workflowSteps = [
 export default function HowItWorksPage() {
   return (
     <>
-      <section className="relative overflow-hidden bg-[#0D1117] py-20 text-white sm:py-24 lg:py-28">
+      <section className="relative flex min-h-[calc(100svh-68px)] items-center overflow-hidden bg-[#0D1117] py-20 text-white sm:py-24 lg:py-28">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-20"
@@ -62,27 +62,41 @@ export default function HowItWorksPage() {
             backgroundSize: "96px 96px",
           }}
         />
-        <div className="relative mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-12">
-          <div className="max-w-4xl space-y-5">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-whatsapp-400">
+        <div className="relative mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-14">
+          <div className="max-w-4xl space-y-6">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-whatsapp-400">
               Process &amp; Models
             </p>
-            <h1 className="text-4xl font-semibold leading-[1.03] tracking-[-0.035em] text-white sm:text-5xl lg:text-6xl">
+            <h1 className="text-4xl font-semibold leading-[1.02] tracking-[-0.035em] text-white sm:text-6xl lg:text-7xl">
               From Requirement to Result. Made Simple.
             </h1>
-            <p className="max-w-3xl text-base leading-relaxed text-[#E5E7EB]/85 sm:text-lg">
+            <p className="max-w-2xl text-base leading-relaxed text-[#E5E7EB]/85 sm:text-lg lg:text-[19px]">
               Your Requirements. Our Connections. Better Solutions. Online
               services available across India. Location-based services subject
               to partner availability. We serve as your single point of
               coordination without claiming every service is delivered by an
               in-house department.
             </p>
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+              <a
+                href="#process-steps"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white bg-[#E1E7EF] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-navy-950 transition-colors hover:bg-white"
+              >
+                Explore Process
+              </a>
+              <a
+                href="#models"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap border border-white/25 bg-transparent px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-colors hover:border-white hover:bg-white/5"
+              >
+                Compare Models
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
       {/* 4-Step Process */}
-      <section className="border-b border-ink-900/10 bg-[#D6DDE6] py-20 sm:py-24">
+      <section id="process-steps" className="scroll-mt-16 border-b border-ink-900/10 bg-[#D6DDE6] py-20 sm:py-24">
         <div className="mx-auto w-full max-w-[1280px] px-6 sm:px-10 lg:px-12">
           <DetailedWorkflowTimeline steps={workflowSteps} />
         </div>
