@@ -45,7 +45,7 @@ function formatFromAddress(rawAddress: string, senderName?: string): string {
   return `"${label}" <${emailOnly}>`;
 }
 
-function resolvePublicBaseUrl(): string | undefined {
+function resolvePublicBaseUrl(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   if (configured && configured !== "https://yourcompany.in") {
     return configured.replace(/\/$/, "");
@@ -58,21 +58,28 @@ function resolvePublicBaseUrl(): string | undefined {
   if (vercelUrl) {
     return `https://${vercelUrl.replace(/\/$/, "")}`;
   }
-  return undefined;
+  return "https://between-you.vercel.app";
 }
 
 function getInlineLogoAttachments() {
-  const logoPath = path.join(process.cwd(), "public", "images", "email-logo.png");
-  if (!fs.existsSync(logoPath)) {
-    return null;
-  }
-  return [
-    {
-      filename: "betweenyou-logo.png",
+  const attachments: Array<{ filename: string; path: string; cid: string }> = [];
+  const logoPath = path.join(process.cwd(), "public", "images", "email-logo.jpg");
+  if (fs.existsSync(logoPath)) {
+    attachments.push({
+      filename: "betweenyou-logo.jpg",
       path: logoPath,
       cid: "betweenyou-email-logo",
-    },
-  ];
+    });
+  }
+  const thankYouPath = path.join(process.cwd(), "public", "images", "email-thank-you.jpg");
+  if (fs.existsSync(thankYouPath)) {
+    attachments.push({
+      filename: "betweenyou-thank-you.jpg",
+      path: thankYouPath,
+      cid: "betweenyou-thank-you",
+    });
+  }
+  return attachments.length > 0 ? attachments : null;
 }
 
 function renderHtml(
