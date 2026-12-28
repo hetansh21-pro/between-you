@@ -89,6 +89,7 @@ export function Navbar() {
                 >
                   <Link
                     href={item.href}
+                    replace={pathname !== "/"}
                     aria-expanded={megaOpen}
                     aria-haspopup="true"
                     onClick={() => setMegaOpen(false)}
@@ -120,6 +121,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                replace={pathname !== "/"}
                 onMouseEnter={scheduleCloseMega}
                 className={`editorial-line-link relative py-1 text-[11px] font-semibold uppercase tracking-[0.14em] transition-colors ${
                   active
@@ -292,6 +294,7 @@ export function Navbar() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  replace={pathname !== "/"}
                   onClick={() => setMobileOpen(false)}
                   className={`py-4 text-xs font-semibold uppercase tracking-[0.14em] transition-colors ${
                     active

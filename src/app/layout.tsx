@@ -10,6 +10,7 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { PageTransitionShell } from "@/components/PageTransitionShell";
 import { Scroll3DBackground } from "@/components/Scroll3DBackground";
+import { SmartBackGuard } from "@/components/SmartBackGuard";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { siteConfig } from "@/config/site";
 
@@ -69,6 +70,7 @@ export default function RootLayout({
     <html lang="en">
       <body className="relative min-h-screen flex flex-col bg-[#D6DDE6] text-ink-900">
         <BrandIntroLoader />
+        <SmartBackGuard />
         <ButtonClickFeedback />
         <Scroll3DBackground />
         <Navbar />
