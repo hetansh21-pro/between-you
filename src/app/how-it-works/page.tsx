@@ -95,7 +95,7 @@ export default function HowItWorksPage() {
               </div>
             </div>
 
-            <div className="hidden lg:col-span-5 lg:flex lg:justify-end">
+            <div className="flex justify-center lg:col-span-5 lg:justify-end">
               <Image
                 src="/images/illustrations/hero-how-it-works.png"
                 alt="Cut-paper illustration of a project brief linked by a folded Signal Emerald ribbon to a specialist's tablet"

@@ -74,15 +74,15 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
               </div>
             </div>
 
-            <div className="hidden lg:col-span-5 lg:flex lg:justify-end">
+            <div className="flex justify-center lg:col-span-5 lg:justify-end">
               <Image
-                src="/images/illustrations/contact-channels.png"
-                alt="Illustration of phone, email envelope, chat bubble, and location pin representing Between You contact channels"
-                width={810}
-                height={389}
+                src="/images/illustrations/contact-channels.png?v=2"
+                alt="Cut-paper illustration of phone, email envelope, chat bubble, and location pin representing Between You contact channels"
+                width={755}
+                height={414}
                 sizes="(max-width: 1024px) 100vw, 42vw"
                 priority
-                className="h-auto w-full max-w-[520px] object-contain"
+                className="h-auto w-full max-w-[500px] object-contain"
               />
             </div>
           </div>

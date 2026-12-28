@@ -73,16 +73,16 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="lg:col-span-6">
-              <div className="image-shine-sweep relative aspect-[16/10] w-full overflow-hidden border border-white/20 bg-[#090C11]">
-                <Image
-                  src="/images/about-coordination.jpg?v=4"
-                  alt="Between You branded hardcover book and workspace featuring the six-bar logo in obsidian slate and signal emerald"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
-                />
-              </div>
+            <div className="flex justify-center lg:col-span-6 lg:justify-end">
+              <Image
+                src="/images/illustrations/about-team.png"
+                alt="Cut-paper illustration of the Between You coordination team collaborating together"
+                width={884}
+                height={489}
+                sizes="(max-width: 1024px) 100vw, 48vw"
+                priority
+                className="h-auto w-full max-w-[520px] object-contain"
+              />
             </div>
           </div>
         </div>

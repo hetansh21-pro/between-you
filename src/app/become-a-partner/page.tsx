@@ -67,7 +67,7 @@ export default function BecomeAPartnerPage() {
               </div>
             </div>
 
-            <div className="hidden lg:col-span-5 lg:flex lg:justify-end">
+            <div className="flex justify-center lg:col-span-5 lg:justify-end">
               <Image
                 src="/images/illustrations/partner-handshake.png?v=3"
                 alt="Cut-paper illustration of two partners shaking hands"
