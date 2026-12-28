@@ -136,10 +136,27 @@ export function WorkflowAnimation({
   const [activeIndex, setActiveIndex] = useState(0);
   const [isHoverPaused, setIsHoverPaused] = useState(false);
   const [isManualPaused, setIsManualPaused] = useState(false);
+  const [isInView, setIsInView] = useState(false);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const mobileItemRefs = useRef<(HTMLDivElement | null)[]>([]);
   const mobileContentRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  const isPaused = isHoverPaused || isManualPaused;
+  const isPaused = isHoverPaused || isManualPaused || !isInView;
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(Boolean(entry?.isIntersecting));
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const reducedMotion = window.matchMedia(
@@ -173,6 +190,7 @@ export function WorkflowAnimation({
 
   return (
     <div
+      ref={containerRef}
       onMouseEnter={() => setIsHoverPaused(true)}
       onMouseLeave={() => setIsHoverPaused(false)}
       className="border border-ink-900/15 bg-[#E1E7EF]"
