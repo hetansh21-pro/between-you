@@ -71,19 +71,6 @@ function renderLogoHeader(
   `;
 }
 
-function renderThankYouBanner(
-  logoMode: BrandedEmailOptions["logoMode"],
-  websiteUrl: string
-): string {
-  const src =
-    logoMode === "cid"
-      ? "cid:betweenyou-thank-you"
-      : `${websiteUrl}/images/email-thank-you.jpg`;
-  return `
-    <img src="${escapeHtml(src)}" alt="Thank you for reaching out — ${escapeHtml(siteConfig.companyName)}" width="544" style="display: block; width: 100%; max-width: 544px; height: auto; border: 0;" />
-  `;
-}
-
 export function buildBrandedNotificationHtml(options: BrandedEmailOptions): string {
   const renderedRows = options.rows
     .map((row) => {
@@ -108,13 +95,12 @@ export function buildBrandedNotificationHtml(options: BrandedEmailOptions): stri
     options.publicBaseUrl || "https://between-you.vercel.app"
   ).replace(/\/$/, "");
   const websiteDisplay = websiteUrl.replace(/^https?:\/\//, "");
-  const thankYouCardUrl = `${websiteUrl}/images/email-thank-you.jpg`;
 
   const cleanDigits = normalizeWhatsAppDigits(options.senderPhone);
   const waHref =
     cleanDigits.length >= 10
       ? `https://wa.me/${cleanDigits}?text=${encodeURIComponent(
-          `Hello ${options.senderName},\n\nThank you for reaching out to ${siteConfig.companyName}! We have received your requirement and our team will connect with you shortly.\n\nWhatever You Need. We're Between You.\n${thankYouCardUrl}`
+          `Hello ${options.senderName}, thank you for contacting ${siteConfig.companyName}. We have received your requirement and our team will connect with you shortly.`
         )}`
       : "";
 
@@ -122,7 +108,7 @@ export function buildBrandedNotificationHtml(options: BrandedEmailOptions): stri
     `Re: ${options.title} — ${siteConfig.companyName}`
   );
   const mailtoBody = encodeURIComponent(
-    `Hello ${options.senderName},\n\nThank you for reaching out to ${siteConfig.companyName}! We have received your requirement and our team will review it shortly.\n\nWhatever You Need. We're Between You.\n${thankYouCardUrl}\n\nWarm regards,\nTeam ${siteConfig.companyName}\n${websiteUrl}`
+    `Hello ${options.senderName},\n\nThank you for reaching out to ${siteConfig.companyName}. We have received your requirement and our team will review it shortly.\n\nWarm regards,\nTeam ${siteConfig.companyName}\n${websiteUrl}`
   );
   const mailtoHref = `mailto:${options.senderEmail}?subject=${mailtoSubject}&body=${mailtoBody}`;
   const telHref = `tel:${options.senderPhone.replace(/\s+/g, "")}`;
@@ -223,7 +209,7 @@ export function buildBrandedNotificationHtml(options: BrandedEmailOptions): stri
 
             <!-- Quick Reply Actions (Strict One-Line Side-by-Side) -->
             <tr>
-              <td bgcolor="#FFFFFF" style="background-color: #FFFFFF; padding: 4px 28px 24px 28px;">
+              <td bgcolor="#FFFFFF" style="background-color: #FFFFFF; padding: 4px 28px 28px 28px;">
                 <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border-collapse: collapse;">
                   <tr>
                     <td width="${waHref ? "49%" : "100%"}" style="padding-right: ${waHref ? "6px" : "0"};">
@@ -241,31 +227,6 @@ export function buildBrandedNotificationHtml(options: BrandedEmailOptions): stri
                     </td>`
                         : ""
                     }
-                  </tr>
-                </table>
-              </td>
-            </tr>
-
-            <!-- Attached Brand Thank You Card (JPG) -->
-            <tr>
-              <td bgcolor="#FFFFFF" style="background-color: #FFFFFF; padding: 0 28px 26px 28px;">
-                <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="margin-bottom: 10px;">
-                  <tr>
-                    <td style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; color: #64748B; padding-right: 10px;">
-                      Thank You Card (JPG)
-                    </td>
-                    <td align="right" style="white-space: nowrap;">
-                      <a href="${escapeHtml(thankYouCardUrl)}" download="between-you-thank-you.jpg" style="font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: #0D9F6E; text-decoration: none; white-space: nowrap;">
-                        Download JPG &darr;
-                      </a>
-                    </td>
-                  </tr>
-                </table>
-                <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%" style="border: 1px solid #CBD3DF; border-collapse: collapse;">
-                  <tr>
-                    <td bgcolor="#0D1117" style="background-color: #0D1117; padding: 0;">
-                      ${renderThankYouBanner(options.logoMode, websiteUrl)}
-                    </td>
                   </tr>
                 </table>
               </td>

@@ -62,24 +62,32 @@ function resolvePublicBaseUrl(): string {
 }
 
 function getInlineLogoAttachments() {
-  const attachments: Array<{ filename: string; path: string; cid: string }> = [];
   const logoPath = path.join(process.cwd(), "public", "images", "email-logo.jpg");
-  if (fs.existsSync(logoPath)) {
-    attachments.push({
+  if (!fs.existsSync(logoPath)) {
+    return null;
+  }
+  return [
+    {
       filename: "betweenyou-logo.jpg",
       path: logoPath,
       cid: "betweenyou-email-logo",
-    });
+    },
+  ];
+}
+
+function getResendInlineLogoAttachments() {
+  const logoPath = path.join(process.cwd(), "public", "images", "email-logo.jpg");
+  if (!fs.existsSync(logoPath)) {
+    return null;
   }
-  const thankYouPath = path.join(process.cwd(), "public", "images", "email-thank-you.jpg");
-  if (fs.existsSync(thankYouPath)) {
-    attachments.push({
-      filename: "betweenyou-thank-you.jpg",
-      path: thankYouPath,
-      cid: "betweenyou-thank-you",
-    });
-  }
-  return attachments.length > 0 ? attachments : null;
+  return [
+    {
+      filename: "betweenyou-logo.jpg",
+      content: fs.readFileSync(logoPath).toString("base64"),
+      content_type: "image/jpeg",
+      content_id: "betweenyou-email-logo",
+    },
+  ];
 }
 
 function renderHtml(
@@ -136,10 +144,13 @@ async function sendViaResend(
       : "onboarding@resend.dev";
   const fromEmail = formatFromAddress(baseFrom, options.senderName);
   const publicBaseUrl = resolvePublicBaseUrl();
-  const html = renderHtml(options.html, {
-    logoMode: publicBaseUrl ? "url" : "html",
-    publicBaseUrl,
-  });
+  const inlineLogos = getResendInlineLogoAttachments();
+  const html = renderHtml(
+    options.html,
+    inlineLogos
+      ? { logoMode: "cid" }
+      : { logoMode: publicBaseUrl ? "url" : "html", publicBaseUrl }
+  );
 
   try {
     const response = await fetch("https://api.resend.com/emails", {
@@ -155,6 +166,7 @@ async function sendViaResend(
         subject: options.subject,
         html,
         text: options.text,
+        ...(inlineLogos ? { attachments: inlineLogos } : {}),
       }),
     });
 
